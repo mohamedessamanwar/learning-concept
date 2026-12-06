@@ -1,0 +1,6599 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical system design and backend engineering playbook, organized by topic.">
+      
+      
+      
+        <link rel="canonical" href="https://mohamedessamanwar.github.io/learning-concept/foundations/part-1-database-design-data-modeling-mindset/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../part-2-code-design-responsibilities-orchestration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>1. Database Design & Data Modeling Mindset - Learning Concept</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-1--database-design--data-modeling-mindset" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning Concept" class="md-header__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Concept
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Database Design & Data Modeling Mindset
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../start-here/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Start here
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../graph/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Knowledge graph
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning Concept" class="md-nav__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Concept
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations: Data & Code Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations: Data & Code Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Database Design & Data Modeling Mindset
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Database Design & Data Modeling Mindset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-normalization-vs-denormalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Normalization vs. Denormalization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 Normalization vs. Denormalization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-design-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Design Decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-business-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Business Use Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Business Use Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e-commerce-orders-orderitems-products-customers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E-commerce: Orders, OrderItems, Products, Customers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ev-battery-swapping-swap-batterytransaction-operationrequest-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV Battery Swapping: Swap, BatteryTransaction, OperationRequest, Station
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notification-systems-notification-notificationtemplate-usernotification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notification systems: Notification, NotificationTemplate, UserNotification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-normalization-affects-joins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Normalization Affects JOINs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-how-to-avoid-unnecessary-joins-without-creating-inconsistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. How to Avoid Unnecessary JOINs Without Creating Inconsistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-performance-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Performance Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-tricks--tips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Tricks &amp; Tips
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-when-not-to-denormalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. When NOT to Denormalize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-relationships-and-table-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Relationships and Table Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 Relationships and Table Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-deciding-the-relationship-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Deciding the Relationship Type
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Deciding the Relationship Type">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-to-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-to-One
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-to-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-to-Many
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#many-to-many-and-junction-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Many-to-Many and Junction Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-when-to-separate-a-table-independent-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. When to Separate a Table (Independent Lifecycle)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-separating-frequently-updated-data-from-static-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Separating Frequently Updated Data from Static Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-foreign-keys-when-to-use-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Foreign Keys: When to Use Them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-nullable-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Nullable Relationships
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-cascading-deletes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Cascading Deletes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-good-vs-bad-design-quick-gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Good vs. Bad Design: Quick Gallery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-when-not-to-over-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. When NOT to Over-Split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-columns-flags-enums-statuses-lookup-tables-separate-tables-jsonb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Columns: Flags, Enums, Statuses, Lookup Tables, Separate Tables, JSONB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Columns: Flags, Enums, Statuses, Lookup Tables, Separate Tables, JSONB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-decision-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Decision Guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-option-by-option" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Option-by-Option
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Option-by-Option">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boolean-flags-isactive-isdeleted-iscompleted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boolean Flags: IsActive, IsDeleted, IsCompleted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status Columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lookup--reference-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup / Reference Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#separate-relational-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate Relational Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json--jsonb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON / JSONB
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-consequences-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Consequences Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-practical-example-processing-records-and-indexing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Practical Example: "Processing" Records and Indexing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-tricks--tips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Tricks &amp; Tips
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-when-not-to-use-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. When NOT to Use What
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-database-design-for-future-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Database Design for Future Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 Database Design for Future Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-data-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Data Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-soft-delete-vs-hard-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Soft Delete vs. Hard Delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-status-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Status History
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-audit-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Audit Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-event-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Event History
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Versioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-data-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Data Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-schema-evolution-changing-tables-without-downtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Schema Evolution (Changing Tables Without Downtime)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-how-to-spot-a-design-that-will-hurt-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. How to Spot a Design That Will Hurt Later
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-when-not-to-over-engineer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. When NOT to Over-Engineer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-2-code-design-responsibilities-orchestration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Code Design, Responsibilities & Orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-3-api-database-performance-mindset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. API & Database Performance Mindset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-4-large-database-high-volume-data-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Large Database & High-Volume Data Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-35-data-modeling-in-depth-from-business-rules-to-bytes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Data Modeling in Depth: From Business Rules to Bytes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-27-database-internals-how-things-work-inside/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Database Internals: How Things Work Inside
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-34-the-query-optimizer-and-ram-inside-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. The Query Optimizer and RAM Inside the Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caching & Redis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Caching & Redis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/part-5-caching-redis-design-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Caching & Redis Design Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/part-22-redis-in-depth-data-structures-recipes-topologies-an/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Redis in Depth: Data Structures, Recipes, Topologies and Failure Behavior
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event-Driven Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/part-6-event-driven-architecture-eda-messaging-pub-sub-strea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Event-Driven Architecture (EDA): Messaging, Pub/Sub, Streams, Ordering and Reliability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/part-12-communication-patterns-protocol-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Communication Patterns & Protocol Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reliability & Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reliability & Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-13-resilience-engineering-resilient-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Resilience Engineering & Resilient Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-29-scalability-high-availability-fault-tolerance-and-si/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-30-sagas-workflows-audit-and-the-transaction-table-inst/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-37-saga-deep-dive-implementation-isolation-compensation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Saga Deep Dive: Implementation, Isolation, Compensation and Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-23-incident-case-library-diagnose-mitigate-fix-prevent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Incident Case Library: Diagnose, Mitigate, Fix, Prevent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scalability & Capacity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scalability & Capacity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-8-scalability-performance-distributed-systems-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Scalability, Performance & Distributed Systems Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-19-scaling-databases-for-millions-of-reads-and-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Scaling Databases for Millions of Reads and Writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-20-advanced-scalability-capacity-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Advanced Scalability & Capacity Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-39-scalability-levers-config-driven-design-and-the-tech/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Scalability Levers, Config-Driven Design and the Technique → Benefit Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-17-efficiency-engineering-optimization-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Efficiency Engineering & Optimization Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime, Resources & Connections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runtime, Resources & Connections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-25-resource-mindset-cpu-ram-disk-network-parallelism-an/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Resource Mindset: CPU, RAM, Disk, Network, Parallelism and Capacity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-15-runtime-performance-cpu-memory-resource-starvation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Runtime Performance, CPU, Memory & Resource Starvation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-16-input-output-and-concurrency-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Input/Output and Concurrency Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-26-net-runtime-internals-garbage-collector-memory-threa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. .NET Runtime Internals: Garbage Collector, Memory, Thread Pool and Throughput Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-38-ram-budgeting-and-the-net-garbage-collector-in-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. RAM Budgeting and the .NET Garbage Collector in Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-14-connection-management-reconnection-strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Connection Management & Reconnection Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-33-tcp-connections-connection-pools-channels-and-multip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. TCP Connections, Connection Pools, Channels and Multiplexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-28-data-processing-batch-vs-stream-and-disk-vs-ram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Data Processing: Batch vs. Stream, and Disk vs. RAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Time & Streaming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-Time & Streaming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/part-31-real-time-delivery-lab-websocket-vs-server-sent-even/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Real-Time Delivery Lab: WebSocket vs. Server-Sent Events (and the Alternatives)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/part-36-streaming-data-from-the-database-to-the-front-end/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Streaming Data from the Database to the Front End
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Observability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/part-7-failure-thinking-observability-fault-tolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Failure Thinking, Observability & Fault Tolerance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/part-21-advanced-observability-seeing-inside-scaled-and-asyn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Advanced Observability: Seeing Inside Scaled and Asynchronous Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery & Data/AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Delivery & Data/AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/part-40-ci-cd-with-github-actions-from-pull-request-to-produ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. CI/CD with GitHub Actions: From Pull Request to Production
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/part-41-rag-and-vector-databases-concepts-internals-and-a-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41. RAG and Vector Databases: Concepts, Internals and a Hands-On Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice & Review
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Practice & Review
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-24-product-mindset-from-business-requirement-to-archite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Product Mindset: From Business Requirement to Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-9-code-review-tricks-engineering-red-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Code Review Tricks & Engineering Red Flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-10-decision-making-cheat-sheets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Decision-Making Cheat Sheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-11-practical-end-to-end-business-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Practical End-to-End Business Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-18-practical-engineering-examples-familiar-and-new-doma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Practical Engineering Examples: Familiar and New Domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-32-terminology-map-senior-ladder-and-question-bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Terminology Map, Senior Ladder and Question Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/appendix-a-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A – Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/appendix-b-sources-links-and-further-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix B – Sources, Links and Further Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/backpressure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backpressure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/cdc-and-debezium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDC and Debezium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/connection-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/consumer-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consumer groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/dead-letter-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dead-letter queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/event-sourcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sourcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/feature-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/garbage-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Garbage collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/github-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/high-availability-and-spof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High availability and SPOF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/idempotency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Idempotency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/mvcc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/object-storage-s3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object storage (S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/opentelemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenTelemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/outbox-pattern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outbox pattern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/partitioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/query-optimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query optimizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rag-and-vector-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG and vector search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rabbitmq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RabbitMQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/retry-and-backoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retry and backoff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/slo-and-error-budget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SLO and error budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/saga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saga
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/server-sent-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server-Sent Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/sharding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/thread-pool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thread pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/write-ahead-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write-ahead log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/grpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-normalization-vs-denormalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Normalization vs. Denormalization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 Normalization vs. Denormalization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-design-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Design Decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-business-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Business Use Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Business Use Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e-commerce-orders-orderitems-products-customers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E-commerce: Orders, OrderItems, Products, Customers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ev-battery-swapping-swap-batterytransaction-operationrequest-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV Battery Swapping: Swap, BatteryTransaction, OperationRequest, Station
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notification-systems-notification-notificationtemplate-usernotification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notification systems: Notification, NotificationTemplate, UserNotification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-normalization-affects-joins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Normalization Affects JOINs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-how-to-avoid-unnecessary-joins-without-creating-inconsistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. How to Avoid Unnecessary JOINs Without Creating Inconsistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-performance-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Performance Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-tricks--tips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Tricks &amp; Tips
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-when-not-to-denormalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. When NOT to Denormalize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-relationships-and-table-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Relationships and Table Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 Relationships and Table Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-deciding-the-relationship-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Deciding the Relationship Type
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Deciding the Relationship Type">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-to-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-to-One
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-to-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-to-Many
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#many-to-many-and-junction-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Many-to-Many and Junction Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-when-to-separate-a-table-independent-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. When to Separate a Table (Independent Lifecycle)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-separating-frequently-updated-data-from-static-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Separating Frequently Updated Data from Static Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-foreign-keys-when-to-use-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Foreign Keys: When to Use Them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-nullable-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Nullable Relationships
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-cascading-deletes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Cascading Deletes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-good-vs-bad-design-quick-gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Good vs. Bad Design: Quick Gallery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-when-not-to-over-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. When NOT to Over-Split
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-columns-flags-enums-statuses-lookup-tables-separate-tables-jsonb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Columns: Flags, Enums, Statuses, Lookup Tables, Separate Tables, JSONB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Columns: Flags, Enums, Statuses, Lookup Tables, Separate Tables, JSONB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-decision-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Decision Guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-option-by-option" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Option-by-Option
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Option-by-Option">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boolean-flags-isactive-isdeleted-iscompleted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boolean Flags: IsActive, IsDeleted, IsCompleted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status Columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lookup--reference-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup / Reference Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#separate-relational-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate Relational Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json--jsonb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON / JSONB
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-consequences-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Consequences Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-practical-example-processing-records-and-indexing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Practical Example: "Processing" Records and Indexing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-tricks--tips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Tricks &amp; Tips
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-when-not-to-use-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. When NOT to Use What
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-database-design-for-future-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Database Design for Future Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 Database Design for Future Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-data-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Data Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-soft-delete-vs-hard-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Soft Delete vs. Hard Delete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-status-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Status History
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-audit-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Audit Tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-event-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Event History
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Versioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-data-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Data Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-schema-evolution-changing-tables-without-downtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Schema Evolution (Changing Tables Without Downtime)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-how-to-spot-a-design-that-will-hurt-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. How to Spot a Design That Will Hurt Later
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-when-not-to-over-engineer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. When NOT to Over-Engineer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-1--database-design--data-modeling-mindset">Part 1 – Database Design &amp; Data Modeling Mindset<a class="headerlink" href="#part-1--database-design--data-modeling-mindset" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Related deep dives:</strong> <a href="../../practice/part-24-product-mindset-from-business-requirement-to-archite/#part-24--product-mindset-from-business-requirement-to-architecture">Part 24 – Product Mindset: From Business Requirement to Architecture</a>, <a href="../part-27-database-internals-how-things-work-inside/#part-27--database-internals-how-things-work-inside">Part 27 – Database Internals: How Things Work Inside</a>, <a href="../../reliability/part-30-sagas-workflows-audit-and-the-transaction-table-inst/#part-30--sagas-workflows-audit-and-the-transaction-table-instapay-style-design-exercise">Part 30 – Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)</a>, <a href="../part-35-data-modeling-in-depth-from-business-rules-to-bytes/#part-35--data-modeling-in-depth-from-business-rules-to-bytes">Part 35 – Data Modeling in Depth: From Business Rules to Bytes</a></p>
+<p><strong>Why this comes first:</strong> code can be refactored in a day. A bad schema with 50 million rows in production takes weeks of migration, downtime planning, and backfills. Data outlives code.</p>
+</blockquote>
+<p><strong>The mindset:</strong> a table is not "a place to put fields". A table represents <strong>one kind of thing that has its own identity, lifecycle, and rules</strong>. Before creating or changing a table, ask:</p>
+<ol>
+<li><strong>What is the thing?</strong> (one noun)</li>
+<li><strong>Who owns it?</strong> (which module/service writes it)</li>
+<li><strong>How does it change over time?</strong> (immutable, updated, appended)</li>
+<li><strong>How will it be read?</strong> (by id, by list, by aggregate)</li>
+<li><strong>How big will it get?</strong> (thousands, millions, billions)</li>
+</ol>
+<hr />
+<h2 id="11-normalization-vs-denormalization">1.1 Normalization vs. Denormalization<a class="headerlink" href="#11-normalization-vs-denormalization" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-problem">1. The Problem<a class="headerlink" href="#1-the-problem" title="Permanent link">&para;</a></h3>
+<p>You store the same fact in several places. Someone updates one copy and forgets the others. Now your data disagrees with itself.</p>
+<p>Example: customer address copied into every order row. The customer moves, and you have 400 orders with the old address. Which one is "right"?</p>
+<h3 id="2-the-mental-model">2. The Mental Model<a class="headerlink" href="#2-the-mental-model" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Normalization = "each fact lives in exactly one place."</strong>
+<strong>Denormalization = "I deliberately copy a fact because reading it from the original is too expensive or because the copy has a different meaning."</strong></p>
+</blockquote>
+<p>The second half matters: sometimes a copy is not duplication, it is a <strong>snapshot</strong> (a different fact). The shipping address <em>at the time of the order</em> is a different fact from the customer's <em>current</em> address.</p>
+<h3 id="3-the-design-decision">3. The Design Decision<a class="headerlink" href="#3-the-design-decision" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Lean normalized</th>
+<th>Lean denormalized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the value change and must change everywhere?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Is the copy a historical snapshot?</td>
+<td>No</td>
+<td><strong>Yes</strong> (this is correct, not duplication)</td>
+</tr>
+<tr>
+<td>Is the read path extremely hot and JOIN-heavy?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Is write volume high with many copies to update?</td>
+<td>Yes (avoid copies)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Do you need strong consistency across copies?</td>
+<td>Yes</td>
+<td>Only if you can keep them in sync</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-business-use-cases">4. Business Use Cases<a class="headerlink" href="#4-business-use-cases" title="Permanent link">&para;</a></h3>
+<h4 id="e-commerce-orders-orderitems-products-customers">E-commerce: Orders, OrderItems, Products, Customers<a class="headerlink" href="#e-commerce-orders-orderitems-products-customers" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>erDiagram
+    Customer ||--o{ Order : places
+    Order ||--|{ OrderItem : contains
+    Product ||--o{ OrderItem : "is sold as"
+
+    Customer {
+        uuid Id PK
+        string Email
+        string FullName
+    }
+    Product {
+        uuid Id PK
+        string Name
+        decimal CurrentPrice
+    }
+    Order {
+        uuid Id PK
+        uuid CustomerId FK
+        string ShippingAddressSnapshot
+        decimal TotalAmount
+        datetime CreatedAt
+    }
+    OrderItem {
+        uuid Id PK
+        uuid OrderId FK
+        uuid ProductId FK
+        string ProductNameSnapshot
+        decimal UnitPriceSnapshot
+        int Quantity
+    }</code></pre>
+<p><strong>What is normalized (correctly):</strong>
+- <code>Customer</code> and <code>Product</code> are separate tables. One customer, many orders. One product, many order lines.</p>
+<p><strong>What is denormalized (correctly, on purpose):</strong>
+- <code>OrderItem.UnitPriceSnapshot</code>: if the product price changes tomorrow, <strong>last week's invoice must not change</strong>. This is not a duplicate of <code>Product.CurrentPrice</code>; it is a different fact ("price charged at that moment").
+- <code>Order.ShippingAddressSnapshot</code>: same reasoning.
+- <code>Order.TotalAmount</code>: derivable from items, but you keep it to avoid summing items on every list view. <strong>Trade-off:</strong> you must guarantee it is written in the same transaction as the items.</p>
+<p><strong>Bad design (do not do this):</strong></p>
+<div class="highlight"><pre><span></span><code>Orders(Id, CustomerName, CustomerEmail, CustomerPhone, ProductName1, Price1, ProductName2, Price2, ...)
+</code></pre></div>
+<p>Problems: repeating columns (cannot add a 3rd product without schema change), no way to query "all orders containing product X" efficiently, customer data duplicated per order.</p>
+<h4 id="ev-battery-swapping-swap-batterytransaction-operationrequest-station">EV Battery Swapping: Swap, BatteryTransaction, OperationRequest, Station<a class="headerlink" href="#ev-battery-swapping-swap-batterytransaction-operationrequest-station" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>erDiagram
+    Station ||--o{ Swap : hosts
+    Driver ||--o{ Swap : performs
+    Swap ||--o{ BatteryTransaction : "involves"
+    Battery ||--o{ BatteryTransaction : "is moved by"
+    Swap ||--o{ OperationRequest : "triggers"
+    Station ||--o{ OperationRequest : "receives"
+
+    Swap {
+        uuid Id PK
+        uuid DriverId FK
+        uuid StationId FK
+        string Status
+        decimal Cost
+        datetime StartedAt
+        datetime FinishedAt
+    }
+    BatteryTransaction {
+        uuid Id PK
+        uuid SwapId FK
+        uuid BatteryId FK
+        string Direction "OUT or IN"
+        decimal SocAtEvent
+        datetime OccurredAt
+    }
+    OperationRequest {
+        uuid Id PK
+        uuid SwapId FK
+        uuid StationId FK
+        string Type
+        string Status
+        string IdempotencyKey UK
+        datetime CreatedAt
+    }
+    Battery {
+        uuid Id PK
+        string SerialNumber UK
+        string CurrentState
+    }
+    Station {
+        uuid Id PK
+        string Name
+        string Region
+    }
+    Driver {
+        uuid Id PK
+        string Name
+    }</code></pre>
+<p><strong>Why this structure:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Why it is separate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Swap</code></td>
+<td>The business event the user cares about: one start, one finish, one cost. Has its own lifecycle.</td>
+</tr>
+<tr>
+<td><code>BatteryTransaction</code></td>
+<td><strong>Append-only ledger.</strong> A swap moves two batteries (one out, one in). Each movement is a fact that never changes. Separate table = you can audit battery history without touching <code>Swap</code>.</td>
+</tr>
+<tr>
+<td><code>OperationRequest</code></td>
+<td>A command sent to a station/hardware ("open slot 3"). Has retries, timeouts, and its own status. Different lifecycle than <code>Swap</code>.</td>
+</tr>
+<tr>
+<td><code>Station</code></td>
+<td>Master data. Rarely changes. Referenced from everywhere.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where denormalization fits here:</strong>
+- <code>Swap.Cost</code> is stored (snapshot of the calculated price at finish time). Do not recalculate later, because pricing rules change.
+- <code>BatteryTransaction.SocAtEvent</code> is a snapshot (state of charge at that time), not a reference to <code>Battery.CurrentSoc</code>.</p>
+<p><strong>Where it would be wrong:</strong> putting <code>BatteryOutId</code>, <code>BatteryInId</code>, <code>BatteryOutSoc</code>, <code>BatteryInSoc</code> directly into <code>Swap</code> seems simpler, but then any later requirement ("some swaps involve 2 batteries in, 1 out", "damaged battery returned later") forces schema changes. The ledger table absorbs change.</p>
+<h4 id="notification-systems-notification-notificationtemplate-usernotification">Notification systems: Notification, NotificationTemplate, UserNotification<a class="headerlink" href="#notification-systems-notification-notificationtemplate-usernotification" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>erDiagram
+    NotificationTemplate ||--o{ Notification : "renders"
+    Notification ||--o{ UserNotification : "fan-out to"
+    User ||--o{ UserNotification : receives
+
+    NotificationTemplate {
+        uuid Id PK
+        string Key UK
+        string Channel
+        string Locale
+        string BodyTemplate
+        int Version
+    }
+    Notification {
+        uuid Id PK
+        uuid TemplateId FK
+        int TemplateVersion
+        jsonb Payload
+        datetime CreatedAt
+    }
+    UserNotification {
+        uuid Id PK
+        uuid NotificationId FK
+        uuid UserId FK
+        string Status
+        datetime SentAt
+        datetime ReadAt
+    }
+    User {
+        uuid Id PK
+    }</code></pre>
+<p><strong>Why:</strong>
+- <strong>Template</strong> changes rarely, is shared by millions of notifications → normalize (store once).
+- <strong>Notification</strong> is the "what happened" (one record per business event).
+- <strong>UserNotification</strong> is "delivery to a specific user" (one per recipient). This is the table that grows by <strong>fan-out</strong> (1 notification × 1M users = 1M rows). It is the high-volume table, so keep it <strong>narrow</strong> (few columns, small types) and index carefully.
+- <code>TemplateVersion</code> is stored on <code>Notification</code>: a deliberate snapshot so old notifications can be re-rendered the way they were originally sent.</p>
+<h3 id="5-normalization-affects-joins">5. Normalization Affects JOINs<a class="headerlink" href="#5-normalization-affects-joins" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Normalized
+      O1[Orders] --&gt;|JOIN| C1[Customers]
+      O1 --&gt;|JOIN| I1[OrderItems]
+      I1 --&gt;|JOIN| P1[Products]
+    end
+    subgraph sg1["Denormalized read model"]
+      O2["OrderSummary
+      (customer name, item count,
+      total, status)"]
+    end</code></pre>
+<ul>
+<li><strong>JOINs are not evil.</strong> A JOIN on indexed foreign keys across a few tables is cheap in PostgreSQL.</li>
+<li>JOINs become a problem when: (a) joining huge tables without selective filters, (b) joining 6+ tables in a hot path, (c) joining on unindexed columns, (d) joining across services/databases (impossible or very expensive).</li>
+</ul>
+<h3 id="6-how-to-avoid-unnecessary-joins-without-creating-inconsistency">6. How to Avoid Unnecessary JOINs Without Creating Inconsistency<a class="headerlink" href="#6-how-to-avoid-unnecessary-joins-without-creating-inconsistency" title="Permanent link">&para;</a></h3>
+<p>Ordered from safest to riskiest:</p>
+<ol>
+<li><strong>Select only what you need and project into a DTO.</strong> Often the JOIN is not the problem; <code>SELECT *</code> is.</li>
+<li><strong>Add the right index</strong> on the join column. Most "slow JOINs" are missing indexes.</li>
+<li><strong>Snapshot immutable facts</strong> (price at purchase, address at order). Safe because they never need to update.</li>
+<li><strong>Store derived values written in the same transaction</strong> (e.g., <code>Order.TotalAmount</code>). Safe if the write path is a single code path.</li>
+<li><strong>Build a read model / summary table</strong> updated by events or a background job. Eventually consistent; you must accept staleness.</li>
+<li><strong>Database trigger / generated column</strong> to maintain a copy. Safe, but hidden logic. Document it.</li>
+<li><strong>Cache</strong> the joined result. Consistency now depends on invalidation (see Part 5).</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="c1">// Instead of loading entire entities and joining in memory:</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="n">Orders</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">CustomerId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">customerId</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">OrderByDescending</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">CreatedAt</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Select</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">OrderListItemDto</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">TotalAmount</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Status</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CustomerName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Customer</span><span class="p">.</span><span class="n">FullName</span><span class="w">   </span><span class="c1">// single JOIN, only needed columns</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Take</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ToListAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="7-performance-impact">7. Performance Impact<a class="headerlink" href="#7-performance-impact" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Read cost</th>
+<th>Write cost</th>
+<th>Consistency risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully normalized</td>
+<td>More JOINs</td>
+<td>Cheap (one place)</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Snapshot columns</td>
+<td>Fewer JOINs</td>
+<td>Slightly more bytes</td>
+<td>None (they are different facts)</td>
+</tr>
+<tr>
+<td>Derived/stored aggregates</td>
+<td>Very cheap reads</td>
+<td>Must maintain on every write</td>
+<td><strong>Medium</strong> (can drift)</td>
+</tr>
+<tr>
+<td>Separate read model</td>
+<td>Cheapest reads</td>
+<td>Extra async pipeline</td>
+<td>Medium (stale)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-failure-scenarios">8. Failure Scenarios<a class="headerlink" href="#8-failure-scenarios" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Derived column drifts:</strong> <code>Order.TotalAmount</code> ≠ <code>SUM(items)</code> because one code path forgot to update it. <em>Mitigation:</em> single write path, a nightly reconciliation query, or a CHECK via trigger.</li>
+<li><strong>Snapshot confusion:</strong> someone "fixes" <code>UnitPriceSnapshot</code> to reference the live product price. Invoices change retroactively. <em>Mitigation:</em> name columns <code>...Snapshot</code> or <code>...AtPurchase</code>.</li>
+</ul>
+<h3 id="9-tricks--tips">9. Tricks &amp; Tips<a class="headerlink" href="#9-tricks--tips" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Default to normalized. Denormalize when you can name the specific query that hurts</strong> and have measured it.</li>
+<li>If you copy data, ask: "Is this a <em>copy</em> (must stay in sync) or a <em>snapshot</em> (frozen on purpose)?" Name the column accordingly.</li>
+<li>Money, prices, tax rates, addresses, and product names at time of transaction are <strong>almost always snapshots</strong>.</li>
+<li>Make the denormalized value <strong>derivable</strong> so you can rebuild it if it drifts.</li>
+</ul>
+<h3 id="10-when-not-to-denormalize">10. When NOT to Denormalize<a class="headerlink" href="#10-when-not-to-denormalize" title="Permanent link">&para;</a></h3>
+<ul>
+<li>You have not measured a problem.</li>
+<li>The copy changes often and must always be correct everywhere.</li>
+<li>You have multiple code paths writing it (drift is guaranteed).</li>
+<li>The table is small; a JOIN is already microseconds.</li>
+</ul>
+<hr />
+<h2 id="12-relationships-and-table-design">1.2 Relationships and Table Design<a class="headerlink" href="#12-relationships-and-table-design" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-problem_1">1. The Problem<a class="headerlink" href="#1-the-problem_1" title="Permanent link">&para;</a></h3>
+<p>Wrong relationships cause: orphan rows, impossible-to-query data, accidental mass deletes, and schemas that need rewriting when a business rule shifts from "one" to "many".</p>
+<h3 id="2-the-mental-model_1">2. The Mental Model<a class="headerlink" href="#2-the-mental-model_1" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Relationships encode business rules.</strong> "One-to-many" is not a technical choice, it is a statement like "an order has many items, but an item belongs to exactly one order."
+When a rule might change from "one" to "many" in the future, that is a signal to model it as "many" from the start (cost is small, change cost is large).</p>
+</blockquote>
+<h3 id="3-deciding-the-relationship-type">3. Deciding the Relationship Type<a class="headerlink" href="#3-deciding-the-relationship-type" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Entity A relates to Entity B] --&gt; B{Can one A have many B?}
+    B -- No --&gt; C{Can one B have many A?}
+    B -- Yes --&gt; D{Can one B have many A?}
+    C -- No --&gt; E[One-to-One]
+    C -- Yes --&gt; F["One-to-Many: FK on A (the many side)"]
+    D -- No --&gt; G["One-to-Many: FK on B (the many side)"]
+    D -- Yes --&gt; H[Many-to-Many: junction table]</code></pre>
+<h4 id="one-to-one">One-to-One<a class="headerlink" href="#one-to-one" title="Permanent link">&para;</a></h4>
+<p>Use when two things are the same entity logically but you separate them <strong>for a reason</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Reason to split</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Different update frequency</strong></td>
+<td><code>Battery</code> (static: serial, model) vs <code>BatteryTelemetry</code> (updated every few seconds). Avoids rewriting wide rows and bloating indexes.</td>
+</tr>
+<tr>
+<td><strong>Large/rare columns</strong></td>
+<td><code>User</code> vs <code>UserProfileImage</code> (blob). Keeps the hot table narrow.</td>
+</tr>
+<tr>
+<td><strong>Different access control</strong></td>
+<td><code>User</code> vs <code>UserSecrets</code>.</td>
+</tr>
+<tr>
+<td><strong>Optional extension</strong></td>
+<td><code>Customer</code> vs <code>BusinessCustomerDetails</code> (only some customers are businesses).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not</strong> split into one-to-one "just to be clean". Every split adds a JOIN.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- One-to-One: PK of the child is also the FK (enforces 1:1)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">battery_telemetry</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">battery_id</span><span class="w">  </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">battery</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+<span class="w">    </span><span class="n">soc_percent</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">temperature</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">    </span><span class="n">updated_at</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+</code></pre></div>
+<h4 id="one-to-many">One-to-Many<a class="headerlink" href="#one-to-many" title="Permanent link">&para;</a></h4>
+<p>The most common. <strong>The FK lives on the "many" side.</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">order_item</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">         </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order_id</span><span class="w">   </span><span class="n">uuid</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="ss">"order"</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+<span class="w">    </span><span class="n">product_id</span><span class="w"> </span><span class="n">uuid</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">product</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+<span class="w">    </span><span class="n">quantity</span><span class="w">   </span><span class="nb">int</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">quantity</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_order_item_order_id</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">order_item</span><span class="p">(</span><span class="n">order_id</span><span class="p">);</span><span class="w">  </span><span class="c1">-- FK columns are NOT auto-indexed in PostgreSQL</span>
+</code></pre></div>
+<blockquote>
+<p><strong>[Red flag]</strong> PostgreSQL does <strong>not</strong> automatically create an index on the foreign key column. Without it, deleting a parent or loading children scans the entire child table. Always index FK columns you query or delete by.</p>
+</blockquote>
+<h4 id="many-to-many-and-junction-tables">Many-to-Many and Junction Tables<a class="headerlink" href="#many-to-many-and-junction-tables" title="Permanent link">&para;</a></h4>
+<p>Use a junction table whenever <strong>both sides can have many</strong>. And remember: <strong>junction tables often become real entities.</strong></p>
+<pre class="mermaid"><code>erDiagram
+    Driver ||--o{ DriverStationAccess : has
+    Station ||--o{ DriverStationAccess : grants
+    DriverStationAccess {
+        uuid DriverId PK,FK
+        uuid StationId PK,FK
+        datetime GrantedAt
+        datetime ExpiresAt
+        string GrantedBy
+    }</code></pre>
+<p>If the relationship has its own attributes (granted at, role, expires at), it is not a plain link. It is an entity (<code>DriverStationAccess</code>, <code>Enrollment</code>, <code>Membership</code>). Give it a proper name and treat it as such.</p>
+<p><strong>Avoid:</strong> comma-separated IDs in a column (<code>StationIds = "1,2,3"</code>) or arrays for relationships you need to query/join/constrain. You lose referential integrity and indexing.</p>
+<p><em>Exception:</em> PostgreSQL arrays are fine for <strong>small, non-relational tag-like data</strong> you never join on (e.g., <code>tags text[]</code> with a GIN index).</p>
+<h3 id="4-when-to-separate-a-table-independent-lifecycle">4. When to Separate a Table (Independent Lifecycle)<a class="headerlink" href="#4-when-to-separate-a-table-independent-lifecycle" title="Permanent link">&para;</a></h3>
+<p><strong>Separate when the thing:</strong>
+- is created at a different time than its parent,
+- is updated at a different rate,
+- can exist after the parent is gone (audit, history),
+- is owned by a different module/team,
+- has its own status machine, retries, or timestamps.</p>
+<table>
+<thead>
+<tr>
+<th>Looks like a column</th>
+<th>Should be its own table because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Swap.PaymentStatus</code>, <code>Swap.PaymentRef</code>, <code>Swap.PaidAt</code>, <code>Swap.RefundedAt</code></td>
+<td>Payment has its own lifecycle (pending, captured, refunded, retried). Move to <code>Payment</code>.</td>
+</tr>
+<tr>
+<td><code>Order.ShippingStatus</code>, <code>TrackingNumber</code>, ...</td>
+<td>Shipment can be partial, multiple, and returned.</td>
+</tr>
+<tr>
+<td><code>User.Phone1</code>, <code>Phone2</code>, <code>Phone3</code></td>
+<td>Phones are a collection → <code>UserPhone</code> table.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-separating-frequently-updated-data-from-static-data">5. Separating Frequently Updated Data from Static Data<a class="headerlink" href="#5-separating-frequently-updated-data-from-static-data" title="Permanent link">&para;</a></h3>
+<p>PostgreSQL uses MVCC: <strong>every UPDATE writes a new row version</strong> (a "tuple") and leaves a dead one for VACUUM. Updating one tiny column on a wide row rewrites the whole row.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph "Bad: wide row, hot column"
+      A["Battery row (20 columns)
+      + soc updated every 5s"]
+    end
+    subgraph "Better: split"
+      B["Battery (static, 20 cols)"]
+      C["BatteryTelemetry (4 cols, hot)"]
+    end</code></pre>
+<p><strong>Impact:</strong> less write amplification, less bloat, smaller hot table that fits in memory, fewer index updates. Also consider HOT updates (don't index the frequently updated column).</p>
+<blockquote>
+<p><strong>Even better for very high write rates:</strong> don't update at all. Append telemetry points into a time-series table (or TimescaleDB / ClickHouse) and keep only the <em>latest</em> value in Redis or a small table.</p>
+</blockquote>
+<h3 id="6-foreign-keys-when-to-use-them">6. Foreign Keys: When to Use Them<a class="headerlink" href="#6-foreign-keys-when-to-use-them" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Use FK</th>
+<th>Skip FK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal OLTP tables in one database</td>
+<td>Cross-database or cross-service references (impossible)</td>
+</tr>
+<tr>
+<td>Data integrity matters (orders → customers)</td>
+<td>Extremely high-volume append-only tables where FK check overhead is measured and unacceptable</td>
+</tr>
+<tr>
+<td>You want the DB to prevent orphans</td>
+<td>Bulk-loading staging tables</td>
+</tr>
+<tr>
+<td></td>
+<td>Event/log tables referencing IDs that may be archived</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[Best practice]</strong> Default to FKs. They are cheap compared to the bugs they prevent. Remove them only with measured justification, and then add a reconciliation job to detect orphans.</p>
+<h3 id="7-nullable-relationships">7. Nullable Relationships<a class="headerlink" href="#7-nullable-relationships" title="Permanent link">&para;</a></h3>
+<p>A nullable FK means "this relationship is optional <strong>or</strong> unknown <strong>or</strong> not yet set." These are three different meanings. Be explicit.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOT NULL FK</code></td>
+<td>The relationship is mandatory for the entity to be valid.</td>
+</tr>
+<tr>
+<td><code>NULL FK</code></td>
+<td>Truly optional (e.g., <code>Order.CouponId</code>).</td>
+</tr>
+<tr>
+<td>Separate table</td>
+<td>Many columns are null together for most rows (e.g., <code>Customer.CompanyName</code>, <code>VatNumber</code>, <code>CompanyAddress</code> are null for 95% of customers → <code>CustomerCompany</code> 1:1).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>[Red flag]</strong> A table where many columns are "null unless Type = X" is hiding sub-types. Split by type, or use a typed JSON column with validation, or table-per-subtype.</p>
+</blockquote>
+<h3 id="8-cascading-deletes">8. Cascading Deletes<a class="headerlink" href="#8-cascading-deletes" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Delete Customer] --&gt; B{ON DELETE ?}
+    B --&gt;|CASCADE| C[Orders deleted too. Invoices gone. Audit lost.]
+    B --&gt;|RESTRICT| D[Delete blocked while orders exist. Safe.]
+    B --&gt;|SET NULL| E[Orders remain, CustomerId becomes null. Maybe confusing.]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Use CASCADE when</th>
+<th>Avoid CASCADE when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Child has <strong>no meaning without parent</strong> (<code>OrderItem</code> without <code>Order</code>; <code>ShoppingCartLine</code> without <code>Cart</code>)</td>
+<td>Child is a <strong>business record</strong> (orders, payments, transactions, audit)</td>
+</tr>
+<tr>
+<td>Child volume is small and bounded</td>
+<td>Parent can have thousands/millions of children (one DELETE locks and logs a huge amount)</td>
+</tr>
+<tr>
+<td>It is internal/ephemeral data</td>
+<td>Legal/financial retention applies</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tricks:</strong>
+- Cascading a delete over millions of rows can lock tables and bloat the WAL. For big data, delete in <strong>batches</strong> or <strong>drop partitions</strong>.
+- Prefer <strong>soft delete</strong> for business entities (see 1.4) and <strong>hard delete + cascade</strong> only for owned, ephemeral children.
+- EF Core: be aware of its default cascade conventions; configure explicitly with <code>OnDelete(DeleteBehavior.Restrict)</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">modelBuilder</span><span class="p">.</span><span class="n">Entity</span><span class="o">&lt;</span><span class="n">Order</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">HasMany</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Items</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithOne</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">Order</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">HasForeignKey</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">OrderId</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">OnDelete</span><span class="p">(</span><span class="n">DeleteBehavior</span><span class="p">.</span><span class="n">Cascade</span><span class="p">);</span><span class="w">      </span><span class="c1">// items belong to order</span>
+
+<span class="n">modelBuilder</span><span class="p">.</span><span class="n">Entity</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">HasMany</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">Orders</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">WithOne</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Customer</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">HasForeignKey</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">CustomerId</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">OnDelete</span><span class="p">(</span><span class="n">DeleteBehavior</span><span class="p">.</span><span class="n">Restrict</span><span class="p">);</span><span class="w">     </span><span class="c1">// never lose orders because a customer row is removed</span>
+</code></pre></div>
+<h3 id="9-good-vs-bad-design-quick-gallery">9. Good vs. Bad Design: Quick Gallery<a class="headerlink" href="#9-good-vs-bad-design-quick-gallery" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bad</th>
+<th>Why bad</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Swap(Id, BatteryId1, BatteryId2, BatteryId3)</code></td>
+<td>Repeating columns</td>
+<td><code>BatteryTransaction</code> rows</td>
+</tr>
+<tr>
+<td><code>User(Id, RoleNames "Admin,Editor")</code></td>
+<td>Packed list, no integrity</td>
+<td><code>UserRole</code> junction</td>
+</tr>
+<tr>
+<td><code>Order(Id, Status "pending")</code> free-text</td>
+<td>Typos, no constraint</td>
+<td>enum/lookup + CHECK</td>
+</tr>
+<tr>
+<td><code>Payment</code> columns inside <code>Order</code></td>
+<td>Different lifecycle</td>
+<td>Separate <code>Payment</code> table</td>
+</tr>
+<tr>
+<td><code>ON DELETE CASCADE</code> from <code>Customer</code> → <code>Order</code></td>
+<td>Silent data loss</td>
+<td>RESTRICT + soft delete</td>
+</tr>
+<tr>
+<td>One giant <code>Settings</code> table with <code>Key/Value</code> for everything</td>
+<td>No types/constraints, hard to query</td>
+<td>Typed tables, or JSONB with schema validation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-when-not-to-over-split">10. When NOT to Over-Split<a class="headerlink" href="#10-when-not-to-over-split" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Splitting into 1:1 tables without an actual different lifecycle or size reason.</li>
+<li>Creating a junction table for a relationship that will always be 1:1 or 1:many.</li>
+<li>Creating lookup tables for values that never change and have no attributes (a CHECK or enum is simpler).</li>
+</ul>
+<hr />
+<h2 id="13-columns-flags-enums-statuses-lookup-tables-separate-tables-jsonb">1.3 Columns: Flags, Enums, Statuses, Lookup Tables, Separate Tables, JSONB<a class="headerlink" href="#13-columns-flags-enums-statuses-lookup-tables-separate-tables-jsonb" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-problem_2">1. The Problem<a class="headerlink" href="#1-the-problem_2" title="Permanent link">&para;</a></h3>
+<p>A single <code>IsActive</code> boolean seems harmless. Six months later you need "suspended", "pending verification", "blocked by fraud", and "deactivated by user". Now you have <code>IsActive</code>, <code>IsSuspended</code>, <code>IsBlocked</code>, <code>IsPending</code>: <strong>combinations that are physically possible but logically impossible</strong> (<code>IsActive = true AND IsBlocked = true</code>).</p>
+<h3 id="2-the-mental-model_2">2. The Mental Model<a class="headerlink" href="#2-the-mental-model_2" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>A column should represent either a <em>fact</em> or a <em>state</em>.</strong>
+- <strong>Fact</strong>: something that happened or is true, usually immutable (<code>CreatedAt</code>, <code>PaidAt</code>, <code>CancelledAt</code>).
+- <strong>State</strong>: where the entity is <em>right now</em> in a lifecycle (<code>Pending → Processing → Completed</code>).</p>
+<p>Boolean flags are for simple on/off states that <strong>will never</strong> become a lifecycle. When a lifecycle appears, use a status.</p>
+</blockquote>
+<h3 id="3-the-decision-guide">3. The Decision Guide<a class="headerlink" href="#3-the-decision-guide" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[I need to store X about an entity] --&gt; B{Is it a single yes/no fact, permanent in meaning?}
+    B -- Yes --&gt; C{Will it ever need more than 2 states, or a reason, or a timestamp?}
+    C -- No --&gt; D[Boolean flag. Example: IsEmailVerified]
+    C -- Yes --&gt; E[Timestamp column or Status]
+    B -- No --&gt; F{Is it a lifecycle with defined transitions?}
+    F -- Yes --&gt; G{Do values change often, carry attributes, or need runtime admin editing?}
+    G -- No --&gt; H[Status as enum / text with CHECK]
+    G -- Yes --&gt; I[Lookup table]
+    F -- No --&gt; J{Is it a collection or has its own attributes/lifecycle?}
+    J -- Yes --&gt; K[Separate table]
+    J -- No --&gt; L{Is it flexible, sparse, vendor-specific, rarely queried?}
+    L -- Yes --&gt; M[JSONB column]
+    L -- No --&gt; N[Plain typed column]</code></pre>
+<h3 id="4-option-by-option">4. Option-by-Option<a class="headerlink" href="#4-option-by-option" title="Permanent link">&para;</a></h3>
+<h4 id="boolean-flags-isactive-isdeleted-iscompleted">Boolean Flags: <code>IsActive</code>, <code>IsDeleted</code>, <code>IsCompleted</code><a class="headerlink" href="#boolean-flags-isactive-isdeleted-iscompleted" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsEmailVerified</code></td>
+<td>Fine. But consider <code>EmailVerifiedAt timestamptz NULL</code>: it gives you the boolean <strong>and</strong> when.</td>
+</tr>
+<tr>
+<td><code>IsDeleted</code></td>
+<td>Acceptable for soft delete, but consider <code>DeletedAt</code> (+ <code>DeletedBy</code>). Also remember partial indexes (<code>WHERE deleted_at IS NULL</code>).</td>
+</tr>
+<tr>
+<td><code>IsActive</code></td>
+<td><strong>Suspicious.</strong> "Active" usually hides multiple states (suspended, banned, archived). Ask "what are the other reasons it is inactive?"</td>
+</tr>
+<tr>
+<td><code>IsCompleted</code></td>
+<td><strong>Usually a status in disguise.</strong> Completed vs. what? Pending? Failed? Cancelled? Use a status.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of thumb:</strong> <em>If you can imagine the question "why is it false?", you need a status or a reason, not a boolean.</em></p>
+<p><strong>Trick: timestamp instead of boolean.</strong> <code>CompletedAt IS NOT NULL</code> tells you both <strong>that</strong> and <strong>when</strong>. It costs 8 bytes instead of 1, but answers future questions for free (SLA, durations, reporting).</p>
+<h4 id="status-columns">Status Columns<a class="headerlink" href="#status-columns" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">swap</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">          </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">status</span><span class="w">      </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'Started'</span><span class="p">,</span><span class="s1">'InProgress'</span><span class="p">,</span><span class="s1">'Finished'</span><span class="p">,</span><span class="s1">'Failed'</span><span class="p">,</span><span class="s1">'Cancelled'</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">started_at</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">finished_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Finished'</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">finished_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">)</span><span class="w">  </span><span class="c1">-- state/data consistency rule in the DB</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>Use statuses when the entity moves through a lifecycle. Pair with:
+- <strong>A state machine in code</strong> (who can transition where) so invalid transitions are rejected.
+- <strong>A status history table</strong> if you need to know <em>when</em> and <em>why</em> it changed (see 1.4).
+- <strong>A CHECK constraint</strong> tying status to required fields (above).</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Started
+    Started --&gt; InProgress: battery removed
+    InProgress --&gt; Finished: new battery locked
+    InProgress --&gt; Failed: hardware error
+    Started --&gt; Cancelled: user cancels
+    Finished --&gt; [*]
+    Failed --&gt; [*]
+    Cancelled --&gt; [*]</code></pre>
+<p><strong>Enum storage options in PostgreSQL / EF Core:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Storage</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code> (C# enum default)</td>
+<td>Compact, fast</td>
+<td>Unreadable in raw SQL and BI tools; reordering enums in code silently breaks data</td>
+</tr>
+<tr>
+<td><code>text</code> (stored as string)</td>
+<td>Readable, safe against reordering</td>
+<td>Slightly larger; typos unless CHECK</td>
+</tr>
+<tr>
+<td>PostgreSQL native <code>ENUM</code></td>
+<td>Compact + readable</td>
+<td>Painful to modify/remove values; migrations are awkward</td>
+</tr>
+<tr>
+<td>Lookup table + FK</td>
+<td>Admin-editable, has attributes</td>
+<td>An extra JOIN or cache</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[Context-dependent] recommendation:</strong> For most services, store as <code>text</code> with a CHECK constraint, and map in EF Core with <code>.HasConversion&lt;string&gt;()</code>. It is readable by analysts and robust against enum reordering.</p>
+<div class="highlight"><pre><span></span><code><span class="n">modelBuilder</span><span class="p">.</span><span class="n">Entity</span><span class="o">&lt;</span><span class="n">Swap</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Property</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">HasConversion</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">HasMaxLength</span><span class="p">(</span><span class="mi">32</span><span class="p">);</span>
+</code></pre></div>
+<h4 id="lookup--reference-tables">Lookup / Reference Tables<a class="headerlink" href="#lookup--reference-tables" title="Permanent link">&para;</a></h4>
+<p>Use when values:
+- have <strong>attributes</strong> (display name, color, sort order, <code>IsTerminal</code>, <code>RequiresApproval</code>),
+- are <strong>editable at runtime</strong> by admins,
+- are <strong>referenced by many tables</strong> and should be FK-enforced,
+- need <strong>localization</strong>.</p>
+<p>Do <strong>not</strong> use a lookup table for 3 fixed values like <code>Direction IN ('IN','OUT')</code>; a CHECK constraint is simpler.</p>
+<h4 id="separate-relational-tables">Separate Relational Tables<a class="headerlink" href="#separate-relational-tables" title="Permanent link">&para;</a></h4>
+<p>Promote a column to a table when:
+- it can have <strong>multiple values</strong> (phones, addresses, tags with attributes),
+- it has its <strong>own attributes</strong> (the "address" has type, validity period),
+- it has an <strong>independent lifecycle</strong> (see 1.2),
+- you need to <strong>query/join/aggregate</strong> over it.</p>
+<h4 id="json--jsonb">JSON / JSONB<a class="headerlink" href="#json--jsonb" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>flowchart LR
+    A[Need flexible data] --&gt; B{Do you filter, join, aggregate, or constrain on it?}
+    B -- Often --&gt; C[Use columns / tables]
+    B -- Rarely --&gt; D{Is the shape variable or vendor-specific?}
+    D -- Yes --&gt; E[JSONB is a good fit]
+    D -- No --&gt; C</code></pre>
+<p><strong>Good JSONB uses:</strong>
+- Raw third-party payloads (keep the original response for debugging).
+- Per-tenant custom fields.
+- Event payloads in an outbox/audit table.
+- Sparse optional attributes.</p>
+<p><strong>Bad JSONB uses:</strong>
+- Core business fields you filter on constantly (<code>payload-&gt;&gt;'status'</code>).
+- Relationships (<code>{"stationIds":[...]}</code>): no FKs.
+- Anything needing strict types and constraints.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- If you must query inside JSONB, index it deliberately</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_notification_payload_gin</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">notification</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">payload</span><span class="w"> </span><span class="n">jsonb_path_ops</span><span class="p">);</span>
+
+<span class="c1">-- Better: promote hot fields to real columns (generated columns)</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">operation_request</span>
+<span class="w">  </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">station_code</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="n">payload</span><span class="o">-&gt;&gt;</span><span class="s1">'stationCode'</span><span class="p">)</span><span class="w"> </span><span class="n">STORED</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_op_req_station_code</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">operation_request</span><span class="p">(</span><span class="n">station_code</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="5-consequences-matrix">5. Consequences Matrix<a class="headerlink" href="#5-consequences-matrix" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Future requirements</th>
+<th>Query complexity</th>
+<th>Indexing</th>
+<th>Business logic</th>
+<th>DB constraints</th>
+<th>Reporting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boolean</td>
+<td>Rigid; becomes multiple flags</td>
+<td>Simple</td>
+<td>Low selectivity (2 values); partial index helps</td>
+<td>Easy at first, messy later</td>
+<td>Simple</td>
+<td>Poor: no "when/why"</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>Flexible: gives when</td>
+<td>Simple (<code>IS NULL</code>)</td>
+<td>Partial index on NULL/NOT NULL</td>
+<td>Easy</td>
+<td>Can CHECK against status</td>
+<td><strong>Great</strong></td>
+</tr>
+<tr>
+<td>Status (text/enum)</td>
+<td>Add values easily</td>
+<td>Simple (<code>= 'Pending'</code>)</td>
+<td>Often a <strong>partial index</strong> per hot status</td>
+<td>State machine in code</td>
+<td>CHECK</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Lookup table</td>
+<td>Admin-extensible</td>
+<td>JOIN or cached</td>
+<td>FK index</td>
+<td>Data-driven rules</td>
+<td>FK</td>
+<td>Good, with attributes</td>
+</tr>
+<tr>
+<td>Separate table</td>
+<td>Very flexible</td>
+<td>JOINs</td>
+<td>Own indexes</td>
+<td>Own rules</td>
+<td>FKs</td>
+<td>Great</td>
+</tr>
+<tr>
+<td>JSONB</td>
+<td>Very flexible</td>
+<td>Harder</td>
+<td>GIN or generated columns</td>
+<td>Validation in app only</td>
+<td>Weak</td>
+<td>Weak unless promoted</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-practical-example-processing-records-and-indexing">6. Practical Example: "Processing" Records and Indexing<a class="headerlink" href="#6-practical-example-processing-records-and-indexing" title="Permanent link">&para;</a></h3>
+<p>You have 50M rows in <code>operation_request</code>. 99.9% are <code>Completed</code>. A worker needs only the <code>Pending</code> ones.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Tiny index covering only the rows the worker ever reads</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_op_req_pending</span>
+<span class="k">ON</span><span class="w"> </span><span class="n">operation_request</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Pending'</span><span class="p">;</span>
+</code></pre></div>
+<p>This is why <strong>status + partial index</strong> is powerful: the index stays small no matter how big the table gets.</p>
+<h3 id="7-failure-scenarios">7. Failure Scenarios<a class="headerlink" href="#7-failure-scenarios" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Impossible state combinations</strong> (<code>IsActive=true AND IsDeleted=true</code>): use a single status or CHECK.</li>
+<li><strong>Enum value reorder</strong> in C# silently changes meaning of stored ints.</li>
+<li><strong>Status updated without checking current status</strong> → two workers overwrite each other. Use conditional updates:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">operation_request</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Processing'</span><span class="p">,</span><span class="w"> </span><span class="n">locked_at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">@</span><span class="n">id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Pending'</span><span class="p">;</span><span class="w">   </span><span class="c1">-- check rows affected = 1</span>
+</code></pre></div>
+<h3 id="8-tricks--tips">8. Tricks &amp; Tips<a class="headerlink" href="#8-tricks--tips" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Prefer <strong><code>...At</code> timestamps</strong> over booleans for events: <code>CompletedAt</code>, <code>VerifiedAt</code>, <code>DeletedAt</code>.</li>
+<li>If you have 3+ related boolean flags, you almost certainly need one status.</li>
+<li>Statuses should name <strong>business states</strong>, not technical steps (<code>AwaitingPayment</code>, not <code>Step2</code>).</li>
+<li>Always define <strong>which statuses are terminal</strong>.</li>
+<li>Keep a <strong>status history</strong> when "when did it change and who changed it" matters.</li>
+</ul>
+<h3 id="9-when-not-to-use-what">9. When NOT to Use What<a class="headerlink" href="#9-when-not-to-use-what" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Don't use</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boolean</td>
+<td>A lifecycle or reason may ever be needed</td>
+</tr>
+<tr>
+<td>Lookup table</td>
+<td>Values are fixed and have no attributes</td>
+</tr>
+<tr>
+<td>Native PG ENUM</td>
+<td>Values change frequently</td>
+</tr>
+<tr>
+<td>JSONB</td>
+<td>You filter/join/aggregate on those fields in hot paths</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>The thing is genuinely a fact that happened once (use a timestamp)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-database-design-for-future-requirements">1.4 Database Design for Future Requirements<a class="headerlink" href="#14-database-design-for-future-requirements" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-problem_3">1. The Problem<a class="headerlink" href="#1-the-problem_3" title="Permanent link">&para;</a></h3>
+<p>The system works at launch. Then the business asks:</p>
+<ul>
+<li>"What was the status of this order last Tuesday?"</li>
+<li>"Who changed this price, and what was it before?"</li>
+<li>"Delete this customer's data (GDPR) but keep the financial reports."</li>
+<li>"Show me all swaps for the last 2 years."</li>
+<li>"We need a new field on 40 million rows. No downtime."</li>
+</ul>
+<p>Designs that can't answer these need painful retrofits.</p>
+<h3 id="2-the-mental-model_3">2. The Mental Model<a class="headerlink" href="#2-the-mental-model_3" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Current state tables answer "what is true now?" History tables answer "what was true then, and how did it change?"</strong>
+Decide early which entities need history. Retrofitting history means you've <strong>already lost</strong> the data from before.</p>
+</blockquote>
+<pre class="mermaid"><code>flowchart LR
+    A[Business event happens] --&gt; B[Update current state table]
+    A --&gt; C[Append to history / event table]
+    B --&gt; D[Fast queries: what is true now]
+    C --&gt; E[Audit, analytics, debugging, replay]</code></pre>
+<h3 id="3-data-ownership">3. Data Ownership<a class="headerlink" href="#3-data-ownership" title="Permanent link">&para;</a></h3>
+<p><strong>Question:</strong> <em>Which module/service is allowed to write this table?</em></p>
+<ul>
+<li><strong>One writer per table</strong> (ideally). Others read via an API, event, or read model.</li>
+<li>Shared write access across services leads to hidden coupling, conflicting rules, and impossible schema changes.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    subgraph sg2["Swap Service"]
+      S[(swap DB)]
+    end
+    subgraph sg3["Billing Service"]
+      B[(billing DB)]
+    end
+    subgraph sg4["Notification Service"]
+      N[(notification DB)]
+    end
+    S -- "SwapFinished event" --&gt; B
+    S -- "SwapFinished event" --&gt; N</code></pre>
+<p><strong>Practical rule:</strong> if two modules both <code>UPDATE</code> the same table, you have no owner. Pick one, and let the other send a command/event.</p>
+<p>Why it matters later: when you need to scale, extract a microservice, or change a schema, a single owner makes that possible.</p>
+<h3 id="4-soft-delete-vs-hard-delete">4. Soft Delete vs. Hard Delete<a class="headerlink" href="#4-soft-delete-vs-hard-delete" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Soft delete (<code>DeletedAt</code>)</th>
+<th>Hard delete (<code>DELETE</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recovery</td>
+<td>Easy undo</td>
+<td>Only from backup</td>
+</tr>
+<tr>
+<td>Audit/legal</td>
+<td>Keeps record</td>
+<td>Gone</td>
+</tr>
+<tr>
+<td>Query complexity</td>
+<td>Every query must filter <code>DeletedAt IS NULL</code> (forget once → data leak)</td>
+<td>Simple</td>
+</tr>
+<tr>
+<td>Unique constraints</td>
+<td>Tricky (deleted row still holds the unique value)</td>
+<td>Simple</td>
+</tr>
+<tr>
+<td>Table growth</td>
+<td>Never shrinks</td>
+<td>Shrinks</td>
+</tr>
+<tr>
+<td>GDPR "right to erasure"</td>
+<td>Conflicts (need anonymization)</td>
+<td>Compatible</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practical guidance:</strong></p>
+<ul>
+<li><strong>Soft delete</strong> for business entities with references and audit needs (customers, orders, stations).</li>
+<li><strong>Hard delete</strong> for ephemeral/owned data (sessions, cart lines, temp tokens, old logs after retention).</li>
+<li><strong>Anonymize</strong> for privacy deletion: overwrite PII, keep the row to preserve referential integrity and financial totals.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Unique constraint that ignores soft-deleted rows</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ux_user_email_active</span>
+<span class="k">ON</span><span class="w"> </span><span class="ss">"user"</span><span class="p">(</span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">deleted_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// EF Core: global query filter so no one forgets</span>
+<span class="n">modelBuilder</span><span class="p">.</span><span class="n">Entity</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">().</span><span class="n">HasQueryFilter</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">DeletedAt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">);</span>
+<span class="c1">// Use IgnoreQueryFilters() deliberately when you need deleted rows</span>
+</code></pre></div>
+<blockquote>
+<p><strong>[Red flag]</strong> Soft delete on a table that is also high-volume and append-only (events, telemetry): you almost never want it. Use retention/partition drop instead.</p>
+</blockquote>
+<h3 id="5-status-history">5. Status History<a class="headerlink" href="#5-status-history" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>erDiagram
+    Swap ||--o{ SwapStatusHistory : "has"
+    SwapStatusHistory {
+        bigint Id PK
+        uuid SwapId FK
+        string FromStatus
+        string ToStatus
+        string Reason
+        string ChangedBy
+        datetime ChangedAt
+    }</code></pre>
+<p><strong>What it helps with later:</strong>
+- "How long did swaps spend in <code>InProgress</code>?" (SLA, bottlenecks)
+- "Why was this swap marked failed?" (support)
+- "Did the user finish before or after the station timed out?" (disputes)
+- Detecting invalid transitions or flapping states.</p>
+<p><strong>How to write it safely:</strong> in the <strong>same transaction</strong> as the status change.</p>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">tx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="n">Database</span><span class="p">.</span><span class="n">BeginTransactionAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">swap</span><span class="p">.</span><span class="n">Status</span><span class="p">;</span>
+<span class="n">swap</span><span class="p">.</span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SwapStatus</span><span class="p">.</span><span class="n">Finished</span><span class="p">;</span>
+<span class="n">swap</span><span class="p">.</span><span class="n">FinishedAt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clock</span><span class="p">.</span><span class="n">UtcNow</span><span class="p">;</span>
+<span class="n">db</span><span class="p">.</span><span class="n">SwapStatusHistory</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SwapStatusHistory</span><span class="p">(</span><span class="n">swap</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="k">from</span><span class="p">,</span><span class="w"> </span><span class="n">swap</span><span class="p">.</span><span class="n">Status</span><span class="p">,</span><span class="w"> </span><span class="s">"Station confirmed"</span><span class="p">,</span><span class="w"> </span><span class="n">actor</span><span class="p">));</span>
+<span class="k">await</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="n">SaveChangesAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="n">CommitAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="6-audit-tables">6. Audit Tables<a class="headerlink" href="#6-audit-tables" title="Permanent link">&para;</a></h3>
+<p>Audit = "who changed what, when, from what to what."</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Good for</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CreatedAt/CreatedBy/UpdatedAt/UpdatedBy</code> columns</td>
+<td>Basic traceability</td>
+<td>Almost free</td>
+</tr>
+<tr>
+<td>Generic audit table (<code>EntityName, EntityId, OldValues jsonb, NewValues jsonb, ChangedBy, ChangedAt</code>)</td>
+<td>Compliance, "who changed price?"</td>
+<td>Write amplification</td>
+</tr>
+<tr>
+<td>Temporal tables / triggers</td>
+<td>Full row history</td>
+<td>Storage + complexity</td>
+</tr>
+<tr>
+<td>Event sourcing</td>
+<td>Everything is derived from events</td>
+<td><strong>High</strong> complexity; rarely needed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tip:</strong> audit only entities where it matters (price lists, permissions, financial data). Don't audit everything.</p>
+<h3 id="7-event-history">7. Event History<a class="headerlink" href="#7-event-history" title="Permanent link">&para;</a></h3>
+<p>Distinguish <strong>audit</strong> ("someone edited row") from <strong>domain events</strong> ("SwapFinished happened"). Domain events are business facts; they feed outbox, analytics, notifications, and integrations.</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">swap_event</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">          </span><span class="n">bigserial</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">swap_id</span><span class="w">     </span><span class="n">uuid</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">type</span><span class="w">        </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">         </span><span class="c1">-- 'SwapStarted', 'BatteryRemoved', 'SwapFinished'</span>
+<span class="w">    </span><span class="n">payload</span><span class="w">     </span><span class="n">jsonb</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">occurred_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_swap_event_swap_id</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">swap_event</span><span class="w"> </span><span class="p">(</span><span class="n">swap_id</span><span class="p">,</span><span class="w"> </span><span class="n">occurred_at</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="8-versioning">8. Versioning<a class="headerlink" href="#8-versioning" title="Permanent link">&para;</a></h3>
+<p>Where versioning shows up:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why version it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pricing rules / tariffs</td>
+<td>Old swaps must be priced by the rule valid <strong>at that time</strong></td>
+</tr>
+<tr>
+<td>Notification templates</td>
+<td>Re-render historical notifications accurately</td>
+</tr>
+<tr>
+<td>API contracts</td>
+<td>Don't break existing clients (<code>/v1</code>, <code>/v2</code>)</td>
+</tr>
+<tr>
+<td>Message schemas</td>
+<td>Consumers on old versions must keep working during rollouts</td>
+</tr>
+<tr>
+<td>Rows (optimistic concurrency)</td>
+<td>Prevent lost updates</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1">// Optimistic concurrency with PostgreSQL xmin in EF Core (Npgsql)</span>
+<span class="n">modelBuilder</span><span class="p">.</span><span class="n">Entity</span><span class="o">&lt;</span><span class="n">Swap</span><span class="o">&gt;</span><span class="p">().</span><span class="n">UseXminAsConcurrencyToken</span><span class="p">();</span>
+<span class="c1">// If two users update the same row, the second SaveChanges throws DbUpdateConcurrencyException</span>
+</code></pre></div>
+<p><strong>Tariff example:</strong> instead of a single <code>price</code> column, use validity ranges:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tariff</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">          </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">station_id</span><span class="w">  </span><span class="n">uuid</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">price_per_swap</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">valid_from</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">valid_to</span><span class="w">    </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">EXCLUDE</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gist</span><span class="w"> </span><span class="p">(</span><span class="n">station_id</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="o">=</span><span class="p">,</span><span class="w"> </span><span class="n">tstzrange</span><span class="p">(</span><span class="n">valid_from</span><span class="p">,</span><span class="w"> </span><span class="n">valid_to</span><span class="p">)</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w">  </span><span class="c1">-- no overlapping ranges</span>
+<span class="p">);</span>
+</code></pre></div>
+<h3 id="9-data-retention">9. Data Retention<a class="headerlink" href="#9-data-retention" title="Permanent link">&para;</a></h3>
+<p>Decide <strong>at design time</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Typical retention</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw telemetry</td>
+<td>Days–weeks</td>
+<td>Partition drop</td>
+</tr>
+<tr>
+<td>Notifications delivered</td>
+<td>30–90 days hot, then archive</td>
+<td>Partition + archive to cold storage</td>
+</tr>
+<tr>
+<td>Financial transactions</td>
+<td>Years (legal)</td>
+<td>Archive, never delete casually</td>
+</tr>
+<tr>
+<td>Outbox/Inbox</td>
+<td>Days after processed</td>
+<td>Scheduled cleanup</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>Per policy</td>
+<td>Log platform</td>
+</tr>
+</tbody>
+</table>
+<p>Why this matters: retention drives partitioning choices (Part 4) and keeps tables from growing without bound.</p>
+<h3 id="10-schema-evolution-changing-tables-without-downtime">10. Schema Evolution (Changing Tables Without Downtime)<a class="headerlink" href="#10-schema-evolution-changing-tables-without-downtime" title="Permanent link">&para;</a></h3>
+<p><strong>The expand → migrate → contract pattern:</strong></p>
+<pre class="mermaid"><code>flowchart LR
+    A["1. Expand:
+    add new nullable column"] --&gt; B["2. Dual write:
+    app writes old + new"]
+    B --&gt; C["3. Backfill:
+    batch update old rows"]
+    C --&gt; D["4. Switch reads
+    to new column"]
+    D --&gt; E["5. Contract:
+    drop old column"]</code></pre>
+<p><strong>Dangerous operations on big tables (PostgreSQL):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Risk</th>
+<th>Safer approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADD COLUMN ... DEFAULT &lt;volatile&gt;</code></td>
+<td>Table rewrite (older versions)</td>
+<td>Add nullable, backfill in batches, then set default</td>
+</tr>
+<tr>
+<td><code>ALTER COLUMN TYPE</code></td>
+<td>Full rewrite + lock</td>
+<td>New column + backfill + swap</td>
+</tr>
+<tr>
+<td><code>CREATE INDEX</code></td>
+<td>Blocks writes</td>
+<td><code>CREATE INDEX CONCURRENTLY</code></td>
+</tr>
+<tr>
+<td><code>ADD FOREIGN KEY</code></td>
+<td>Validates all rows under lock</td>
+<td><code>ADD CONSTRAINT ... NOT VALID</code> then <code>VALIDATE CONSTRAINT</code></td>
+</tr>
+<tr>
+<td><code>ADD NOT NULL</code></td>
+<td>Full scan</td>
+<td>Add <code>CHECK ... NOT VALID</code>, validate, then set NOT NULL</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">ix_swap_station_id_started_at</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">swap</span><span class="w"> </span><span class="p">(</span><span class="n">station_id</span><span class="p">,</span><span class="w"> </span><span class="n">started_at</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="11-how-to-spot-a-design-that-will-hurt-later">11. How to Spot a Design That Will Hurt Later<a class="headerlink" href="#11-how-to-spot-a-design-that-will-hurt-later" title="Permanent link">&para;</a></h3>
+<p>Ask these questions in design reviews:</p>
+<ol>
+<li>"Will this table have <strong>more than 10 million rows</strong>?" → Think indexing, partitioning, retention now.</li>
+<li>"Does anyone need to know <strong>what it looked like before</strong>?" → History.</li>
+<li>"Is there a column called <code>Status</code>, <code>Type</code>, or <code>Data</code> that is <strong>free text or JSON</strong>?" → Constraints.</li>
+<li>"Are there <strong>two writers</strong>?" → Ownership.</li>
+<li>"Is there a <strong>list stored in a column</strong>?" → Junction table.</li>
+<li>"Can we <strong>delete</strong> this? Legally? Practically?" → Soft delete/anonymization.</li>
+<li>"How would I add a field to this table <strong>with 100M rows</strong>?" → Schema evolution plan.</li>
+</ol>
+<h3 id="12-when-not-to-over-engineer">12. When NOT to Over-Engineer<a class="headerlink" href="#12-when-not-to-over-engineer" title="Permanent link">&para;</a></h3>
+<ul>
+<li>History tables on tiny reference data.</li>
+<li>Event sourcing when CRUD plus an audit table is enough.</li>
+<li>Full temporal tables for entities nobody ever asks about historically.</li>
+<li>Designing for billions of rows when you will have thousands. <strong>Design for 10×, not 10,000×.</strong></li>
+</ul>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../part-2-code-design-responsibilities-orchestration/" class="md-footer__link md-footer__link--next" aria-label="Next: 2. Code Design, Responsibilities &amp; Orchestration">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2. Code Design, Responsibilities & Orchestration
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/rough.js"></script>
+      
+        <script src="../../assets/arch.js"></script>
+      
+        <script src="../../assets/graph.js"></script>
+      
+    
+  </body>
+</html>

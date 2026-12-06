@@ -1,0 +1,5363 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical system design and backend engineering playbook, organized by topic.">
+      
+      
+      
+        <link rel="canonical" href="https://mohamedessamanwar.github.io/learning-concept/reliability/part-29-scalability-high-availability-fault-tolerance-and-si/">
+      
+      
+        <link rel="prev" href="../part-13-resilience-engineering-resilient-patterns/">
+      
+      
+        <link rel="next" href="../part-30-sagas-workflows-audit-and-the-transaction-table-inst/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>29. Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs) - Learning Concept</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-29--scalability-high-availability-fault-tolerance-and-single-points-of-failure-with-docker-compose-labs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning Concept" class="md-header__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Concept
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              29. Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../start-here/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Start here
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../foundations/" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../graph/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Knowledge graph
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning Concept" class="md-nav__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Concept
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations: Data & Code Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations: Data & Code Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/part-1-database-design-data-modeling-mindset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Database Design & Data Modeling Mindset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/part-2-code-design-responsibilities-orchestration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Code Design, Responsibilities & Orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/part-3-api-database-performance-mindset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. API & Database Performance Mindset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/part-4-large-database-high-volume-data-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Large Database & High-Volume Data Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/part-35-data-modeling-in-depth-from-business-rules-to-bytes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Data Modeling in Depth: From Business Rules to Bytes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/part-27-database-internals-how-things-work-inside/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Database Internals: How Things Work Inside
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/part-34-the-query-optimizer-and-ram-inside-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. The Query Optimizer and RAM Inside the Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caching & Redis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Caching & Redis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/part-5-caching-redis-design-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Caching & Redis Design Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/part-22-redis-in-depth-data-structures-recipes-topologies-an/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Redis in Depth: Data Structures, Recipes, Topologies and Failure Behavior
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event-Driven Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/part-6-event-driven-architecture-eda-messaging-pub-sub-strea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Event-Driven Architecture (EDA): Messaging, Pub/Sub, Streams, Ordering and Reliability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/part-12-communication-patterns-protocol-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Communication Patterns & Protocol Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reliability & Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reliability & Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-13-resilience-engineering-resilient-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Resilience Engineering & Resilient Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture sketch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#291-scalability-what-it-really-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.1 Scalability: What It Really Means
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.1 Scalability: What It Really Means">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#elasticity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elasticity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#292-failure-is-normal-fault-tolerance-vs-high-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.2 Failure Is Normal: Fault Tolerance vs. High Availability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.2 Failure Is Normal: Fault Tolerance vs. High Availability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#availability-math-for-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Availability Math for Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#293-single-points-of-failure-spof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.3 Single Points of Failure (SPOF)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.3 Single Points of Failure (SPOF)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-spof-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The SPOF Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#294-redundancy-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.4 Redundancy Patterns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.4 Redundancy Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#failure-domains-and-blast-radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Domains and Blast Radius
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#295-how-failover-actually-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.5 How Failover Actually Works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.5 How Failover Actually Works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quorum-math-why-odd-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quorum Math (why odd numbers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consensus-raft-in-one-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consensus (Raft in one paragraph)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#296-replication-models-and-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.6 Replication Models and Consistency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#297-health-checks-detection-and-graceful-degradation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.7 Health Checks, Detection, and Graceful Degradation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#298-lab-docker-compose-environments-to-see-it-for-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.8 Lab: Docker Compose Environments to See It for Real
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.8 Lab: Docker Compose Environments to See It for Real">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-1-stateless-api-3-behind-nginx--redis--postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 1: Stateless API ×3 behind Nginx (+ Redis + PostgreSQL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-2-postgresql-primary--streaming-replica-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 2: PostgreSQL Primary + Streaming Replica (Concept)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-3-rabbitmq-and-kafka-kraft-with-consumers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 3: RabbitMQ and Kafka (KRaft) with Consumers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-4-observability-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 4: Observability Stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compose-chaos-cheat-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compose Chaos Cheat Sheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#299-scalability--fault-tolerance-together-reference-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.9 Scalability + Fault Tolerance Together: Reference Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2910-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.10 Cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2911-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.11 Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-30-sagas-workflows-audit-and-the-transaction-table-inst/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-37-saga-deep-dive-implementation-isolation-compensation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Saga Deep Dive: Implementation, Isolation, Compensation and Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-23-incident-case-library-diagnose-mitigate-fix-prevent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Incident Case Library: Diagnose, Mitigate, Fix, Prevent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scalability & Capacity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scalability & Capacity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-8-scalability-performance-distributed-systems-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Scalability, Performance & Distributed Systems Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-19-scaling-databases-for-millions-of-reads-and-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Scaling Databases for Millions of Reads and Writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-20-advanced-scalability-capacity-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Advanced Scalability & Capacity Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-39-scalability-levers-config-driven-design-and-the-tech/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Scalability Levers, Config-Driven Design and the Technique → Benefit Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-17-efficiency-engineering-optimization-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Efficiency Engineering & Optimization Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime, Resources & Connections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runtime, Resources & Connections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-25-resource-mindset-cpu-ram-disk-network-parallelism-an/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Resource Mindset: CPU, RAM, Disk, Network, Parallelism and Capacity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-15-runtime-performance-cpu-memory-resource-starvation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Runtime Performance, CPU, Memory & Resource Starvation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-16-input-output-and-concurrency-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Input/Output and Concurrency Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-26-net-runtime-internals-garbage-collector-memory-threa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. .NET Runtime Internals: Garbage Collector, Memory, Thread Pool and Throughput Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-38-ram-budgeting-and-the-net-garbage-collector-in-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. RAM Budgeting and the .NET Garbage Collector in Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-14-connection-management-reconnection-strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Connection Management & Reconnection Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-33-tcp-connections-connection-pools-channels-and-multip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. TCP Connections, Connection Pools, Channels and Multiplexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-28-data-processing-batch-vs-stream-and-disk-vs-ram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Data Processing: Batch vs. Stream, and Disk vs. RAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Time & Streaming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-Time & Streaming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/part-31-real-time-delivery-lab-websocket-vs-server-sent-even/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Real-Time Delivery Lab: WebSocket vs. Server-Sent Events (and the Alternatives)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/part-36-streaming-data-from-the-database-to-the-front-end/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Streaming Data from the Database to the Front End
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Observability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/part-7-failure-thinking-observability-fault-tolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Failure Thinking, Observability & Fault Tolerance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/part-21-advanced-observability-seeing-inside-scaled-and-asyn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Advanced Observability: Seeing Inside Scaled and Asynchronous Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery & Data/AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Delivery & Data/AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/part-40-ci-cd-with-github-actions-from-pull-request-to-produ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. CI/CD with GitHub Actions: From Pull Request to Production
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/part-41-rag-and-vector-databases-concepts-internals-and-a-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41. RAG and Vector Databases: Concepts, Internals and a Hands-On Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice & Review
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Practice & Review
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-24-product-mindset-from-business-requirement-to-archite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Product Mindset: From Business Requirement to Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-9-code-review-tricks-engineering-red-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Code Review Tricks & Engineering Red Flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-10-decision-making-cheat-sheets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Decision-Making Cheat Sheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-11-practical-end-to-end-business-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Practical End-to-End Business Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-18-practical-engineering-examples-familiar-and-new-doma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Practical Engineering Examples: Familiar and New Domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-32-terminology-map-senior-ladder-and-question-bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Terminology Map, Senior Ladder and Question Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/appendix-a-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A – Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/appendix-b-sources-links-and-further-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix B – Sources, Links and Further Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/backpressure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backpressure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/cdc-and-debezium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDC and Debezium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/connection-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/consumer-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consumer groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/dead-letter-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dead-letter queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/event-sourcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sourcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/feature-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/garbage-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Garbage collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/github-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/high-availability-and-spof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High availability and SPOF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/idempotency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Idempotency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/mvcc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/object-storage-s3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object storage (S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/opentelemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenTelemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/outbox-pattern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outbox pattern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/partitioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/query-optimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query optimizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rag-and-vector-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG and vector search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rabbitmq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RabbitMQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/retry-and-backoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retry and backoff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/slo-and-error-budget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SLO and error budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/saga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saga
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/server-sent-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server-Sent Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/sharding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/thread-pool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thread pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/write-ahead-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write-ahead log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/grpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture sketch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#291-scalability-what-it-really-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.1 Scalability: What It Really Means
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.1 Scalability: What It Really Means">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#elasticity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elasticity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#292-failure-is-normal-fault-tolerance-vs-high-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.2 Failure Is Normal: Fault Tolerance vs. High Availability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.2 Failure Is Normal: Fault Tolerance vs. High Availability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#availability-math-for-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Availability Math for Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#293-single-points-of-failure-spof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.3 Single Points of Failure (SPOF)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.3 Single Points of Failure (SPOF)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-spof-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The SPOF Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#294-redundancy-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.4 Redundancy Patterns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.4 Redundancy Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#failure-domains-and-blast-radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Domains and Blast Radius
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#295-how-failover-actually-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.5 How Failover Actually Works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.5 How Failover Actually Works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quorum-math-why-odd-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quorum Math (why odd numbers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consensus-raft-in-one-paragraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consensus (Raft in one paragraph)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#296-replication-models-and-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.6 Replication Models and Consistency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#297-health-checks-detection-and-graceful-degradation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.7 Health Checks, Detection, and Graceful Degradation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#298-lab-docker-compose-environments-to-see-it-for-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.8 Lab: Docker Compose Environments to See It for Real
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29.8 Lab: Docker Compose Environments to See It for Real">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-1-stateless-api-3-behind-nginx--redis--postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 1: Stateless API ×3 behind Nginx (+ Redis + PostgreSQL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-2-postgresql-primary--streaming-replica-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 2: PostgreSQL Primary + Streaming Replica (Concept)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-3-rabbitmq-and-kafka-kraft-with-consumers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 3: RabbitMQ and Kafka (KRaft) with Consumers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-4-observability-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 4: Observability Stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compose-chaos-cheat-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compose Chaos Cheat Sheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#299-scalability--fault-tolerance-together-reference-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.9 Scalability + Fault Tolerance Together: Reference Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2910-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.10 Cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2911-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29.11 Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-29--scalability-high-availability-fault-tolerance-and-single-points-of-failure-with-docker-compose-labs">Part 29 – Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs)<a class="headerlink" href="#part-29--scalability-high-availability-fault-tolerance-and-single-points-of-failure-with-docker-compose-labs" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Related deep dives:</strong> <a href="../../scalability/part-39-scalability-levers-config-driven-design-and-the-tech/#part-39--scalability-levers-config-driven-design-and-the-technique--benefit-matrix">Part 39 – Scalability Levers, Config-Driven Design and the Technique → Benefit Matrix</a>, <a href="../../delivery/part-40-ci-cd-with-github-actions-from-pull-request-to-produ/#part-40--cicd-with-github-actions-from-pull-request-to-production">Part 40 – CI/CD with GitHub Actions: From Pull Request to Production</a>, <a href="../../runtime/part-33-tcp-connections-connection-pools-channels-and-multip/#part-33--tcp-connections-connection-pools-channels-and-multiplexing">Part 33 – TCP Connections, Connection Pools, Channels and Multiplexing</a></p>
+</blockquote>
+<h2 id="architecture-sketch">Architecture sketch<a class="headerlink" href="#architecture-sketch" title="Permanent link">&para;</a></h2>
+<pre class="arch"><code>{
+ "title": "High availability: no single point of failure",
+ "nodes": [
+  {
+   "id": "c",
+   "label": "Clients",
+   "type": "client",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "lb",
+   "label": "Load balancer\n(2 nodes)",
+   "type": "lb",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "a1",
+   "label": "API replica 1",
+   "type": "service",
+   "col": 2,
+   "row": 0
+  },
+  {
+   "id": "a2",
+   "label": "API replica 2",
+   "type": "service",
+   "col": 2,
+   "row": 2
+  },
+  {
+   "id": "p",
+   "label": "PG primary",
+   "type": "db",
+   "col": 3,
+   "row": 0
+  },
+  {
+   "id": "r1",
+   "label": "PG standby",
+   "type": "db",
+   "col": 4,
+   "row": 0
+  },
+  {
+   "id": "rd",
+   "label": "Redis\n+ replica",
+   "type": "cache",
+   "col": 3,
+   "row": 2
+  }
+ ],
+ "groups": [
+  {
+   "label": "Stateless tier: scale out",
+   "nodes": [
+    "a1",
+    "a2"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "c",
+   "lb"
+  ],
+  [
+   "lb",
+   "a1"
+  ],
+  [
+   "lb",
+   "a2"
+  ],
+  [
+   "a1",
+   "p",
+   "writes"
+  ],
+  [
+   "p",
+   "r1",
+   "stream WAL"
+  ],
+  [
+   "a2",
+   "rd",
+   "cache"
+  ]
+ ]
+}</code></pre>
+<blockquote>
+<p><strong>The mindset:</strong> a system is only as available as its <strong>weakest unreplicated component</strong>. Scalability answers <em>"can it handle more?"</em>; fault tolerance answers <em>"does it keep working when parts break?"</em>. You must be able to point at any box in a diagram and say <em>what happens when this dies</em>. Then you <strong>prove it</strong> by killing it, which is exactly what Docker Compose lets you do on your laptop.</p>
+</blockquote>
+<p><strong>Terms you must own:</strong> scalability (vertical/horizontal), elasticity, throughput, SPOF (single point of failure), redundancy, N+1, high availability (HA), fault tolerance, failure domain, blast radius, failover, health check, heartbeat, leader election, quorum, split brain, fencing, consensus (Raft/Paxos), replication (leader-follower, multi-leader, leaderless), CAP, PACELC, RTO/RPO, MTBF/MTTR, graceful degradation, chaos testing.</p>
+<hr />
+<h2 id="291-scalability-what-it-really-means">29.1 Scalability: What It Really Means<a class="headerlink" href="#291-scalability-what-it-really-means" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    L[Load grows&lt;br/&gt;users, data, requests] --&gt; S{System scales?}
+    S -- "Add resources → proportional capacity" --&gt; G[Scalable]
+    S -- "Adding resources doesn't help or degrades" --&gt; B[Bottleneck: serial part,&lt;br/&gt;shared state, single DB]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Dimension of scale</th>
+<th>Example</th>
+<th>Typical approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Load scalability</strong></td>
+<td>More requests/s</td>
+<td>Stateless horizontal scaling, caching, queues</td>
+</tr>
+<tr>
+<td><strong>Data scalability</strong></td>
+<td>More rows/GB</td>
+<td>Partitioning, sharding, archiving, columnar</td>
+</tr>
+<tr>
+<td><strong>Geographic scalability</strong></td>
+<td>Users worldwide</td>
+<td>CDN, multi-region, data locality</td>
+</tr>
+<tr>
+<td><strong>Organizational scalability</strong></td>
+<td>More teams</td>
+<td>Service/module boundaries, contracts</td>
+</tr>
+<tr>
+<td><strong>Operational scalability</strong></td>
+<td>More services</td>
+<td>Automation, observability, standardization</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scalable ≠ "uses microservices".</strong> A system scales when the <strong>bottleneck can be relieved by adding resources or splitting work</strong>, and each addition yields roughly proportional gains. Check every tier: web (easy), cache (moderate), database writes (hard), external dependencies (outside your control).</p>
+<h3 id="elasticity">Elasticity<a class="headerlink" href="#elasticity" title="Permanent link">&para;</a></h3>
+<p>Scaling <strong>up and down automatically</strong> with demand (autoscaling). Needs fast startup, stateless services, and downstream capacity (Part 20.3).</p>
+<hr />
+<h2 id="292-failure-is-normal-fault-tolerance-vs-high-availability">29.2 Failure Is Normal: Fault Tolerance vs. High Availability<a class="headerlink" href="#292-failure-is-normal-fault-tolerance-vs-high-availability" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Continues to function correctly over time</td>
+<td>Few failures, correct results</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>Fraction of time the service is usable</td>
+<td>99.9% ≈ 8.8 hours/year downtime allowed (arithmetic: 0.1% × 8,760 h)</td>
+</tr>
+<tr>
+<td><strong>High availability (HA)</strong></td>
+<td>Designed to minimize downtime via redundancy + fast failover</td>
+<td>Primary/standby DB with automatic promotion (a short interruption is acceptable)</td>
+</tr>
+<tr>
+<td><strong>Fault tolerance</strong></td>
+<td>Continues operating <strong>without interruption</strong> despite component failure</td>
+<td>Active-active nodes; request served by another node with no visible outage</td>
+</tr>
+<tr>
+<td><strong>Resilience</strong></td>
+<td>Ability to absorb, adapt, recover from failures</td>
+<td>Retries, breakers, degradation, recovery automation</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>Committed data not lost</td>
+<td>Replication, backups</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Availability target</th>
+<th>Allowed downtime per year (arithmetic)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99%</td>
+<td>≈ 87.6 hours</td>
+</tr>
+<tr>
+<td>99.9%</td>
+<td>≈ 8.76 hours</td>
+</tr>
+<tr>
+<td>99.99%</td>
+<td>≈ 52.6 minutes</td>
+</tr>
+<tr>
+<td>99.999%</td>
+<td>≈ 5.26 minutes</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Each extra nine costs disproportionately more</strong> (redundancy, automation, testing, people). Choose from <strong>the cost of downtime</strong>, not from prestige.</p>
+</blockquote>
+<h3 id="availability-math-for-dependencies">Availability Math for Dependencies<a class="headerlink" href="#availability-math-for-dependencies" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In series</strong> (all required): availability multiplies. Three components at 99.9% each → <code>0.999³ ≈ 99.7%</code>.</li>
+<li><strong>In parallel</strong> (any one sufficient, redundant): unavailability multiplies. Two independent replicas at 99.9% → <code>1 − (0.001)² = 99.9999%</code> (if failures are truly independent and failover works).</li>
+</ul>
+<p><pre class="mermaid"><code>flowchart LR
+    subgraph sg1["Series: all must work"]
+        A1[LB] --&gt; B1[API] --&gt; C1[DB primary]
+    end
+    subgraph sg2["Parallel: any one works"]
+        LB2[LB] --&gt; API1[API 1]
+        LB2 --&gt; API2[API 2]
+        LB2 --&gt; API3[API 3]
+    end</code></pre>
+<strong>Lesson:</strong> every hard dependency on the request path <em>lowers</em> availability; every genuinely independent redundant copy <em>raises</em> it. Remove hard dependencies (make them optional/async) where possible.</p>
+<hr />
+<h2 id="293-single-points-of-failure-spof">29.3 Single Points of Failure (SPOF)<a class="headerlink" href="#293-single-points-of-failure-spof" title="Permanent link">&para;</a></h2>
+<p>A <strong>SPOF</strong> is any component whose failure takes down the whole function. Find them by walking a request end-to-end and asking <em>"if this dies, then what?"</em>.</p>
+<h3 id="the-spof-audit">The SPOF Audit<a class="headerlink" href="#the-spof-audit" title="Permanent link">&para;</a></h3>
+<p><pre class="mermaid"><code>flowchart TD
+    U[User] --&gt; DNS[DNS provider]
+    DNS --&gt; CDN[CDN / WAF]
+    CDN --&gt; LB[Load balancer]
+    LB --&gt; API[API instances]
+    API --&gt; CACHE[(Redis)]
+    API --&gt; DB[(Primary DB)]
+    API --&gt; MQ[[Broker]]
+    API --&gt; EXT[External API]
+    MQ --&gt; W[Workers]
+    W --&gt; DB
+    API --&gt; SEC[Secrets / config store]
+    API --&gt; AUTH[Identity provider]</code></pre>
+| Component | Becomes a SPOF when… | Mitigation |
+|-----------|---------------------|------------|
+| <strong>DNS</strong> | Single provider | Secondary DNS, low-risk TTLs |
+| <strong>Load balancer</strong> | Single instance | Redundant LB pair / managed multi-AZ LB |
+| <strong>API tier</strong> | Single instance, stateful sessions | ≥2 stateless instances across zones |
+| <strong>Database primary</strong> | One node, no failover | Streaming replica + automatic failover, backups, PITR |
+| <strong>Redis</strong> | Single node and system depends on it | Replica + Sentinel/Cluster; <strong>design to survive without it</strong> |
+| <strong>Broker</strong> | Single node | Cluster with quorum queues / RF=3; outbox buffers when down |
+| <strong>External API</strong> | Sole provider, no fallback | Timeouts, breaker, queue, alternative provider |
+| <strong>Identity/secrets</strong> | Required on every request | Cache tokens/keys, replicate, graceful expiry handling |
+| <strong>Single AZ/region</strong> | All in one failure domain | Multi-AZ; DR region per RTO/RPO |
+| <strong>A person / process</strong> | Only one engineer knows how to fix | Runbooks, on-call rotation, automation |
+| <strong>Shared config/deploy pipeline</strong> | One bad push breaks all | Canary, gradual rollout, quick rollback |
+| <strong>Cron/scheduler singleton</strong> | One instance runs jobs | Leader election; idempotent jobs |</p>
+<p><strong>Important distinction:</strong> redundancy that has <strong>never been tested</strong> is a hope, not a design. Failover must be <strong>exercised</strong>.</p>
+<hr />
+<h2 id="294-redundancy-patterns">29.4 Redundancy Patterns<a class="headerlink" href="#294-redundancy-patterns" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How it works</th>
+<th>Used for</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Active-active</strong></td>
+<td>All nodes serve traffic</td>
+<td>Stateless APIs, caches, multi-leader/leaderless stores</td>
+<td>Needs consistency strategy; capacity planning for N−1</td>
+</tr>
+<tr>
+<td><strong>Active-passive (hot standby)</strong></td>
+<td>Standby synchronized and ready; takes over on failure</td>
+<td>Databases, brokers</td>
+<td>Idle capacity; failover time; split-brain risk</td>
+</tr>
+<tr>
+<td><strong>Warm / cold standby</strong></td>
+<td>Standby needs warm-up/restore</td>
+<td>DR, cost-sensitive</td>
+<td>Longer RTO</td>
+</tr>
+<tr>
+<td><strong>N+1 / N+2</strong></td>
+<td>Spare capacity for 1 or 2 failures</td>
+<td>Fleets</td>
+<td>Cost</td>
+</tr>
+<tr>
+<td><strong>Multi-AZ</strong></td>
+<td>Spread across failure domains in a region</td>
+<td>Standard production</td>
+<td>Cross-AZ latency</td>
+</tr>
+<tr>
+<td><strong>Multi-region</strong></td>
+<td>Independent regions</td>
+<td>DR, global users</td>
+<td>Consistency/conflict complexity</td>
+</tr>
+</tbody>
+</table>
+<h3 id="failure-domains-and-blast-radius">Failure Domains and Blast Radius<a class="headerlink" href="#failure-domains-and-blast-radius" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Failure domain</strong> = set of things that fail together (a host, rack, AZ, region, a shared dependency, a bad deploy).</li>
+<li><strong>Blast radius</strong> = how much breaks when one domain fails. Reduce it with <strong>cells/shards, bulkheads, canary releases, per-tenant isolation</strong>.</li>
+</ul>
+<hr />
+<h2 id="295-how-failover-actually-works">29.5 How Failover Actually Works<a class="headerlink" href="#295-how-failover-actually-works" title="Permanent link">&para;</a></h2>
+<p><pre class="mermaid"><code>sequenceDiagram
+    participant P as Primary
+    participant S as Standby
+    participant M as Monitor / consensus (Patroni, Sentinel, orchestrator)
+    participant A as Applications
+    P-xM: heartbeat stops
+    M-&gt;&gt;M: failure detection timeout (avoid false positives)
+    M-&gt;&gt;M: elect new leader via quorum
+    M-&gt;&gt;S: promote to primary
+    M-&gt;&gt;P: fence old primary (STONITH / revoke lease) if it returns
+    M-&gt;&gt;A: update endpoint / DNS / virtual IP
+    A-&gt;&gt;S: reconnect, retry idempotent operations</code></pre>
+| Step | Why it's hard |
+|------|---------------|
+| <strong>Detection</strong> | Distinguish "dead" from "slow/partitioned"; too fast → false failovers; too slow → long outage |
+| <strong>Election</strong> | Needs <strong>quorum</strong> (majority) so two sides of a partition can't both elect |
+| <strong>Promotion</strong> | Standby must have the latest data (sync replication) or accept loss (async) |
+| <strong>Fencing</strong> | Prevent the old primary from continuing to accept writes → <strong>split brain</strong> (two primaries diverge) |
+| <strong>Redirection</strong> | Apps must find the new primary (DNS TTL, proxy, service discovery) |
+| <strong>Client behavior</strong> | In-flight requests fail → retries must be idempotent |
+| <strong>Data loss accounting</strong> | Async replication may lose last commits (RPO &gt; 0) |</p>
+<h3 id="quorum-math-why-odd-numbers">Quorum Math (why odd numbers)<a class="headerlink" href="#quorum-math-why-odd-numbers" title="Permanent link">&para;</a></h3>
+<p>A majority is <code>⌊N/2⌋ + 1</code>.
+| Nodes (N) | Majority needed | Failures tolerated |
+|-----------|-----------------|-------------------|
+| 3 | 2 | 1 |
+| 5 | 3 | 2 |
+| 4 | 3 | 1 (no better than 3) |
+Even sizes add cost without tolerance gain; use <strong>3 or 5</strong>. A partition leaves at most one side with a majority → no split brain.</p>
+<h3 id="consensus-raft-in-one-paragraph">Consensus (Raft in one paragraph)<a class="headerlink" href="#consensus-raft-in-one-paragraph" title="Permanent link">&para;</a></h3>
+<p>Nodes elect a <strong>leader</strong> via randomized timeouts and majority votes (terms). The leader appends client commands to its <strong>log</strong> and replicates to followers; an entry is <strong>committed</strong> when a majority has stored it. If the leader dies, a new election happens among up-to-date nodes. <strong>Used by:</strong> etcd, Kafka KRaft, RabbitMQ quorum queues, Consul, many databases' metadata layers.</p>
+<hr />
+<h2 id="296-replication-models-and-consistency">29.6 Replication Models and Consistency<a class="headerlink" href="#296-replication-models-and-consistency" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Description</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Leader-follower (single-leader)</strong></td>
+<td>One writer, followers replicate</td>
+<td>Simple, consistent writes</td>
+<td>Write bottleneck; failover</td>
+<td>PostgreSQL, MySQL, Redis, Kafka partitions</td>
+</tr>
+<tr>
+<td><strong>Multi-leader</strong></td>
+<td>Multiple writers, replicate to each other</td>
+<td>Multi-region writes, offline-capable</td>
+<td><strong>Write conflicts</strong> need resolution</td>
+<td>Some DB setups, collaborative apps</td>
+</tr>
+<tr>
+<td><strong>Leaderless (quorum)</strong></td>
+<td>Any replica accepts; reads/writes require quorums <code>R + W &gt; N</code></td>
+<td>High availability, tunable</td>
+<td>Complexity, conflict handling (read repair, hinted handoff)</td>
+<td>Cassandra, Dynamo-style</td>
+</tr>
+</tbody>
+</table>
+<p><pre class="mermaid"><code>flowchart LR
+    subgraph sg1["Leader-follower"]
+        W1[Writes] --&gt; L1[(Leader)] --&gt; F1[(Follower)]
+        L1 --&gt; F2[(Follower)]
+    end
+    subgraph sg2["Leaderless quorum N=3, W=2, R=2"]
+        W2[Write] --&gt; N1[(Node 1)]
+        W2 --&gt; N2[(Node 2)]
+        W2 -.async.-&gt; N3[(Node 3)]
+    end</code></pre>
+<strong>CAP theorem (practical reading):</strong> during a <strong>network partition</strong>, you must choose to stay <strong>consistent</strong> (reject some requests) or <strong>available</strong> (serve possibly stale/conflicting data). <strong>PACELC</strong> adds: <em>even without a partition</em>, there is a trade-off between <strong>latency</strong> and <strong>consistency</strong>. Choose per data type: ledger → consistency; feeds → availability.</p>
+<hr />
+<h2 id="297-health-checks-detection-and-graceful-degradation">29.7 Health Checks, Detection, and Graceful Degradation<a class="headerlink" href="#297-health-checks-detection-and-graceful-degradation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Liveness</strong></td>
+<td>"Restart me if I'm stuck" (keep it dumb)</td>
+</tr>
+<tr>
+<td><strong>Readiness</strong></td>
+<td>"Send me traffic only when ready" (dependencies OK, warmed up)</td>
+</tr>
+<tr>
+<td><strong>Startup probe</strong></td>
+<td>Allow slow starts without being killed</td>
+</tr>
+<tr>
+<td><strong>Heartbeats / leases</strong></td>
+<td>Detect dead peers; leases expire automatically</td>
+</tr>
+<tr>
+<td><strong>Circuit breakers / timeouts / bulkheads</strong></td>
+<td>Contain failures (Part 13)</td>
+</tr>
+<tr>
+<td><strong>Graceful degradation</strong></td>
+<td>Serve a reduced but correct experience</td>
+</tr>
+<tr>
+<td><strong>Load shedding</strong></td>
+<td>Protect core flows under overload</td>
+</tr>
+<tr>
+<td><strong>Chaos testing</strong></td>
+<td>Verify all of the above by injecting failures</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="298-lab-docker-compose-environments-to-see-it-for-real">29.8 Lab: Docker Compose Environments to See It for Real<a class="headerlink" href="#298-lab-docker-compose-environments-to-see-it-for-real" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Why Compose?</strong> It lets you run your whole architecture locally, <strong>kill pieces</strong>, and watch behavior. Reading "failover" teaches little; <code>docker stop primary</code> teaches a lot. Pin image versions you tested; the snippets below are teaching skeletons: verify variables against each image's current documentation before relying on them.</p>
+</blockquote>
+<h3 id="lab-1-stateless-api-3-behind-nginx--redis--postgresql">Lab 1: Stateless API ×3 behind Nginx (+ Redis + PostgreSQL)<a class="headerlink" href="#lab-1-stateless-api-3-behind-nginx--redis--postgresql" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><span class="c1"># docker-compose.yml</span>
+<span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">api</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./src/Swaps.Api</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ConnectionStrings__Postgres</span><span class="p">:</span><span class="w"> </span><span class="s">"Host=pgbouncer;Database=app;Username=app;Password=app;Maximum</span><span class="nv"> </span><span class="s">Pool</span><span class="nv"> </span><span class="s">Size=20"</span>
+<span class="w">      </span><span class="nt">Redis__Connection</span><span class="p">:</span><span class="w"> </span><span class="s">"redis:6379,abortConnect=false"</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">pgbouncer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> condition</span><span class="p">:</span><span class="w"> </span><span class="nv">service_started</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">redis</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> condition</span><span class="p">:</span><span class="w"> </span><span class="nv">service_healthy</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">deploy</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> replicas</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="nt"> resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> limits</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> cpus</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0"</span><span class="p p-Indicator">,</span><span class="nt"> memory</span><span class="p">:</span><span class="w"> </span><span class="nv">512m</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"curl"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"http://localhost:8080/health/ready"</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2s</span>
+<span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+
+<span class="w">  </span><span class="nt">nginx</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:1.27</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"8080:80"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./nginx.conf:/etc/nginx/nginx.conf:ro"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">api</span><span class="p p-Indicator">]</span>
+
+<span class="w">  </span><span class="nt">postgres</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="nv">app</span><span class="p p-Indicator">,</span><span class="nt"> POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="nv">app</span><span class="p p-Indicator">,</span><span class="nt"> POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="nv">app</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"pgdata:/var/lib/postgresql/data"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">app"</span><span class="p p-Indicator">],</span><span class="nt"> interval</span><span class="p">:</span><span class="w"> </span><span class="nv">5s</span><span class="p p-Indicator">,</span><span class="nt"> timeout</span><span class="p">:</span><span class="w"> </span><span class="nv">3s</span><span class="p p-Indicator">,</span><span class="nt"> retries</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="w"> </span><span class="p p-Indicator">}</span>
+
+<span class="w">  </span><span class="nt">pgbouncer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edoburu/pgbouncer</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="nv">postgres</span><span class="p p-Indicator">,</span><span class="nt"> DB_USER</span><span class="p">:</span><span class="w"> </span><span class="nv">app</span><span class="p p-Indicator">,</span><span class="nt"> DB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="nv">app</span><span class="p p-Indicator">,</span><span class="nt"> POOL_MODE</span><span class="p">:</span><span class="w"> </span><span class="nv">transaction</span><span class="p p-Indicator">,</span><span class="nt"> MAX_CLIENT_CONN</span><span class="p">:</span><span class="w"> </span><span class="nv">500</span><span class="p p-Indicator">,</span><span class="nt"> DEFAULT_POOL_SIZE</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> postgres</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> condition</span><span class="p">:</span><span class="w"> </span><span class="nv">service_healthy</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+
+<span class="w">  </span><span class="nt">redis</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis:7</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"redis-server"</span><span class="p p-Indicator">,</span><span class="s">"--maxmemory"</span><span class="p p-Indicator">,</span><span class="s">"256mb"</span><span class="p p-Indicator">,</span><span class="s">"--maxmemory-policy"</span><span class="p p-Indicator">,</span><span class="s">"allkeys-lru"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD"</span><span class="p p-Indicator">,</span><span class="s">"redis-cli"</span><span class="p p-Indicator">,</span><span class="s">"ping"</span><span class="p p-Indicator">],</span><span class="nt"> interval</span><span class="p">:</span><span class="w"> </span><span class="nv">5s</span><span class="p p-Indicator">,</span><span class="nt"> timeout</span><span class="p">:</span><span class="w"> </span><span class="nv">3s</span><span class="p p-Indicator">,</span><span class="nt"> retries</span><span class="p">:</span><span class="w"> </span><span class="nv">5</span><span class="w"> </span><span class="p p-Indicator">}</span>
+
+<span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> pgdata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># nginx.conf (round-robin to the api service; Docker DNS resolves all replicas)</span>
+<span class="k">events</span><span class="w"> </span><span class="p">{}</span>
+<span class="k">http</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kn">upstream</span><span class="w"> </span><span class="s">api</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kn">server</span><span class="w"> </span><span class="n">api</span><span class="p">:</span><span class="mi">8080</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1"># for per-replica balancing use a resolver or an explicit server list</span>
+<span class="w">  </span><span class="kn">server</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span><span class="w"> </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://api</span><span class="p">;</span><span class="w"> </span><span class="kn">proxy_http_version</span><span class="w"> </span><span class="mi">1</span><span class="s">.1</span><span class="p">;</span><span class="w"> </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Connection</span><span class="w"> </span><span class="s">""</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<strong>Experiments</strong>
+| Command | What you learn |
+|---------|----------------|
+| <code>docker compose up --scale api=3</code> | Horizontal scaling of a stateless tier (statelessness is <strong>tested</strong> here: sessions in memory will break) |
+| <code>docker stop &lt;one api container&gt;</code> | LB stops sending to it (or errors briefly): health checks and retries matter |
+| <code>docker stop redis</code> | Does the API degrade gracefully or crash? Breaker/fallback verification |
+| <code>docker compose exec postgres pg_ctl ...</code> / <code>docker stop postgres</code> | App behavior when DB is gone: timeouts, readiness failing, recovery after restart |
+| <code>docker stats</code> | Real CPU/memory per container: resource mindset (Part 25) |</p>
+<h3 id="lab-2-postgresql-primary--streaming-replica-concept">Lab 2: PostgreSQL Primary + Streaming Replica (Concept)<a class="headerlink" href="#lab-2-postgresql-primary--streaming-replica-concept" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pg-primary</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="nv">pass</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">      </span><span class="no">postgres -c wal_level=replica -c max_wal_senders=10 -c hot_standby=on</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"pg_primary:/var/lib/postgresql/data"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"./init-primary.sh:/docker-entrypoint-initdb.d/init.sh"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">pg-replica</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> PGPASSWORD</span><span class="p">:</span><span class="w"> </span><span class="nv">pass</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">pg-primary</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">entrypoint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">      </span><span class="no">bash -c "until pg_isready -h pg-primary; do sleep 1; done;</span>
+<span class="w">               </span><span class="no">rm -rf /var/lib/postgresql/data/*;</span>
+<span class="w">               </span><span class="no">pg_basebackup -h pg-primary -U replicator -D /var/lib/postgresql/data -R -X stream;</span>
+<span class="w">               </span><span class="no">exec postgres -c hot_standby=on"</span>
+<span class="nt">volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> pg_primary</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># init-primary.sh: creates the replication user and allows it in pg_hba.conf</span>
+psql<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-c<span class="w"> </span><span class="s2">"CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD 'repl';"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"host replication replicator all md5"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PGDATA</span><span class="s2">/pg_hba.conf"</span>
+</code></pre></div>
+<strong>Experiments:</strong> write on primary, read on replica; run a long write load and watch <code>pg_stat_replication</code> lag; <code>docker stop pg-primary</code> and <strong>promote</strong> the replica with <code>pg_ctl promote</code> (or <code>SELECT pg_promote();</code>), then notice what the old primary would do if it came back (<strong>why fencing matters</strong>). For automated failover study <strong>Patroni</strong>; for managed services this is built in.</p>
+<h3 id="lab-3-rabbitmq-and-kafka-kraft-with-consumers">Lab 3: RabbitMQ and Kafka (KRaft) with Consumers<a class="headerlink" href="#lab-3-rabbitmq-and-kafka-kraft-with-consumers" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rabbit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rabbitmq:3-management</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"5672:5672"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"15672:15672"</span><span class="p p-Indicator">]</span><span class="w">        </span><span class="c1"># management UI shows queues, unacked, consumers</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD"</span><span class="p p-Indicator">,</span><span class="s">"rabbitmq-diagnostics"</span><span class="p p-Indicator">,</span><span class="s">"-q"</span><span class="p p-Indicator">,</span><span class="s">"ping"</span><span class="p p-Indicator">],</span><span class="nt"> interval</span><span class="p">:</span><span class="w"> </span><span class="nv">10s</span><span class="p p-Indicator">,</span><span class="nt"> timeout</span><span class="p">:</span><span class="w"> </span><span class="nv">5s</span><span class="p p-Indicator">,</span><span class="nt"> retries</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="w"> </span><span class="p p-Indicator">}</span>
+
+<span class="w">  </span><span class="nt">kafka</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apache/kafka:3.7.0</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"9092:9092"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">KAFKA_NODE_ID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">KAFKA_PROCESS_ROLES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">broker,controller</span>
+<span class="w">      </span><span class="nt">KAFKA_LISTENERS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PLAINTEXT://:9092,CONTROLLER://:9093</span>
+<span class="w">      </span><span class="nt">KAFKA_ADVERTISED_LISTENERS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PLAINTEXT://localhost:9092</span>
+<span class="w">      </span><span class="nt">KAFKA_CONTROLLER_LISTENER_NAMES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CONTROLLER</span>
+<span class="w">      </span><span class="nt">KAFKA_LISTENER_SECURITY_PROTOCOL_MAP</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT</span>
+<span class="w">      </span><span class="nt">KAFKA_CONTROLLER_QUORUM_VOTERS</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1@kafka:9093</span>
+<span class="w">      </span><span class="nt">KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">KAFKA_TRANSACTION_STATE_LOG_MIN_ISR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+
+<span class="w">  </span><span class="nt">consumer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./src/Swaps.Consumer</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> Rabbit__Host</span><span class="p">:</span><span class="w"> </span><span class="nv">rabbit</span><span class="p p-Indicator">,</span><span class="nt"> Kafka__Brokers</span><span class="p">:</span><span class="w"> </span><span class="s">"kafka:9092"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">rabbit</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">kafka</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">deploy</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> replicas</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<strong>Experiments</strong>
+| Action | Observe |
+|--------|---------|
+| <code>docker compose up --scale consumer=4</code> | RabbitMQ: competing consumers share a queue. Kafka: group assignment, idle consumers beyond partition count |
+| Kill a consumer mid-message | RabbitMQ redelivery; Kafka rebalance + reprocessing from last committed offset (<strong>duplicates!</strong> → idempotency) |
+| <code>docker stop rabbit</code> then start it | Reconnect logic, topology re-declare, outbox buffering |
+| Publish faster than consumers | Queue depth/age grows; test prefetch, concurrency, DB limits |
+| Send a poison message | Retry policy, DLQ behavior |
+| Reset Kafka consumer offsets | Replay and the need for idempotent handlers |</p>
+<p><em>A 3-broker Kafka cluster</em> needs a shared <code>CLUSTER_ID</code>, three node IDs, and <code>KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka1:9093,2@kafka2:9093,3@kafka3:9093</code> with replication factor 3; it's worth building once to <em>see</em> leader election when you stop a broker (<code>kafka-topics --describe</code> shows leader/ISR changes).</p>
+<h3 id="lab-4-observability-stack">Lab 4: Observability Stack<a class="headerlink" href="#lab-4-observability-stack" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">otel-collector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> image</span><span class="p">:</span><span class="w"> </span><span class="nv">otel/opentelemetry-collector-contrib</span><span class="p p-Indicator">,</span><span class="nt"> volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./otel.yaml:/etc/otelcol-contrib/config.yaml"</span><span class="p p-Indicator">],</span><span class="nt"> ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"4317:4317"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">prometheus</span><span class="p">:</span><span class="w">     </span><span class="p p-Indicator">{</span><span class="nt"> image</span><span class="p">:</span><span class="w"> </span><span class="nv">prom/prometheus</span><span class="p p-Indicator">,</span><span class="nt"> volumes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./prometheus.yml:/etc/prometheus/prometheus.yml"</span><span class="p p-Indicator">],</span><span class="nt"> ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"9090:9090"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">grafana</span><span class="p">:</span><span class="w">        </span><span class="p p-Indicator">{</span><span class="nt"> image</span><span class="p">:</span><span class="w"> </span><span class="nv">grafana/grafana</span><span class="p p-Indicator">,</span><span class="nt"> ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"3000:3000"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">jaeger</span><span class="p">:</span><span class="w">         </span><span class="p p-Indicator">{</span><span class="nt"> image</span><span class="p">:</span><span class="w"> </span><span class="nv">jaegertracing/all-in-one</span><span class="p p-Indicator">,</span><span class="nt"> ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"16686:16686"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+Point your apps' OTLP exporter at <code>otel-collector:4317</code>. Now every experiment above produces <strong>visible</strong> traces/metrics: queue depth, retries, breaker state, latency histograms.</p>
+<h3 id="compose-chaos-cheat-sheet">Compose Chaos Cheat Sheet<a class="headerlink" href="#compose-chaos-cheat-sheet" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Failure to simulate</th>
+<th>How (Compose)</th>
+<th>Question to answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instance crash</td>
+<td><code>docker kill &lt;c&gt;</code></td>
+<td>Is traffic rerouted? Are in-flight requests retried safely?</td>
+</tr>
+<tr>
+<td>Dependency down</td>
+<td><code>docker stop &lt;svc&gt;</code></td>
+<td>Timeouts, breaker, fallback, readiness behavior</td>
+</tr>
+<tr>
+<td>Slow dependency</td>
+<td><code>tc netem</code> inside container, or a toxiproxy container</td>
+<td>Do timeouts and bulkheads hold?</td>
+</tr>
+<tr>
+<td>Network partition</td>
+<td><code>docker network disconnect &lt;net&gt; &lt;c&gt;</code></td>
+<td>Split brain? Lease/fencing behavior?</td>
+</tr>
+<tr>
+<td>Resource starvation</td>
+<td><code>cpus</code>/<code>mem_limit</code> low, run load</td>
+<td>Throttling, OOM, autoscaling signals</td>
+</tr>
+<tr>
+<td>Restart storm</td>
+<td><code>docker compose restart</code></td>
+<td>Reconnection storms, warm-up, pool exhaustion</td>
+</tr>
+<tr>
+<td>Disk full</td>
+<td>Small tmpfs volume</td>
+<td>Failure mode of DB/broker</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="299-scalability--fault-tolerance-together-reference-design">29.9 Scalability + Fault Tolerance Together: Reference Design<a class="headerlink" href="#299-scalability--fault-tolerance-together-reference-design" title="Permanent link">&para;</a></h2>
+<p><pre class="mermaid"><code>flowchart TD
+    U[Clients] --&gt; CDN[CDN + WAF]
+    CDN --&gt; LB[Managed LB across 3 zones]
+    subgraph sg1["Zone A"]
+        A1[API]
+        W1[Worker]
+    end
+    subgraph sg2["Zone B"]
+        A2[API]
+        W2[Worker]
+    end
+    subgraph sg3["Zone C"]
+        A3[API]
+        W3[Worker]
+    end
+    LB --&gt; A1 &amp; A2 &amp; A3
+    A1 &amp; A2 &amp; A3 --&gt; R[(Redis primary + replica + sentinel)]
+    A1 &amp; A2 &amp; A3 --&gt; PGB[PgBouncer]
+    PGB --&gt; PG[(PostgreSQL primary&lt;br/&gt;sync standby in other zone&lt;br/&gt;async replicas for reads)]
+    A1 &amp; A2 &amp; A3 --&gt; MQ[[Broker cluster 3 nodes quorum]]
+    MQ --&gt; W1 &amp; W2 &amp; W3
+    PG --&gt; BK[(Backups + WAL archive&lt;br/&gt;tested restores)]</code></pre>
+<strong>What this design buys:</strong> zone failure tolerated (N+1 across zones), stateless scaling, optional-Redis degradation, quorum broker, sync standby for RPO≈0 on critical data, read replicas for load, tested backups. <strong>What it costs:</strong> money, operations, and complexity: justify with your RPO/RTO.</p>
+<h2 id="2910-cases">29.10 Cases<a class="headerlink" href="#2910-cases" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Failure</th>
+<th>Correct reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary DB host dies</strong></td>
+<td>Writes fail</td>
+<td>Detect (timeout), elect/promote sync standby, fence old, apps reconnect and retry idempotently; RPO=0 only with sync</td>
+</tr>
+<tr>
+<td><strong>One AZ lost</strong></td>
+<td>1/3 capacity gone</td>
+<td>Autoscale/N+1 absorbs; check DB/broker quorum still has majority</td>
+</tr>
+<tr>
+<td><strong>Redis down</strong></td>
+<td>Cache/limit/lock features degrade</td>
+<td>Breaker + fallback; DB can handle degraded load?</td>
+</tr>
+<tr>
+<td><strong>Broker partitioned</strong></td>
+<td>Minority side can't accept</td>
+<td>Quorum queues/KRaft keep majority side; outbox buffers publishers</td>
+</tr>
+<tr>
+<td><strong>Bad deploy</strong></td>
+<td>All instances break at once</td>
+<td>Canary, automatic rollback, feature flags</td>
+</tr>
+<tr>
+<td><strong>Single scheduler instance</strong></td>
+<td>Nightly job didn't run</td>
+<td>Leader election, idempotent catch-up runs, absence alert</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2911-checklist">29.11 Checklist<a class="headerlink" href="#2911-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Have I done a <strong>SPOF audit</strong> end to end (DNS → LB → app → data → dependencies → people/process)?</li>
+<li>For each stateful component: <strong>replication mode, failover mechanism, RPO/RTO, fencing, tested drill</strong>?</li>
+<li>Are services <strong>stateless</strong>, health-checked, and gradually rolled out?</li>
+<li>Do I know the <strong>availability math</strong> of my request path (series vs. parallel)?</li>
+<li>Have I <strong>killed things</strong> in Compose/staging to confirm behavior?</li>
+<li>Is capacity sized for <strong>N−1 failure</strong> and does quorum survive a zone loss?</li>
+</ul>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../part-13-resilience-engineering-resilient-patterns/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 13. Resilience Engineering &amp; Resilient Patterns">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                13. Resilience Engineering & Resilient Patterns
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../part-30-sagas-workflows-audit-and-the-transaction-table-inst/" class="md-footer__link md-footer__link--next" aria-label="Next: 30. Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                30. Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/rough.js"></script>
+      
+        <script src="../../assets/arch.js"></script>
+      
+        <script src="../../assets/graph.js"></script>
+      
+    
+  </body>
+</html>

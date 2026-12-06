@@ -1,0 +1,5708 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical system design and backend engineering playbook, organized by topic.">
+      
+      
+      
+        <link rel="canonical" href="https://mohamedessamanwar.github.io/learning-concept/foundations/part-2-code-design-responsibilities-orchestration/">
+      
+      
+        <link rel="prev" href="../part-1-database-design-data-modeling-mindset/">
+      
+      
+        <link rel="next" href="../part-3-api-database-performance-mindset/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>2. Code Design, Responsibilities & Orchestration - Learning Concept</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-2--code-design-responsibilities--orchestration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning Concept" class="md-header__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Concept
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Code Design, Responsibilities & Orchestration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../start-here/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Start here
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../graph/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Knowledge graph
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning Concept" class="md-nav__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Concept
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations: Data & Code Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations: Data & Code Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-1-database-design-data-modeling-mindset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Database Design & Data Modeling Mindset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Code Design, Responsibilities & Orchestration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Code Design, Responsibilities & Orchestration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-class-responsibility--dependency-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Class Responsibility &amp; Dependency Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Class Responsibility &amp; Dependency Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model-three-kinds-of-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model: Three Kinds of Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-who-does-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Who Does What
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-the-worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Worked Example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Worked Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-a-fat-handler-anti-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design A: Fat handler (anti-pattern)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-b-layered-responsibilities-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design B: Layered responsibilities (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-decision-questions-use-these-every-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Decision Questions (Use These Every Time)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Decision Questions (Use These Every Time)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#should-this-class-retrieve-the-data-itself-or-receive-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should this class retrieve the data itself, or receive it?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-this-class-call-another-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should this class call another service?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-the-handler-coordinate-multiple-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should the handler coordinate multiple operations?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-i-introduce-a-dedicated-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should I introduce a dedicated service?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-i-introduce-a-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should I introduce a strategy?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-should-a-class-know-about-another-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "When should a class know about another class?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-am-i-creating-unnecessary-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "When am I creating unnecessary dependencies?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-where-each-piece-fits-in-the-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Where Each Piece Fits in the Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-other-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Other Responsibilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Other Responsibilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#factory-who-decides-which-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory: who decides which implementation?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background Worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-smells-and-how-to-fix-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Smells and How to Fix Them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-performance-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Performance Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-when-not-to-layer-this-much" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. When NOT to Layer This Much
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-strategy-factory-di-applicationdomain-services-pipeline-behaviors-decorators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Strategy, Factory, DI, Application/Domain Services, Pipeline Behaviors, Decorators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Strategy, Factory, DI, Application/Domain Services, Pipeline Behaviors, Decorators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-decision-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Decision Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-strategy-multiple-payment-methods--battery-operations--notification-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Strategy: Multiple Payment Methods / Battery Operations / Notification Channels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Strategy: Multiple Payment Methods / Battery Operations / Notification Channels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-notification-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Notification Channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-battery-operation-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Battery Operation Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-when-not-to-use-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. When NOT to Use Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-factory-vs-strategy-vs-direct-di" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Factory vs. Strategy vs. Direct DI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-application-services-vs-domain-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Application Services vs. Domain Services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-pipeline-behaviors-cross-cutting-concerns-for-all-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Pipeline Behaviors (Cross-Cutting Concerns for All Handlers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-decorators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Decorators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-performance--failure-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Performance &amp; Failure Notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-3-api-database-performance-mindset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. API & Database Performance Mindset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-4-large-database-high-volume-data-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Large Database & High-Volume Data Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-35-data-modeling-in-depth-from-business-rules-to-bytes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Data Modeling in Depth: From Business Rules to Bytes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-27-database-internals-how-things-work-inside/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Database Internals: How Things Work Inside
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-34-the-query-optimizer-and-ram-inside-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. The Query Optimizer and RAM Inside the Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caching & Redis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Caching & Redis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/part-5-caching-redis-design-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Caching & Redis Design Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../caching/part-22-redis-in-depth-data-structures-recipes-topologies-an/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Redis in Depth: Data Structures, Recipes, Topologies and Failure Behavior
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event-Driven Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/part-6-event-driven-architecture-eda-messaging-pub-sub-strea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Event-Driven Architecture (EDA): Messaging, Pub/Sub, Streams, Ordering and Reliability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../eda/part-12-communication-patterns-protocol-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Communication Patterns & Protocol Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reliability & Distributed Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reliability & Distributed Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-13-resilience-engineering-resilient-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Resilience Engineering & Resilient Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-29-scalability-high-availability-fault-tolerance-and-si/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-30-sagas-workflows-audit-and-the-transaction-table-inst/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-37-saga-deep-dive-implementation-isolation-compensation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Saga Deep Dive: Implementation, Isolation, Compensation and Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reliability/part-23-incident-case-library-diagnose-mitigate-fix-prevent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Incident Case Library: Diagnose, Mitigate, Fix, Prevent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scalability & Capacity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scalability & Capacity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-8-scalability-performance-distributed-systems-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Scalability, Performance & Distributed Systems Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-19-scaling-databases-for-millions-of-reads-and-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Scaling Databases for Millions of Reads and Writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-20-advanced-scalability-capacity-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Advanced Scalability & Capacity Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-39-scalability-levers-config-driven-design-and-the-tech/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Scalability Levers, Config-Driven Design and the Technique → Benefit Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scalability/part-17-efficiency-engineering-optimization-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Efficiency Engineering & Optimization Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime, Resources & Connections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runtime, Resources & Connections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-25-resource-mindset-cpu-ram-disk-network-parallelism-an/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Resource Mindset: CPU, RAM, Disk, Network, Parallelism and Capacity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-15-runtime-performance-cpu-memory-resource-starvation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Runtime Performance, CPU, Memory & Resource Starvation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-16-input-output-and-concurrency-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Input/Output and Concurrency Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-26-net-runtime-internals-garbage-collector-memory-threa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. .NET Runtime Internals: Garbage Collector, Memory, Thread Pool and Throughput Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-38-ram-budgeting-and-the-net-garbage-collector-in-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. RAM Budgeting and the .NET Garbage Collector in Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-14-connection-management-reconnection-strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Connection Management & Reconnection Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-33-tcp-connections-connection-pools-channels-and-multip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. TCP Connections, Connection Pools, Channels and Multiplexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/part-28-data-processing-batch-vs-stream-and-disk-vs-ram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Data Processing: Batch vs. Stream, and Disk vs. RAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Time & Streaming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-Time & Streaming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/part-31-real-time-delivery-lab-websocket-vs-server-sent-even/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Real-Time Delivery Lab: WebSocket vs. Server-Sent Events (and the Alternatives)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../realtime/part-36-streaming-data-from-the-database-to-the-front-end/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Streaming Data from the Database to the Front End
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Observability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/part-7-failure-thinking-observability-fault-tolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Failure Thinking, Observability & Fault Tolerance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../observability/part-21-advanced-observability-seeing-inside-scaled-and-asyn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Advanced Observability: Seeing Inside Scaled and Asynchronous Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery & Data/AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Delivery & Data/AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/part-40-ci-cd-with-github-actions-from-pull-request-to-produ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. CI/CD with GitHub Actions: From Pull Request to Production
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../delivery/part-41-rag-and-vector-databases-concepts-internals-and-a-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    41. RAG and Vector Databases: Concepts, Internals and a Hands-On Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice & Review
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Practice & Review
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-24-product-mindset-from-business-requirement-to-archite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Product Mindset: From Business Requirement to Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-9-code-review-tricks-engineering-red-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Code Review Tricks & Engineering Red Flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-10-decision-making-cheat-sheets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Decision-Making Cheat Sheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-11-practical-end-to-end-business-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Practical End-to-End Business Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-18-practical-engineering-examples-familiar-and-new-doma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Practical Engineering Examples: Familiar and New Domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/part-32-terminology-map-senior-ladder-and-question-bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Terminology Map, Senior Ladder and Question Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/appendix-a-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix A – Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/appendix-b-sources-links-and-further-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix B – Sources, Links and Further Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/backpressure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backpressure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/cdc-and-debezium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDC and Debezium
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/connection-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/consumer-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consumer groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/dead-letter-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dead-letter queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/event-sourcing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event sourcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/feature-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/garbage-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Garbage collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/github-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/high-availability-and-spof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High availability and SPOF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/idempotency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Idempotency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indexing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/mvcc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/object-storage-s3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object storage (S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/opentelemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenTelemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/outbox-pattern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outbox pattern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/partitioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/query-optimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query optimizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rag-and-vector-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG and vector search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rabbitmq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RabbitMQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limiting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/retry-and-backoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retry and backoff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/slo-and-error-budget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SLO and error budget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/saga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saga
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/server-sent-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server-Sent Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/sharding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/thread-pool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thread pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/websocket/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebSocket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/write-ahead-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write-ahead log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/grpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gRPC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-class-responsibility--dependency-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Class Responsibility &amp; Dependency Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Class Responsibility &amp; Dependency Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model-three-kinds-of-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model: Three Kinds of Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-who-does-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Who Does What
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-the-worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Worked Example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Worked Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-a-fat-handler-anti-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design A: Fat handler (anti-pattern)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-b-layered-responsibilities-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design B: Layered responsibilities (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-decision-questions-use-these-every-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Decision Questions (Use These Every Time)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Decision Questions (Use These Every Time)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#should-this-class-retrieve-the-data-itself-or-receive-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should this class retrieve the data itself, or receive it?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-this-class-call-another-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should this class call another service?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-the-handler-coordinate-multiple-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should the handler coordinate multiple operations?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-i-introduce-a-dedicated-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should I introduce a dedicated service?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#should-i-introduce-a-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Should I introduce a strategy?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-should-a-class-know-about-another-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "When should a class know about another class?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-am-i-creating-unnecessary-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "When am I creating unnecessary dependencies?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-where-each-piece-fits-in-the-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Where Each Piece Fits in the Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-other-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Other Responsibilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Other Responsibilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#factory-who-decides-which-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory: who decides which implementation?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background Worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-smells-and-how-to-fix-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Smells and How to Fix Them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-performance-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Performance Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11-when-not-to-layer-this-much" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. When NOT to Layer This Much
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-strategy-factory-di-applicationdomain-services-pipeline-behaviors-decorators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Strategy, Factory, DI, Application/Domain Services, Pipeline Behaviors, Decorators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Strategy, Factory, DI, Application/Domain Services, Pipeline Behaviors, Decorators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-problem_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-mental-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Mental Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-decision-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Decision Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-strategy-multiple-payment-methods--battery-operations--notification-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Strategy: Multiple Payment Methods / Battery Operations / Notification Channels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Strategy: Multiple Payment Methods / Battery Operations / Notification Channels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-notification-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Notification Channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-battery-operation-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Battery Operation Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-when-not-to-use-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. When NOT to Use Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-factory-vs-strategy-vs-direct-di" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Factory vs. Strategy vs. Direct DI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-application-services-vs-domain-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Application Services vs. Domain Services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-pipeline-behaviors-cross-cutting-concerns-for-all-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Pipeline Behaviors (Cross-Cutting Concerns for All Handlers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-decorators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Decorators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-performance--failure-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Performance &amp; Failure Notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-2--code-design-responsibilities--orchestration">Part 2 – Code Design, Responsibilities &amp; Orchestration<a class="headerlink" href="#part-2--code-design-responsibilities--orchestration" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Related deep dives:</strong> <a href="../../practice/part-24-product-mindset-from-business-requirement-to-archite/#part-24--product-mindset-from-business-requirement-to-architecture">Part 24 – Product Mindset: From Business Requirement to Architecture</a>, <a href="../../reliability/part-30-sagas-workflows-audit-and-the-transaction-table-inst/#part-30--sagas-workflows-audit-and-the-transaction-table-instapay-style-design-exercise">Part 30 – Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)</a>, <a href="../../reliability/part-37-saga-deep-dive-implementation-isolation-compensation/#part-37--saga-deep-dive-implementation-isolation-compensation-and-testing">Part 37 – Saga Deep Dive: Implementation, Isolation, Compensation and Testing</a></p>
+<p><strong>Why this matters:</strong> most unmaintainable codebases are not unmaintainable because of the wrong pattern. They are unmaintainable because nobody decided <strong>which class is responsible for what</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="21-class-responsibility--dependency-design">2.1 Class Responsibility &amp; Dependency Design<a class="headerlink" href="#21-class-responsibility--dependency-design" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-problem">1. The Problem<a class="headerlink" href="#1-the-problem" title="Permanent link">&para;</a></h3>
+<p>A <code>CreateSwapHandler</code> grows to 600 lines, 14 injected dependencies, three <code>if (channel == ...)</code> blocks, direct SQL, an HTTP call, and a Kafka publish. Changing the pricing rule means editing the handler. Testing it needs 14 mocks. Nobody dares touch it.</p>
+<h3 id="2-the-mental-model-three-kinds-of-logic">2. The Mental Model: Three Kinds of Logic<a class="headerlink" href="#2-the-mental-model-three-kinds-of-logic" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Every line of code in a use case is one of three things. Keep them apart.</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Question it answers</th>
+<th>Example</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Orchestration</strong></td>
+<td><em>In what order do things happen, and who is called?</em></td>
+<td>"Load user → check rules → calculate cost → save → publish event"</td>
+<td>Handler / Application Service</td>
+</tr>
+<tr>
+<td><strong>Business (Domain) logic</strong></td>
+<td><em>What are the rules of the business?</em></td>
+<td>"A swap can only start if the user has no unfinished swap and balance ≥ minimum." "Cost = base + kWh × tariff − discount."</td>
+<td>Domain entities / Domain Services / Strategies</td>
+</tr>
+<tr>
+<td><strong>Data access</strong></td>
+<td><em>How do I get/save data?</em></td>
+<td><code>SELECT ... WHERE ...</code>, <code>INSERT</code>, HTTP call to a station API</td>
+<td>Repository / Query service / External API client</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TB
+    C[Controller / Endpoint
+    HTTP in, HTTP out, validation of shape] --&gt; H[Handler / Application Service
+    ORCHESTRATION]
+    H --&gt; D[Domain Service / Entity / Strategy
+    BUSINESS LOGIC]
+    H --&gt; R[Repository / Query]
+    H --&gt; X[External API Client]
+    H --&gt; P[Event Publisher / Outbox]
+    R --&gt; DB[(Database)]
+    X --&gt; EXT[External System]</code></pre>
+<p><strong>Test:</strong> <em>Can I unit-test the business rule without a database, an HTTP client, or a mock framework?</em> If yes, the business logic is isolated. If no, it is tangled with data access or orchestration.</p>
+<h3 id="3-who-does-what">3. Who Does What<a class="headerlink" href="#3-who-does-what" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsible for</th>
+<th>NOT responsible for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Controller / Endpoint</strong></td>
+<td>HTTP concerns: routing, auth attributes, binding, status codes, mapping request → command</td>
+<td>Business rules, DB access, calling other services</td>
+</tr>
+<tr>
+<td><strong>Handler</strong> (CQRS/MediatR style)</td>
+<td>One use case, from command to result. Orchestrates. Opens the transaction boundary.</td>
+<td>Complex calculations, protocol details of external systems</td>
+</tr>
+<tr>
+<td><strong>Application Service</strong></td>
+<td>Same as a handler but grouped by feature (<code>SwapService</code>). Use if you don't use CQRS.</td>
+<td>Same</td>
+</tr>
+<tr>
+<td><strong>Domain Service</strong></td>
+<td>Business logic that spans multiple entities and doesn't belong to one (<code>PricingService</code>, <code>SwapEligibilityPolicy</code>). <strong>Pure</strong>: no I/O.</td>
+<td>Loading data, saving, HTTP</td>
+</tr>
+<tr>
+<td><strong>Entity / Aggregate</strong></td>
+<td>Rules about its own state (<code>swap.Finish(now)</code> validates transition)</td>
+<td>Anything involving other aggregates or I/O</td>
+</tr>
+<tr>
+<td><strong>Repository</strong></td>
+<td>Load/save aggregates; encapsulate queries</td>
+<td>Business decisions</td>
+</tr>
+<tr>
+<td><strong>Query service / read model</strong></td>
+<td>Optimized reads for screens (DTO projection)</td>
+<td>Writes</td>
+</tr>
+<tr>
+<td><strong>External API Client</strong></td>
+<td>Talk to one external system: HTTP, auth, serialization, retries, mapping errors to domain errors</td>
+<td>Business decisions about the response</td>
+</tr>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>One interchangeable algorithm (pricing by tariff type, payment method)</td>
+<td>Orchestration</td>
+</tr>
+<tr>
+<td><strong>Factory</strong></td>
+<td>Choosing/creating the right implementation or object</td>
+<td>Running the algorithm</td>
+</tr>
+<tr>
+<td><strong>Background Worker</strong></td>
+<td>Running things outside the request (consume messages, poll outbox, scheduled jobs)</td>
+<td>Business rules (it calls handlers/services)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-the-worked-example">4. The Worked Example<a class="headerlink" href="#4-the-worked-example" title="Permanent link">&para;</a></h3>
+<p><strong>Business operation: Finish a swap</strong></p>
+<ol>
+<li>Get user information.</li>
+<li>Retrieve the last transaction.</li>
+<li>Validate business conditions.</li>
+<li>Get station information.</li>
+<li>Calculate the cost.</li>
+<li>Save the transaction.</li>
+<li>Publish an event.</li>
+</ol>
+<h4 id="design-a-fat-handler-anti-pattern">Design A: Fat handler (anti-pattern)<a class="headerlink" href="#design-a-fat-handler-anti-pattern" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">FinishSwapHandler</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">AppDbContext</span><span class="w"> </span><span class="n">_db</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">HttpClient</span><span class="w"> </span><span class="n">_http</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IConnection</span><span class="w"> </span><span class="n">_rabbit</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IConfiguration</span><span class="w"> </span><span class="n">_cfg</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ILogger</span><span class="o">&lt;</span><span class="n">FinishSwapHandler</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_log</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Handle</span><span class="p">(</span><span class="n">FinishSwapCommand</span><span class="w"> </span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">Users</span><span class="p">.</span><span class="n">FirstAsync</span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="n">UserId</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">Swaps</span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">UserId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">Id</span><span class="p">)</span>
+<span class="w">                                  </span><span class="p">.</span><span class="n">OrderByDescending</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">StartedAt</span><span class="p">).</span><span class="n">FirstOrDefaultAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">last</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">last</span><span class="p">.</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">"InProgress"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Fail</span><span class="p">(</span><span class="s">"No active swap"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">PlanType</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">"Corporate"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Fail</span><span class="p">(</span><span class="s">"Low balance"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">station</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_http</span><span class="p">.</span><span class="n">GetFromJsonAsync</span><span class="o">&lt;</span><span class="n">StationDto</span><span class="o">&gt;</span><span class="p">(</span><span class="s">$"{_cfg["</span><span class="n">StationApi</span><span class="s">"]}/{last.StationId}"</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">decimal</span><span class="w"> </span><span class="n">cost</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="n">PlanType</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Corporate"</span><span class="p">)</span><span class="w"> </span><span class="n">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">station</span><span class="p">.</span><span class="n">BasePrice</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.8m</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="n">PlanType</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Subscription"</span><span class="p">)</span><span class="w"> </span><span class="n">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">station</span><span class="p">.</span><span class="n">BasePrice</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.9m</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">station</span><span class="p">.</span><span class="n">BasePrice</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">last</span><span class="p">.</span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Finished"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">last</span><span class="p">.</span><span class="n">Cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cost</span><span class="p">;</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">SaveChangesAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_rabbit</span><span class="p">.</span><span class="n">CreateModel</span><span class="p">();</span>
+<span class="w">        </span><span class="n">ch</span><span class="p">.</span><span class="n">BasicPublish</span><span class="p">(</span><span class="s">"swaps"</span><span class="p">,</span><span class="w"> </span><span class="s">"finished"</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="n">JsonSerializer</span><span class="p">.</span><span class="n">SerializeToUtf8Bytes</span><span class="p">(</span><span class="n">last</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Ok</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Problems:</strong>
+- Handler knows about HTTP URLs, config keys, RabbitMQ channels, plan types, pricing math.
+- Pricing change → edit the handler. New plan type → edit the handler.
+- Publishing after SaveChanges can fail independently (see Outbox, Part 6.12).
+- Can't unit test pricing without mocks for everything.
+- Business rules are string comparisons spread inline.</p>
+<h4 id="design-b-layered-responsibilities-recommended">Design B: Layered responsibilities (recommended)<a class="headerlink" href="#design-b-layered-responsibilities-recommended" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>classDiagram
+    class SwapsController {
+        +Finish(request)
+    }
+    class FinishSwapHandler {
+        +Handle(command, ct)
+    }
+    class ISwapRepository {
+        &lt;&lt;interface&gt;&gt;
+        +GetActiveForUserAsync(userId)
+        +SaveAsync(swap)
+    }
+    class IUserReader {
+        &lt;&lt;interface&gt;&gt;
+        +GetAsync(userId)
+    }
+    class IStationClient {
+        &lt;&lt;interface&gt;&gt;
+        +GetAsync(stationId, ct)
+    }
+    class SwapEligibilityPolicy {
+        +Check(user, activeSwap) Result
+    }
+    class IPricingStrategy {
+        &lt;&lt;interface&gt;&gt;
+        +Calculate(context) Money
+    }
+    class PricingStrategyResolver {
+        +For(planType) IPricingStrategy
+    }
+    class Swap {
+        +Finish(cost, now)
+        +Status
+    }
+    class IOutbox {
+        &lt;&lt;interface&gt;&gt;
+        +Add(event)
+    }
+
+    SwapsController --&gt; FinishSwapHandler
+    FinishSwapHandler --&gt; ISwapRepository
+    FinishSwapHandler --&gt; IUserReader
+    FinishSwapHandler --&gt; IStationClient
+    FinishSwapHandler --&gt; SwapEligibilityPolicy
+    FinishSwapHandler --&gt; PricingStrategyResolver
+    FinishSwapHandler --&gt; IOutbox
+    PricingStrategyResolver --&gt; IPricingStrategy
+    ISwapRepository --&gt; Swap</code></pre>
+<div class="highlight"><pre><span></span><code><span class="c1">// --- Controller: HTTP only ---</span>
+<span class="na">[HttpPost("{swapId}/finish")]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">IActionResult</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Finish</span><span class="p">(</span><span class="n">Guid</span><span class="w"> </span><span class="n">swapId</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_mediator</span><span class="p">.</span><span class="n">Send</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">FinishSwapCommand</span><span class="p">(</span><span class="n">User</span><span class="p">.</span><span class="n">GetUserId</span><span class="p">(),</span><span class="w"> </span><span class="n">swapId</span><span class="p">),</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">IsSuccess</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Ok</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">Value</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">ToProblemDetails</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// --- Handler: orchestration only ---</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">FinishSwapHandler</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IRequestHandler</span><span class="o">&lt;</span><span class="n">FinishSwapCommand</span><span class="p">,</span><span class="w"> </span><span class="n">Result</span><span class="o">&lt;</span><span class="n">SwapDto</span><span class="o">&gt;&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ISwapRepository</span><span class="w"> </span><span class="n">_swaps</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IUserReader</span><span class="w"> </span><span class="n">_users</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IStationClient</span><span class="w"> </span><span class="n">_stations</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">SwapEligibilityPolicy</span><span class="w"> </span><span class="n">_policy</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">PricingStrategyResolver</span><span class="w"> </span><span class="n">_pricing</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IOutbox</span><span class="w"> </span><span class="n">_outbox</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IUnitOfWork</span><span class="w"> </span><span class="n">_uow</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IClock</span><span class="w"> </span><span class="n">_clock</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Result</span><span class="o">&lt;</span><span class="n">SwapDto</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">Handle</span><span class="p">(</span><span class="n">FinishSwapCommand</span><span class="w"> </span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">swap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_swaps</span><span class="p">.</span><span class="n">GetAsync</span><span class="p">(</span><span class="n">cmd</span><span class="p">.</span><span class="n">SwapId</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">swap</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">NotFound</span><span class="p">();</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_users</span><span class="p">.</span><span class="n">GetAsync</span><span class="p">(</span><span class="n">cmd</span><span class="p">.</span><span class="n">UserId</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_policy</span><span class="p">.</span><span class="n">CanFinish</span><span class="p">(</span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">swap</span><span class="p">);</span><span class="w">              </span><span class="c1">// business rule (pure)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">check</span><span class="p">.</span><span class="n">IsSuccess</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">check</span><span class="p">.</span><span class="n">Error</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">station</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_stations</span><span class="p">.</span><span class="n">GetAsync</span><span class="p">(</span><span class="n">swap</span><span class="p">.</span><span class="n">StationId</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w">  </span><span class="c1">// external call</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_pricing</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="n">PlanType</span><span class="p">)</span><span class="w">                   </span><span class="c1">// strategy (pure)</span>
+<span class="w">                           </span><span class="p">.</span><span class="n">Calculate</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PricingContext</span><span class="p">(</span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">swap</span><span class="p">,</span><span class="w"> </span><span class="n">station</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">swap</span><span class="p">.</span><span class="n">Finish</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="n">_clock</span><span class="p">.</span><span class="n">UtcNow</span><span class="p">);</span><span class="w">                        </span><span class="c1">// entity enforces its own state rules</span>
+<span class="w">        </span><span class="n">_outbox</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SwapFinished</span><span class="p">(</span><span class="n">swap</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">swap</span><span class="p">.</span><span class="n">UserId</span><span class="p">,</span><span class="w"> </span><span class="n">cost</span><span class="p">));</span>
+
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">_uow</span><span class="p">.</span><span class="n">CommitAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w">                              </span><span class="c1">// swap + outbox in ONE transaction</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">SwapDto</span><span class="p">.</span><span class="n">From</span><span class="p">(</span><span class="n">swap</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// --- Domain service (pure, no I/O) ---</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">SwapEligibilityPolicy</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="nf">CanFinish</span><span class="p">(</span><span class="n">UserInfo</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">Swap</span><span class="w"> </span><span class="n">swap</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">swap</span><span class="p">.</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">SwapStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Error</span><span class="p">.</span><span class="n">InvalidState</span><span class="p">(</span><span class="s">"Swap not in progress"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">swap</span><span class="p">.</span><span class="n">UserId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">Id</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Error</span><span class="p">.</span><span class="n">Forbidden</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="n">Success</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// --- Strategy ---</span>
+<span class="k">public</span><span class="w"> </span><span class="k">interface</span><span class="w"> </span><span class="n">IPricingStrategy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Money</span><span class="w"> </span><span class="n">Calculate</span><span class="p">(</span><span class="n">PricingContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">StandardPricing</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IPricingStrategy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Money</span><span class="w"> </span><span class="n">Calculate</span><span class="p">(</span><span class="n">PricingContext</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">Station</span><span class="p">.</span><span class="n">BasePrice</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CorporatePricing</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IPricingStrategy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Money</span><span class="w"> </span><span class="n">Calculate</span><span class="p">(</span><span class="n">PricingContext</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">Station</span><span class="p">.</span><span class="n">BasePrice</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.8m</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// --- Entity guards its own transitions ---</span>
+<span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Finish</span><span class="p">(</span><span class="n">Money</span><span class="w"> </span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="n">DateTimeOffset</span><span class="w"> </span><span class="n">now</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">SwapStatus</span><span class="p">.</span><span class="n">InProgress</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">(</span><span class="s">"Invalid transition"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SwapStatus</span><span class="p">.</span><span class="n">Finished</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cost</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FinishedAt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>What improved:</strong>
+- New plan → add one strategy class (open/closed). Handler unchanged.
+- Pricing and eligibility are testable with plain objects.
+- Handler reads like the business story: easy to review.
+- Event goes through an outbox in the same transaction.</p>
+<h3 id="5-decision-questions-use-these-every-time">5. Decision Questions (Use These Every Time)<a class="headerlink" href="#5-decision-questions-use-these-every-time" title="Permanent link">&para;</a></h3>
+<h4 id="should-this-class-retrieve-the-data-itself-or-receive-it">"Should this class retrieve the data itself, or receive it?"<a class="headerlink" href="#should-this-class-retrieve-the-data-itself-or-receive-it" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Retrieve itself</th>
+<th>Receive prepared data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It is an <strong>I/O boundary</strong> class (repository, API client)</td>
+<td>It is <strong>business logic</strong> (policy, strategy, calculator)</td>
+</tr>
+<tr>
+<td>It's the only caller of that data</td>
+<td>The same data is used by several collaborators</td>
+</tr>
+<tr>
+<td></td>
+<td>You want to unit-test with plain objects</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Rule:</strong> <em>Pure logic receives data. Orchestrators fetch data.</em> A pricing calculator that queries the database is a design smell. Give it a <code>PricingContext</code>.</p>
+</blockquote>
+<h4 id="should-this-class-call-another-service">"Should this class call another service?"<a class="headerlink" href="#should-this-class-call-another-service" title="Permanent link">&para;</a></h4>
+<p>Ask:
+1. Is the other service <strong>part of my responsibility's workflow</strong>? Then the orchestrator calls it.
+2. Am I a <strong>domain service</strong>? Then <strong>no</strong>. Don't do I/O.
+3. Is it a <strong>cross-aggregate side effect</strong>? Prefer an <strong>event</strong> (decouples) over a direct call.
+4. Does the caller <strong>need the result now</strong> to continue? Then a direct (sync) call. If not, publish an event.</p>
+<h4 id="should-the-handler-coordinate-multiple-operations">"Should the handler coordinate multiple operations?"<a class="headerlink" href="#should-the-handler-coordinate-multiple-operations" title="Permanent link">&para;</a></h4>
+<p><strong>Yes,</strong> that is exactly what a handler is for. The question is whether it <strong>also</strong> contains rules and protocol details. Coordinating 6 collaborators is fine <strong>if each does one clear thing</strong>. Coordinating while implementing the math inline is not.</p>
+<h4 id="should-i-introduce-a-dedicated-service">"Should I introduce a dedicated service?"<a class="headerlink" href="#should-i-introduce-a-dedicated-service" title="Permanent link">&para;</a></h4>
+<p>Introduce when <strong>at least one</strong> is true:
+- The same logic is needed by <strong>2+ handlers</strong>.
+- The logic is <strong>business rule-heavy</strong> and deserves unit tests.
+- The handler is <strong>hard to read</strong> because of it.
+- The logic needs <strong>its own dependencies</strong> you don't want in the handler.</p>
+<p><strong>Do not</strong> introduce <code>XxxService</code> for a one-liner or a pass-through that just forwards to the repository.</p>
+<h4 id="should-i-introduce-a-strategy">"Should I introduce a strategy?"<a class="headerlink" href="#should-i-introduce-a-strategy" title="Permanent link">&para;</a></h4>
+<p>Introduce when:
+- You have (or will certainly have) <strong>2+ interchangeable algorithms</strong> chosen by data/config at runtime.
+- The <code>if/switch</code> over a type is <strong>growing</strong> and appears in multiple places.</p>
+<p>Do not when there are 2 variants unlikely to grow, and the <code>if</code> is in one place.</p>
+<h4 id="when-should-a-class-know-about-another-class">"When should a class know about another class?"<a class="headerlink" href="#when-should-a-class-know-about-another-class" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>flowchart TD
+    A[Class X wants to use class Y] --&gt; B{Does X need Y to do its single job?}
+    B -- No --&gt; C[Don't depend. Maybe you are in the wrong class.]
+    B -- Yes --&gt; D{Is Y a stable abstraction or a volatile detail?}
+    D -- Volatile detail: HTTP, DB, broker --&gt; E[Depend on an interface owned by X's layer]
+    D -- Stable/pure --&gt; F[Direct dependency is fine]</code></pre>
+<p><strong>Direction rule:</strong> high-level policy should not depend on low-level details. Domain does not know EF Core. Handlers know interfaces (<code>IStationClient</code>), not <code>HttpClient</code>.</p>
+<h4 id="when-am-i-creating-unnecessary-dependencies">"When am I creating unnecessary dependencies?"<a class="headerlink" href="#when-am-i-creating-unnecessary-dependencies" title="Permanent link">&para;</a></h4>
+<p>Signals:
+- Constructor with <strong>more than ~5–6</strong> dependencies.
+- A dependency used by only <strong>one</strong> of 10 methods.
+- You inject <code>IServiceProvider</code> to resolve things lazily (hidden dependencies).
+- A class depends on a class <strong>above</strong> it in the layering.
+- Two classes need each other (<strong>circular</strong>).
+- You inject a repository into an entity or a domain service.</p>
+<p><strong>Fixes:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Smell</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Too many constructor params</td>
+<td>Split the class by responsibility; or group collaborators behind a facade that has a <strong>real</strong> meaning</td>
+</tr>
+<tr>
+<td>One dependency used in one method</td>
+<td>That method belongs in another class</td>
+</tr>
+<tr>
+<td>Circular dependency A ↔ B</td>
+<td>Extract the shared piece to C; or invert with an interface/event</td>
+</tr>
+<tr>
+<td>Handler calling handler</td>
+<td>Extract shared logic to a service; handlers shouldn't be chained</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-where-each-piece-fits-in-the-flow">6. Where Each Piece Fits in the Flow<a class="headerlink" href="#6-where-each-piece-fits-in-the-flow" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client
+    participant Ctrl as Controller
+    participant H as Handler
+    participant Repo as Repository
+    participant API as StationClient
+    participant Dom as Domain (Policy/Strategy)
+    participant Out as Outbox
+    participant DB as Database
+
+    Client-&gt;&gt;Ctrl: POST /swaps/{id}/finish
+    Ctrl-&gt;&gt;H: FinishSwapCommand
+    H-&gt;&gt;Repo: Get swap + user
+    Repo-&gt;&gt;DB: SELECT
+    DB--&gt;&gt;Repo: rows
+    H-&gt;&gt;API: Get station
+    API--&gt;&gt;H: station
+    H-&gt;&gt;Dom: CanFinish / Calculate cost
+    Dom--&gt;&gt;H: Result / Money
+    H-&gt;&gt;Repo: Save swap
+    H-&gt;&gt;Out: Add SwapFinished
+    H-&gt;&gt;DB: COMMIT (swap + outbox)
+    H--&gt;&gt;Ctrl: Result
+    Ctrl--&gt;&gt;Client: 200 OK</code></pre>
+<h3 id="7-other-responsibilities">7. Other Responsibilities<a class="headerlink" href="#7-other-responsibilities" title="Permanent link">&para;</a></h3>
+<h4 id="factory-who-decides-which-implementation">Factory: who decides which implementation?<a class="headerlink" href="#factory-who-decides-which-implementation" title="Permanent link">&para;</a></h4>
+<p>Use a factory/resolver when <strong>the choice depends on runtime data</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PaymentGatewayResolver</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IReadOnlyDictionary</span><span class="o">&lt;</span><span class="n">PaymentMethod</span><span class="p">,</span><span class="w"> </span><span class="n">IPaymentGateway</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_gateways</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">PaymentGatewayResolver</span><span class="p">(</span><span class="n">IEnumerable</span><span class="o">&lt;</span><span class="n">IPaymentGateway</span><span class="o">&gt;</span><span class="w"> </span><span class="n">gateways</span><span class="p">)</span>
+<span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_gateways</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gateways</span><span class="p">.</span><span class="n">ToDictionary</span><span class="p">(</span><span class="n">g</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="n">Method</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IPaymentGateway</span><span class="w"> </span><span class="nf">For</span><span class="p">(</span><span class="n">PaymentMethod</span><span class="w"> </span><span class="n">method</span><span class="p">)</span>
+<span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_gateways</span><span class="p">.</span><span class="n">TryGetValue</span><span class="p">(</span><span class="n">method</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">g</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NotSupportedException</span><span class="p">(</span><span class="n">method</span><span class="p">.</span><span class="n">ToString</span><span class="p">());</span>
+<span class="p">}</span>
+<span class="c1">// Registration</span>
+<span class="n">services</span><span class="p">.</span><span class="n">AddScoped</span><span class="o">&lt;</span><span class="n">IPaymentGateway</span><span class="p">,</span><span class="w"> </span><span class="n">CardGateway</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">services</span><span class="p">.</span><span class="n">AddScoped</span><span class="o">&lt;</span><span class="n">IPaymentGateway</span><span class="p">,</span><span class="w"> </span><span class="n">WalletGateway</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">services</span><span class="p">.</span><span class="n">AddScoped</span><span class="o">&lt;</span><span class="n">PaymentGatewayResolver</span><span class="o">&gt;</span><span class="p">();</span>
+</code></pre></div>
+<h4 id="background-worker">Background Worker<a class="headerlink" href="#background-worker" title="Permanent link">&para;</a></h4>
+<p>The worker should <strong>call a handler</strong>, not duplicate it. This way HTTP and message consumers share the same use case.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Consumer receives message -&gt; sends the same command a controller would</span>
+<span class="k">await</span><span class="w"> </span><span class="n">_mediator</span><span class="p">.</span><span class="n">Send</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">FinishSwapCommand</span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">UserId</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">SwapId</span><span class="p">),</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="8-smells-and-how-to-fix-them">8. Smells and How to Fix Them<a class="headerlink" href="#8-smells-and-how-to-fix-them" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Smell</th>
+<th>What you notice</th>
+<th>Why it hurts</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fat handler</strong></td>
+<td>300+ lines, many <code>if</code>s on types, inline math</td>
+<td>Hard to test and change</td>
+<td>Extract policy/strategy/service</td>
+</tr>
+<tr>
+<td><strong>God class</strong> (<code>SwapManager</code>, <code>Helper</code>, <code>Utils</code>)</td>
+<td>Name is vague, 40 methods</td>
+<td>Every change touches it</td>
+<td>Split by responsibility; name by role</td>
+</tr>
+<tr>
+<td><strong>Too many dependencies</strong></td>
+<td>10+ ctor params</td>
+<td>Doing too much</td>
+<td>Split; move logic into collaborators</td>
+</tr>
+<tr>
+<td><strong>Hidden responsibilities</strong></td>
+<td>A getter saves to DB; a "validator" calls an API; a repository applies business rules</td>
+<td>Surprises</td>
+<td>Name must reflect everything the method does</td>
+</tr>
+<tr>
+<td><strong>Circular dependencies</strong></td>
+<td>A needs B needs A</td>
+<td>Can't construct; tight coupling</td>
+<td>Extract common piece, use events/interfaces</td>
+</tr>
+<tr>
+<td><strong>Unnecessary abstractions</strong></td>
+<td><code>IFooService</code> with one implementation, only forwards calls</td>
+<td>Indirection with no benefit</td>
+<td>Remove until you have a second implementation or need a seam for tests</td>
+</tr>
+<tr>
+<td><strong>Anemic everything</strong></td>
+<td>All logic in services, entities are bags of properties</td>
+<td>Rules scatter</td>
+<td>Put state-transition rules in entities</td>
+</tr>
+</tbody>
+</table>
+<h3 id="9-performance-impact">9. Performance Impact<a class="headerlink" href="#9-performance-impact" title="Permanent link">&para;</a></h3>
+<ul>
+<li>More layers = more small allocations, but this is negligible compared to a single DB call (~1 ms) or HTTP call (~50–300 ms).</li>
+<li><strong>Where design hurts performance:</strong> hidden I/O. A "simple" property or method that secretly loads data (lazy loading in EF Core) in a loop produces N+1.</li>
+<li>Handlers that fetch the same entity in three different collaborators = 3 DB hits. Fetch once in the handler, pass the object down.</li>
+</ul>
+<h3 id="10-failure-scenarios">10. Failure Scenarios<a class="headerlink" href="#10-failure-scenarios" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Handler saves, then publishes; the process dies between → lost event (Outbox solves this).</li>
+<li>Domain service doing HTTP calls → a slow dependency now hangs a "pure" calculation, and tests need network.</li>
+<li>Two handlers update the same aggregate with no concurrency token → last writer wins silently.</li>
+</ul>
+<h3 id="11-when-not-to-layer-this-much">11. When NOT to Layer This Much<a class="headerlink" href="#11-when-not-to-layer-this-much" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A simple CRUD endpoint: controller → EF Core <code>DbContext</code> can be fine. Don't build 6 classes to save a name.</li>
+<li>Early prototypes. Start simple, extract when the second requirement shows up.</li>
+<li><strong>Do not</strong> add Repository over EF Core <em>just because</em>; <code>DbContext</code> already is a unit of work + repository. Add a repository when you need to hide complex queries or enable testing seams, not by reflex.</li>
+</ul>
+<hr />
+<h2 id="22-strategy-factory-di-applicationdomain-services-pipeline-behaviors-decorators">2.2 Strategy, Factory, DI, Application/Domain Services, Pipeline Behaviors, Decorators<a class="headerlink" href="#22-strategy-factory-di-applicationdomain-services-pipeline-behaviors-decorators" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-problem_1">1. The Problem<a class="headerlink" href="#1-the-problem_1" title="Permanent link">&para;</a></h3>
+<p>You need different behavior depending on <strong>a runtime value</strong> (payment method, channel, battery operation type), or you need to add <strong>cross-cutting behavior</strong> (logging, validation, transactions, caching) without editing every handler.</p>
+<h3 id="2-the-mental-model">2. The Mental Model<a class="headerlink" href="#2-the-mental-model" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Pick the pattern from the <em>shape of the variation</em>.</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Shape of the problem</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Same operation, different algorithm chosen at runtime"</td>
+<td><strong>Strategy</strong></td>
+</tr>
+<tr>
+<td>"I need to pick/construct the right implementation from a key"</td>
+<td><strong>Factory / Resolver</strong></td>
+</tr>
+<tr>
+<td>"I need collaborators provided, not constructed"</td>
+<td><strong>Dependency Injection</strong></td>
+</tr>
+<tr>
+<td>"Orchestrate one use case"</td>
+<td><strong>Application Service / Handler</strong></td>
+</tr>
+<tr>
+<td>"Pure business rule across entities"</td>
+<td><strong>Domain Service</strong></td>
+</tr>
+<tr>
+<td>"Same cross-cutting concern around every handler"</td>
+<td><strong>Pipeline Behavior</strong></td>
+</tr>
+<tr>
+<td>"Add behavior around one specific service without modifying it"</td>
+<td><strong>Decorator</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-decision-flow">3. Decision Flow<a class="headerlink" href="#3-decision-flow" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Behavior varies] --&gt; B{What varies?}
+    B -- "The algorithm, chosen by data (plan, method, channel)" --&gt; C[Strategy + Resolver]
+    B -- "Cross-cutting: logging, validation, tx, retry, cache" --&gt; D{Around all handlers or one service?}
+    D -- All handlers --&gt; E[Pipeline Behavior]
+    D -- One service/client --&gt; F[Decorator]
+    B -- "Nothing varies, just needs collaborator" --&gt; G[Plain DI]
+    B -- "Choice of implementation needs runtime key" --&gt; H[Factory/Resolver]</code></pre>
+<h3 id="4-strategy-multiple-payment-methods--battery-operations--notification-channels">4. Strategy: Multiple Payment Methods / Battery Operations / Notification Channels<a class="headerlink" href="#4-strategy-multiple-payment-methods--battery-operations--notification-channels" title="Permanent link">&para;</a></h3>
+<h4 id="example-notification-channels">Example: Notification Channels<a class="headerlink" href="#example-notification-channels" title="Permanent link">&para;</a></h4>
+<pre class="mermaid"><code>classDiagram
+    class INotificationChannel {
+        &lt;&lt;interface&gt;&gt;
+        +Channel Channel
+        +SendAsync(message, ct) DeliveryResult
+    }
+    class PushChannel
+    class SmsChannel
+    class EmailChannel
+    class ChannelResolver {
+        +For(channel) INotificationChannel
+    }
+    class SendNotificationHandler
+
+    INotificationChannel &lt;|.. PushChannel
+    INotificationChannel &lt;|.. SmsChannel
+    INotificationChannel &lt;|.. EmailChannel
+    ChannelResolver --&gt; INotificationChannel
+    SendNotificationHandler --&gt; ChannelResolver</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">interface</span><span class="w"> </span><span class="n">INotificationChannel</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Channel</span><span class="w"> </span><span class="n">Channel</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">DeliveryResult</span><span class="o">&gt;</span><span class="w"> </span><span class="n">SendAsync</span><span class="p">(</span><span class="n">OutboundMessage</span><span class="w"> </span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">SendNotificationHandler</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ChannelResolver</span><span class="w"> </span><span class="n">_channels</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="nf">Handle</span><span class="p">(</span><span class="n">SendNotification</span><span class="w"> </span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_channels</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="n">cmd</span><span class="p">.</span><span class="n">Channel</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">channel</span><span class="p">.</span><span class="n">SendAsync</span><span class="p">(</span><span class="n">cmd</span><span class="p">.</span><span class="n">Message</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// record delivery result, decide on retry</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Execution flow:</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant H as Handler
+    participant R as ChannelResolver
+    participant S as SmsChannel
+    participant P as SMS Provider
+    H-&gt;&gt;R: For(Sms)
+    R--&gt;&gt;H: SmsChannel
+    H-&gt;&gt;S: SendAsync(msg)
+    S-&gt;&gt;P: HTTP POST
+    P--&gt;&gt;S: 202 Accepted
+    S--&gt;&gt;H: DeliveryResult.Accepted</code></pre>
+<p><strong>Why this is better than a switch:</strong> adding WhatsApp = new class + registration. Retry settings, rate limits, and error mapping can differ per channel without bloating one method.</p>
+<h4 id="example-battery-operation-types">Example: Battery Operation Types<a class="headerlink" href="#example-battery-operation-types" title="Permanent link">&para;</a></h4>
+<p><code>OpenSlot</code>, <code>LockBattery</code>, <code>ReleaseBattery</code>, <code>RunDiagnostics</code>: each has different validation, hardware call, and compensation steps. Use a <strong>handler per operation type</strong> (a Strategy), resolved by <code>OperationType</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">interface</span><span class="w"> </span><span class="n">IOperationExecutor</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OperationType</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">OperationResult</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ExecuteAsync</span><span class="p">(</span><span class="n">OperationRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="5-when-not-to-use-strategy">5. When NOT to Use Strategy<a class="headerlink" href="#5-when-not-to-use-strategy" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Two variants that will not grow and the branch is in a single place: use an <code>if</code>.</li>
+<li>Strategies that all share 90% of their code and differ in 2 lines: consider a template method or a parameter object.</li>
+<li>Creating an interface per class "just in case" with one implementation.</li>
+</ul>
+<h3 id="6-factory-vs-strategy-vs-direct-di">6. Factory vs. Strategy vs. Direct DI<a class="headerlink" href="#6-factory-vs-strategy-vs-direct-di" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Choose</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One implementation, never changes</td>
+<td><strong>Direct DI</strong></td>
+<td>Simplest.</td>
+</tr>
+<tr>
+<td>Implementation depends on <strong>environment</strong> (dev vs prod, feature flag)</td>
+<td><strong>DI registration</strong> (choose at startup)</td>
+<td>Decision made once, not per request.</td>
+</tr>
+<tr>
+<td>Implementation depends on <strong>request data</strong> (payment method)</td>
+<td><strong>Strategy + Resolver/Factory</strong></td>
+<td>Decision per call.</td>
+</tr>
+<tr>
+<td>Object needs complex construction with parameters</td>
+<td><strong>Factory</strong></td>
+<td>Hide construction details.</td>
+</tr>
+<tr>
+<td>Many algorithms, each pure</td>
+<td><strong>Strategy</strong> (resolver optional)</td>
+<td>Easy to test each.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> a "Factory" and a "Resolver" often coexist with Strategy: the Factory <em>picks</em>, the Strategy <em>does</em>.</p>
+</blockquote>
+<h3 id="7-application-services-vs-domain-services">7. Application Services vs. Domain Services<a class="headerlink" href="#7-application-services-vs-domain-services" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Application Service / Handler</th>
+<th>Domain Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does I/O?</td>
+<td><strong>Yes</strong> (through abstractions)</td>
+<td><strong>No</strong> (pure)</td>
+</tr>
+<tr>
+<td>Knows about transactions?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Contains business rules?</td>
+<td>Delegates to domain</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Example</td>
+<td><code>FinishSwapHandler</code></td>
+<td><code>PricingCalculator</code>, <code>SwapEligibilityPolicy</code></td>
+</tr>
+<tr>
+<td>Test style</td>
+<td>Integration or mocked collaborators</td>
+<td>Plain unit tests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-pipeline-behaviors-cross-cutting-concerns-for-all-handlers">8. Pipeline Behaviors (Cross-Cutting Concerns for All Handlers)<a class="headerlink" href="#8-pipeline-behaviors-cross-cutting-concerns-for-all-handlers" title="Permanent link">&para;</a></h3>
+<p>Problem: every handler needs logging, validation, a transaction, and timing. Copy-pasting this is wrong.</p>
+<pre class="mermaid"><code>flowchart LR
+    Req[Command] --&gt; L[Logging Behavior] --&gt; V[Validation Behavior] --&gt; T[Transaction Behavior] --&gt; H[Handler]
+    H --&gt; T --&gt; V --&gt; L --&gt; Res[Result]</code></pre>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ValidationBehavior</span><span class="o">&lt;</span><span class="n">TRequest</span><span class="p">,</span><span class="w"> </span><span class="n">TResponse</span><span class="o">&gt;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IPipelineBehavior</span><span class="o">&lt;</span><span class="n">TRequest</span><span class="p">,</span><span class="w"> </span><span class="n">TResponse</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">TRequest</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">notnull</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IEnumerable</span><span class="o">&lt;</span><span class="n">IValidator</span><span class="o">&lt;</span><span class="n">TRequest</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">_validators</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">ValidationBehavior</span><span class="p">(</span><span class="n">IEnumerable</span><span class="o">&lt;</span><span class="n">IValidator</span><span class="o">&lt;</span><span class="n">TRequest</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">validators</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_validators</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">validators</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">TResponse</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Handle</span><span class="p">(</span><span class="n">TRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">RequestHandlerDelegate</span><span class="o">&lt;</span><span class="n">TResponse</span><span class="o">&gt;</span><span class="w"> </span><span class="n">next</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">failures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">WhenAll</span><span class="p">(</span><span class="n">_validators</span><span class="p">.</span><span class="n">Select</span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">ValidateAsync</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">))))</span>
+<span class="w">            </span><span class="p">.</span><span class="n">SelectMany</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">Errors</span><span class="p">).</span><span class="n">Where</span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">).</span><span class="n">ToList</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">failures</span><span class="p">.</span><span class="n">Count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ValidationException</span><span class="p">(</span><span class="n">failures</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nf">next</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Good candidates:</strong> logging with correlation IDs, validation, transaction scope, performance timing, idempotency-key checking, authorization.</p>
+<p><strong>Careful:</strong>
+- A transaction behavior that wraps <strong>every</strong> command, including read-only ones, wastes DB time. Apply only to commands.
+- A retry behavior around a non-idempotent handler is dangerous (Part 7).
+- Behaviors with hidden side effects make flow hard to follow. Keep them few and well-named.</p>
+<h3 id="9-decorators">9. Decorators<a class="headerlink" href="#9-decorators" title="Permanent link">&para;</a></h3>
+<p>Add behavior around <strong>one specific interface</strong> without editing it.</p>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CachedStationClient</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IStationClient</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IStationClient</span><span class="w"> </span><span class="n">_inner</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IMemoryCache</span><span class="w"> </span><span class="n">_cache</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">StationDto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GetAsync</span><span class="p">(</span><span class="n">Guid</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="n">_cache</span><span class="p">.</span><span class="n">GetOrCreateAsync</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">e</span><span class="p">.</span><span class="n">AbsoluteExpirationRelativeToNow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromMinutes</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_inner</span><span class="p">.</span><span class="n">GetAsync</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}))</span><span class="o">!</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// Registration (Scrutor): services.Decorate&lt;IStationClient, CachedStationClient&gt;();</span>
+</code></pre></div>
+<p><strong>Use decorators for:</strong> caching, resilience (retry/circuit breaker), logging, metrics around <strong>one</strong> client. The handler remains unaware: it still calls <code>IStationClient</code>.</p>
+<p><strong>Avoid:</strong> stacking 5 decorators so nobody can tell what runs; order of decorators matters (cache outside of retry, not inside).</p>
+<h3 id="10-performance--failure-notes">10. Performance &amp; Failure Notes<a class="headerlink" href="#10-performance--failure-notes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Strategy resolution via dictionary is O(1) and negligible.</li>
+<li>Pipeline behaviors add small per-request overhead; ignore unless measured.</li>
+<li>Decorator caching can serve stale data: define TTL.</li>
+<li>Failure: a missing strategy registration for a new enum value → runtime <code>NotSupportedException</code>. <strong>Add a startup test</strong> that every enum value has an implementation.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="na">[Fact]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Every_PaymentMethod_has_a_gateway</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">Enum</span><span class="p">.</span><span class="n">GetValues</span><span class="o">&lt;</span><span class="n">PaymentMethod</span><span class="o">&gt;</span><span class="p">())</span>
+<span class="w">        </span><span class="n">Should</span><span class="p">.</span><span class="n">NotThrow</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">resolver</span><span class="p">.</span><span class="n">For</span><span class="p">(</span><span class="n">m</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../part-1-database-design-data-modeling-mindset/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 1. Database Design &amp; Data Modeling Mindset">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                1. Database Design & Data Modeling Mindset
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../part-3-api-database-performance-mindset/" class="md-footer__link md-footer__link--next" aria-label="Next: 3. API &amp; Database Performance Mindset">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                3. API & Database Performance Mindset
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/rough.js"></script>
+      
+        <script src="../../assets/arch.js"></script>
+      
+        <script src="../../assets/graph.js"></script>
+      
+    
+  </body>
+</html>
