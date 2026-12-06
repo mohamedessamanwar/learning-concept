@@ -1,7 +1,7 @@
 INHERIT: nav.yml
 site_name: Learning Concept
 site_description: Practical system design and backend engineering playbook, organized by topic.
-# site_url: https://<your-user>.github.io/<your-repo>/
+site_url: https://mohamedessamanwar.github.io/learning-concept/
 theme:
   name: material
   features:
