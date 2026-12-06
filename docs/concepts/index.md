@@ -1,0 +1,7 @@
+# Concepts
+
+Every concept links to the places in the playbook where it is explained. Open one and watch its connections in the graph panel.
+
+<div class="chips" markdown>
+[Backpressure](backpressure.md) [CDC and Debezium](cdc-and-debezium.md) [Caching](caching.md) [Circuit breaker](circuit-breaker.md) [Connection pooling](connection-pooling.md) [Consumer groups](consumer-groups.md) [Dead-letter queue](dead-letter-queue.md) [Docker](docker.md) [Event sourcing](event-sourcing.md) [Feature flags](feature-flags.md) [Garbage collection](garbage-collection.md) [GitHub Actions](github-actions.md) [High availability and SPOF](high-availability-and-spof.md) [Idempotency](idempotency.md) [Indexing](indexing.md) [Kafka](kafka.md) [Load balancing](load-balancing.md) [MVCC](mvcc.md) [Normalization](normalization.md) [Object storage (S3)](object-storage-s3.md) [OpenTelemetry](opentelemetry.md) [Outbox pattern](outbox-pattern.md) [Partitioning](partitioning.md) [PostgreSQL](postgresql.md) [Query optimizer](query-optimizer.md) [RAG and vector search](rag-and-vector-search.md) [RabbitMQ](rabbitmq.md) [Rate limiting](rate-limiting.md) [Redis](redis.md) [Replication](replication.md) [Retry and backoff](retry-and-backoff.md) [SLO and error budget](slo-and-error-budget.md) [Saga](saga.md) [Server-Sent Events](server-sent-events.md) [Sharding](sharding.md) [Thread pool](thread-pool.md) [WebSocket](websocket.md) [Write-ahead log](write-ahead-log.md) [gRPC](grpc.md)
+</div>

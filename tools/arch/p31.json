@@ -1,0 +1,70 @@
+{
+ "title": "Real-time fan-out to browsers (SSE / WebSocket)",
+ "nodes": [
+  {
+   "id": "b",
+   "label": "Browsers",
+   "type": "client",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "g",
+   "label": "Realtime gateway\n(SSE / WS)",
+   "type": "gateway",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "r",
+   "label": "Redis Pub/Sub\nfan-out",
+   "type": "cache",
+   "col": 2,
+   "row": 1
+  },
+  {
+   "id": "k",
+   "label": "Kafka\nevents",
+   "type": "kafka",
+   "col": 3,
+   "row": 1
+  },
+  {
+   "id": "s",
+   "label": "Producers",
+   "type": "service",
+   "col": 4,
+   "row": 1
+  }
+ ],
+ "edges": [
+  [
+   "s",
+   "k",
+   "publish"
+  ],
+  [
+   "k",
+   "r",
+   "bridge worker"
+  ],
+  [
+   "r",
+   "g",
+   "channel per user"
+  ],
+  [
+   "g",
+   "b",
+   "push (stream)"
+  ],
+  [
+   "b",
+   "g",
+   "reconnect + Last-Event-ID",
+   {
+    "dashed": true
+   }
+  ]
+ ]
+}

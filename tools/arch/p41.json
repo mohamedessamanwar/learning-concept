@@ -1,0 +1,91 @@
+{
+ "title": "RAG on PostgreSQL + pgvector",
+ "nodes": [
+  {
+   "id": "doc",
+   "label": "PDF / Docs",
+   "type": "doc",
+   "col": 0,
+   "row": 0
+  },
+  {
+   "id": "ch",
+   "label": "Chunker",
+   "type": "worker",
+   "col": 1,
+   "row": 0
+  },
+  {
+   "id": "em",
+   "label": "Embedding\nmodel",
+   "type": "external",
+   "col": 2,
+   "row": 1
+  },
+  {
+   "id": "pg",
+   "label": "PostgreSQL\n+ pgvector",
+   "type": "db",
+   "col": 3,
+   "row": 1
+  },
+  {
+   "id": "u",
+   "label": "User",
+   "type": "client",
+   "col": 0,
+   "row": 2
+  },
+  {
+   "id": "a",
+   "label": "RAG API",
+   "type": "service",
+   "col": 1,
+   "row": 2
+  },
+  {
+   "id": "llm",
+   "label": "LLM",
+   "type": "external",
+   "col": 3,
+   "row": 2.6
+  }
+ ],
+ "edges": [
+  [
+   "doc",
+   "ch",
+   "split"
+  ],
+  [
+   "ch",
+   "em",
+   "chunks"
+  ],
+  [
+   "em",
+   "pg",
+   "vectors"
+  ],
+  [
+   "u",
+   "a",
+   "question"
+  ],
+  [
+   "a",
+   "em",
+   "embed query"
+  ],
+  [
+   "a",
+   "pg",
+   "top-k similar"
+  ],
+  [
+   "a",
+   "llm",
+   "prompt + context"
+  ]
+ ]
+}

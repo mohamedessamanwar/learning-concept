@@ -1,0 +1,58 @@
+{
+ "title": "Streaming rows from the database to Angular",
+ "nodes": [
+  {
+   "id": "db",
+   "label": "PostgreSQL\n(cursor)",
+   "type": "db",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "api",
+   "label": "ASP.NET Core\nIAsyncEnumerable",
+   "type": "service",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "ng",
+   "label": "Angular\nfetch stream",
+   "type": "client",
+   "col": 2,
+   "row": 1
+  },
+  {
+   "id": "k",
+   "label": "Kafka\nlive updates",
+   "type": "kafka",
+   "col": 1,
+   "row": 0
+  }
+ ],
+ "edges": [
+  [
+   "db",
+   "api",
+   "fetch in batches"
+  ],
+  [
+   "api",
+   "ng",
+   "NDJSON stream"
+  ],
+  [
+   "ng",
+   "api",
+   "backpressure: reader pace",
+   {
+    "dashed": true
+   }
+  ],
+  [
+   "k",
+   "api",
+   "new rows"
+  ]
+ ]
+}

@@ -1,0 +1,47 @@
+INHERIT: nav.yml
+site_name: Learning Concept
+site_description: Practical system design and backend engineering playbook, organized by topic.
+# site_url: https://<your-user>.github.io/<your-repo>/
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - scheme: slate
+      toggle: { icon: material/weather-sunny, name: Light mode }
+markdown_extensions:
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify { kwds: { case: lower } }
+  - pymdownx.highlight: { anchor_linenums: false }
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+        - name: arch
+          class: arch
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_css:
+  - assets/extra.css
+extra_javascript:
+  - assets/rough.js
+  - assets/arch.js
+  - assets/graph.js

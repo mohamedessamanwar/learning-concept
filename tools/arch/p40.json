@@ -1,0 +1,101 @@
+{
+ "title": "From pull request to production",
+ "nodes": [
+  {
+   "id": "d",
+   "label": "Developer",
+   "type": "client",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "gh",
+   "label": "GitHub\nPull Request",
+   "type": "service",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "ci",
+   "label": "Actions CI\ntest + lint + scan",
+   "type": "worker",
+   "col": 2,
+   "row": 0
+  },
+  {
+   "id": "rv",
+   "label": "AI + human\nreview",
+   "type": "external",
+   "col": 2,
+   "row": 2
+  },
+  {
+   "id": "rg",
+   "label": "Docker registry\n(image by SHA)",
+   "type": "queue",
+   "col": 3,
+   "row": 1
+  },
+  {
+   "id": "ec",
+   "label": "EC2\ndocker compose",
+   "type": "service",
+   "col": 4,
+   "row": 1
+  },
+  {
+   "id": "db",
+   "label": "Postgres\n(not restarted)",
+   "type": "db",
+   "col": 4,
+   "row": 2
+  },
+  {
+   "id": "s3",
+   "label": "S3\nassets",
+   "type": "s3",
+   "col": 4,
+   "row": 0
+  }
+ ],
+ "edges": [
+  [
+   "d",
+   "gh",
+   "push branch"
+  ],
+  [
+   "gh",
+   "ci",
+   "checks"
+  ],
+  [
+   "gh",
+   "rv",
+   "review"
+  ],
+  [
+   "ci",
+   "rg",
+   "build once, push"
+  ],
+  [
+   "rv",
+   "rg",
+   "merge"
+  ],
+  [
+   "rg",
+   "ec",
+   "pull + up --no-deps"
+  ],
+  [
+   "ec",
+   "db"
+  ],
+  [
+   "ec",
+   "s3"
+  ]
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "title": "Sharding: route by key, scale writes horizontally",
+ "nodes": [
+  {
+   "id": "c",
+   "label": "Clients",
+   "type": "client",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "a",
+   "label": "API",
+   "type": "service",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "rt",
+   "label": "Shard router\nhash(user_id)",
+   "type": "gateway",
+   "col": 2,
+   "row": 1
+  },
+  {
+   "id": "s1",
+   "label": "Shard 1",
+   "type": "db",
+   "col": 3,
+   "row": 0
+  },
+  {
+   "id": "s2",
+   "label": "Shard 2",
+   "type": "db",
+   "col": 3,
+   "row": 1
+  },
+  {
+   "id": "s3",
+   "label": "Shard 3",
+   "type": "db",
+   "col": 3,
+   "row": 2
+  }
+ ],
+ "edges": [
+  [
+   "c",
+   "a"
+  ],
+  [
+   "a",
+   "rt"
+  ],
+  [
+   "rt",
+   "s1",
+   "user_id % 3 = 0"
+  ],
+  [
+   "rt",
+   "s2",
+   "= 1"
+  ],
+  [
+   "rt",
+   "s3",
+   "= 2"
+  ]
+ ]
+}

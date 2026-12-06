@@ -1,0 +1,80 @@
+{
+ "title": "Cache-aside: read path and invalidation",
+ "nodes": [
+  {
+   "id": "c",
+   "label": "Client",
+   "type": "client",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "lb",
+   "label": "Load balancer",
+   "type": "lb",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "a1",
+   "label": "API",
+   "type": "service",
+   "col": 2,
+   "row": 0.3
+  },
+  {
+   "id": "a2",
+   "label": "API",
+   "type": "service",
+   "col": 2,
+   "row": 1.7
+  },
+  {
+   "id": "r",
+   "label": "Redis\n(cache-aside)",
+   "type": "cache",
+   "col": 3,
+   "row": 0
+  },
+  {
+   "id": "pg",
+   "label": "PostgreSQL",
+   "type": "db",
+   "col": 3,
+   "row": 2
+  }
+ ],
+ "edges": [
+  [
+   "c",
+   "lb",
+   "GET /product/42"
+  ],
+  [
+   "lb",
+   "a1"
+  ],
+  [
+   "lb",
+   "a2"
+  ],
+  [
+   "a1",
+   "r",
+   "1. get (hit?)"
+  ],
+  [
+   "a2",
+   "pg",
+   "2. miss: query"
+  ],
+  [
+   "a1",
+   "pg",
+   "3. fill cache, TTL",
+   {
+    "dashed": true
+   }
+  ]
+ ]
+}

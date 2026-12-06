@@ -1,0 +1,147 @@
+{
+ "title": "ShopFast: order flow on Kafka (outbox + CDC, one consumer group per service)",
+ "nodes": [
+  {
+   "id": "c",
+   "label": "Shopper",
+   "type": "client",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "api",
+   "label": "Order API",
+   "type": "service",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "db",
+   "label": "Orders DB\n+ outbox table",
+   "type": "db",
+   "col": 1,
+   "row": 2.3
+  },
+  {
+   "id": "cdc",
+   "label": "CDC connector\n(Debezium)",
+   "type": "worker",
+   "col": 2,
+   "row": 2.3
+  },
+  {
+   "id": "k",
+   "label": "Kafka\norders.events",
+   "type": "kafka",
+   "col": 3,
+   "row": 1
+  },
+  {
+   "id": "pay",
+   "label": "Payment svc",
+   "type": "worker",
+   "col": 4,
+   "row": 0
+  },
+  {
+   "id": "inv",
+   "label": "Inventory svc",
+   "type": "worker",
+   "col": 4,
+   "row": 1
+  },
+  {
+   "id": "not",
+   "label": "Notification svc",
+   "type": "worker",
+   "col": 4,
+   "row": 2
+  },
+  {
+   "id": "s3",
+   "label": "Invoice PDFs\n(S3)",
+   "type": "s3",
+   "col": 5,
+   "row": 0
+  },
+  {
+   "id": "rd",
+   "label": "Stock cache\n(Redis)",
+   "type": "cache",
+   "col": 5,
+   "row": 1
+  },
+  {
+   "id": "dlt",
+   "label": "orders.DLT\n(poison msgs)",
+   "type": "queue",
+   "col": 3,
+   "row": 2.3
+  }
+ ],
+ "groups": [
+  {
+   "label": "Order service boundary",
+   "nodes": [
+    "api",
+    "db",
+    "cdc"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "c",
+   "api",
+   "POST /orders"
+  ],
+  [
+   "api",
+   "db",
+   "1 tx: order + outbox"
+  ],
+  [
+   "db",
+   "cdc",
+   "reads WAL"
+  ],
+  [
+   "cdc",
+   "k",
+   "OrderPlaced"
+  ],
+  [
+   "k",
+   "pay",
+   "group: payment"
+  ],
+  [
+   "k",
+   "inv",
+   "group: inventory"
+  ],
+  [
+   "k",
+   "not",
+   "group: notify"
+  ],
+  [
+   "pay",
+   "s3",
+   "invoice"
+  ],
+  [
+   "inv",
+   "rd",
+   "stock"
+  ],
+  [
+   "k",
+   "dlt",
+   "after N retries",
+   {
+    "dashed": true
+   }
+  ]
+ ]
+}

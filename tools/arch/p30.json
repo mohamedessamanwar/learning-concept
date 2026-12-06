@@ -1,0 +1,101 @@
+{
+ "title": "Payment saga with an append-only ledger",
+ "nodes": [
+  {
+   "id": "c",
+   "label": "Mobile app",
+   "type": "client",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "api",
+   "label": "Payments API\n(idempotency key)",
+   "type": "gateway",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "o",
+   "label": "Saga orchestrator",
+   "type": "service",
+   "col": 2,
+   "row": 1
+  },
+  {
+   "id": "l",
+   "label": "Ledger DB\n(append-only)",
+   "type": "db",
+   "col": 2,
+   "row": 0
+  },
+  {
+   "id": "k",
+   "label": "Kafka\npayment.events",
+   "type": "kafka",
+   "col": 3,
+   "row": 1
+  },
+  {
+   "id": "b",
+   "label": "Bank / PSP",
+   "type": "external",
+   "col": 4,
+   "row": 0
+  },
+  {
+   "id": "n",
+   "label": "Notifier",
+   "type": "worker",
+   "col": 4,
+   "row": 2
+  },
+  {
+   "id": "au",
+   "label": "Audit archive\n(S3)",
+   "type": "s3",
+   "col": 3,
+   "row": 2.3
+  }
+ ],
+ "edges": [
+  [
+   "c",
+   "api",
+   "pay 100"
+  ],
+  [
+   "api",
+   "o",
+   "start saga"
+  ],
+  [
+   "o",
+   "l",
+   "debit / compensate"
+  ],
+  [
+   "o",
+   "k",
+   "step events"
+  ],
+  [
+   "k",
+   "b",
+   "transfer"
+  ],
+  [
+   "k",
+   "n",
+   "SMS / push"
+  ],
+  [
+   "k",
+   "au",
+   "immutable log",
+   {
+    "dashed": true
+   }
+  ]
+ ]
+}
