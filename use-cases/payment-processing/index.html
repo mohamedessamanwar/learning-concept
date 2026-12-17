@@ -1,0 +1,1839 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical system design and backend engineering playbook, organized by topic.">
+      
+      
+      
+        <link rel="canonical" href="https://mohamedessamanwar.github.io/learning-concept/use-cases/payment-processing/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../part-11-practical-end-to-end-business-scenarios/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Payment Processing Architecture - Learning Concept</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#payment-processing-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Learning Concept" class="md-header__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Learning Concept
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Payment Processing Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../start-here/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Start here
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../foundations/" class="md-tabs__link">
+          
+  
+  
+  Topics
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Use cases
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../graph/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Map
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Learning Concept" class="md-nav__button md-logo" aria-label="Learning Concept" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Learning Concept
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../foundations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topics
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment Processing Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment Processing Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture sketch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-payments-are-not-just-another-crud-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why payments are not just another CRUD service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-vocabulary-in-the-order-money-actually-moves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The vocabulary, in the order money actually moves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-payment-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The payment state machine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-idempotency-the-one-thing-you-cannot-skip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Idempotency: the one thing you cannot skip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-double-entry-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The double-entry ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-authorize-and-capture-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Authorize and capture, end to end
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-3-d-secure-when-the-bank-wants-to-talk-to-the-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 3-D Secure: when the bank wants to talk to the customer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-webhooks-the-inbox-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Webhooks: the inbox pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reconciliation-where-belief-meets-reality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reconciliation: where belief meets reality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Failure scenarios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-scaling-and-operating-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Scaling and operating it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-checklist-before-this-goes-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Checklist before this goes live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-the-mental-model-to-keep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. The mental model to keep
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-11-practical-end-to-end-business-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practical End-to-End Business Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-23-incident-case-library-diagnose-mitigate-fix-prevent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incident Case Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-18-practical-engineering-examples-familiar-and-new-doma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practical Engineering Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../concepts/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture sketch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-payments-are-not-just-another-crud-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why payments are not just another CRUD service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-vocabulary-in-the-order-money-actually-moves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The vocabulary, in the order money actually moves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-payment-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The payment state machine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-idempotency-the-one-thing-you-cannot-skip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Idempotency: the one thing you cannot skip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-double-entry-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The double-entry ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-authorize-and-capture-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Authorize and capture, end to end
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-3-d-secure-when-the-bank-wants-to-talk-to-the-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 3-D Secure: when the bank wants to talk to the customer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-webhooks-the-inbox-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Webhooks: the inbox pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-reconciliation-where-belief-meets-reality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Reconciliation: where belief meets reality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Failure scenarios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-scaling-and-operating-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Scaling and operating it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-checklist-before-this-goes-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Checklist before this goes live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-the-mental-model-to-keep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. The mental model to keep
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="payment-processing-architecture">Payment Processing Architecture<a class="headerlink" href="#payment-processing-architecture" title="Permanent link">&para;</a></h1>
+<p>How to design a service that moves real money: idempotency, a double-entry ledger, the authorize/capture lifecycle, webhooks, reconciliation and the failures that cost money when you get them wrong.</p>
+<blockquote>
+<p><strong>Related deep dives:</strong> <a href="../../reliability/part-37-saga-deep-dive-implementation-isolation-compensation/">Saga deep dive</a> · <a href="../../eda/part-6-event-driven-architecture-eda-messaging-pub-sub-strea/">Outbox, inbox and event-driven architecture</a> · <a href="../../reliability/part-13-resilience-engineering-resilient-patterns/">Resilience patterns</a> · <a href="../../reliability/part-30-sagas-workflows-audit-and-the-transaction-table-inst/">Ledger, audit and the transaction table</a></p>
+</blockquote>
+<h2 id="architecture-sketch">Architecture sketch<a class="headerlink" href="#architecture-sketch" title="Permanent link">&para;</a></h2>
+<pre class="arch"><code>{
+ "title": "Payment service: the money path end to end",
+ "nodes": [
+  {"id":"app","label":"Checkout\n(web / mobile)","type":"client","col":0,"row":1},
+  {"id":"api","label":"Payments API","type":"gateway","col":1,"row":1,"note":"idempotency key"},
+  {"id":"risk","label":"Risk / fraud\ncheck","type":"shield","col":2,"row":0},
+  {"id":"pdb","label":"Payments DB\n+ outbox","type":"db","col":2,"row":1},
+  {"id":"ledger","label":"Ledger\n(append only)","type":"ledger","col":2,"row":2.1},
+  {"id":"orch","label":"Payment\norchestrator","type":"service","col":3,"row":1},
+  {"id":"psp","label":"PSP / acquirer","type":"psp","col":4,"row":0.5},
+  {"id":"hook","label":"Webhook\nreceiver","type":"worker","col":4,"row":1.6},
+  {"id":"bus","label":"Kafka\npayment.events","type":"kafka","col":5,"row":1.6},
+  {"id":"recon","label":"Reconciliation\njob","type":"worker","col":5,"row":2.8},
+  {"id":"files","label":"Settlement files\n(S3)","type":"s3","col":4,"row":2.8}
+ ],
+ "groups": [{"label":"Our trust boundary — no card numbers stored","nodes":["api","pdb","ledger","orch","risk"]}],
+ "edges": [
+  ["app","api","POST /payments"],
+  ["api","risk","score"],
+  ["api","pdb","1 tx: intent + outbox"],
+  ["api","ledger","reserve"],
+  ["pdb","orch","claim work"],
+  ["orch","psp","authorize"],
+  ["psp","hook","captured / failed",{"dashed":true}],
+  ["hook","bus","domain events"],
+  ["psp","files","daily file",{"dashed":true}],
+  ["files","recon","compare"],
+  ["recon","ledger","post corrections",{"accent":true}]
+ ]
+}</code></pre>
+<h2 id="1-why-payments-are-not-just-another-crud-service">1. Why payments are not just another CRUD service<a class="headerlink" href="#1-why-payments-are-not-just-another-crud-service" title="Permanent link">&para;</a></h2>
+<p>Three facts shape every decision below. Everything else follows from them.</p>
+<p><strong>Money is not a column you overwrite.</strong> If you store <code>balance = 500</code> and update it, a bug or a lost update destroys history and you can never prove what happened. Payments systems record <em>movements</em>, and balance is the sum of movements. This is why the ledger is append-only.</p>
+<p><strong>The network fails exactly when it matters.</strong> The riskiest moment is after you send <code>authorize</code> to the provider and before you get a reply. You do not know whether the customer was charged. A naive retry charges twice. Idempotency is not a nicety here — it is the core of the design.</p>
+<p><strong>You are not the source of truth.</strong> The provider (PSP) and ultimately the bank decide whether money moved. Your database holds your <em>belief</em> about the money. Those two drift apart every single day, which is why reconciliation is a first-class component, not a cleanup script.</p>
+<div class="admonition warning">
+<p class="admonition-title">What you must never do</p>
+<p>Never store raw card numbers (PAN), CVV, or full magnetic stripe data. Use the PSP's tokenization: the card details go from the browser straight to the PSP, and you only ever hold an opaque token. This keeps you out of the most expensive parts of PCI DSS scope. Every design below assumes you hold a token, never a card.</p>
+</div>
+<h2 id="2-the-vocabulary-in-the-order-money-actually-moves">2. The vocabulary, in the order money actually moves<a class="headerlink" href="#2-the-vocabulary-in-the-order-money-actually-moves" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What it means</th>
+<th>Who decides</th>
+<th>Typical latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authorize</strong></td>
+<td>The issuer puts a hold on the customer's funds</td>
+<td>Issuing bank</td>
+<td>Seconds (online call)</td>
+</tr>
+<tr>
+<td><strong>Capture</strong></td>
+<td>You tell the acquirer to actually take the held funds</td>
+<td>You, within the hold window</td>
+<td>Seconds, often batched</td>
+</tr>
+<tr>
+<td><strong>Settlement</strong></td>
+<td>Money lands in your merchant account, minus fees</td>
+<td>Card network / acquirer</td>
+<td>Usually days</td>
+</tr>
+<tr>
+<td><strong>Refund</strong></td>
+<td>A new movement in the other direction</td>
+<td>You</td>
+<td>Days to appear</td>
+</tr>
+<tr>
+<td><strong>Chargeback</strong></td>
+<td>The customer disputes; funds are pulled back</td>
+<td>Issuing bank</td>
+<td>Weeks or months later</td>
+</tr>
+</tbody>
+</table>
+<p>The point of the table: <strong>authorize and capture are not settlement.</strong> A payment showing "succeeded" in your database only means the authorization was approved. Your ledger must distinguish a hold from money you actually have.</p>
+<h2 id="3-the-payment-state-machine">3. The payment state machine<a class="headerlink" href="#3-the-payment-state-machine" title="Permanent link">&para;</a></h2>
+<p>Model the payment as an explicit state machine, not a pile of booleans. A boolean <code>is_paid</code> cannot express "captured but refund pending" or "authorized and expiring tonight".</p>
+<pre class="mmd"><code>stateDiagram-v2
+    [*] --&gt; Created
+    Created --&gt; RiskHeld: flagged by risk
+    RiskHeld --&gt; Created: released
+    RiskHeld --&gt; Rejected: blocked
+    Created --&gt; Authorizing: send to PSP
+    Authorizing --&gt; Authorized: approved
+    Authorizing --&gt; Declined: issuer declined
+    Authorizing --&gt; Unknown: timeout or network error
+    Unknown --&gt; Authorized: resolved by status query
+    Unknown --&gt; Declined: resolved by status query
+    Authorized --&gt; Captured: capture
+    Authorized --&gt; Expired: hold window passed
+    Captured --&gt; PartiallyRefunded: refund part
+    Captured --&gt; Refunded: refund all
+    PartiallyRefunded --&gt; Refunded: refund rest
+    Captured --&gt; Disputed: chargeback
+    Disputed --&gt; Captured: dispute won
+    Disputed --&gt; ChargedBack: dispute lost
+    Declined --&gt; [*]
+    Refunded --&gt; [*]
+    ChargedBack --&gt; [*]</code></pre>
+<p><code>Unknown</code> is the state most teams forget, and it is the one that costs money. Any call that times out lands there, and a background job resolves it by <strong>asking the PSP for the status</strong>, never by retrying the charge blindly.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><span class="c1">-- states are data, transitions are enforced in code and by a constraint</span>
+</span><span id="__span-0-2"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">payments</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-0-3"><span class="w">    </span><span class="n">id</span><span class="w">              </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-0-4"><span class="w">    </span><span class="n">merchant_id</span><span class="w">     </span><span class="n">uuid</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-5"><span class="w">    </span><span class="n">order_id</span><span class="w">        </span><span class="nb">text</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-6"><span class="w">    </span><span class="n">amount_minor</span><span class="w">    </span><span class="nb">bigint</span><span class="w">      </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">amount_minor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w">  </span><span class="c1">-- 1050 = 10.50</span>
+</span><span id="__span-0-7"><span class="w">    </span><span class="n">currency</span><span class="w">        </span><span class="nb">char</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-8"><span class="w">    </span><span class="n">status</span><span class="w">          </span><span class="nb">text</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-0-9"><span class="w">    </span><span class="n">psp_reference</span><span class="w">   </span><span class="nb">text</span><span class="p">,</span><span class="w">                       </span><span class="c1">-- filled once the PSP answers</span>
+</span><span id="__span-0-10"><span class="w">    </span><span class="n">token</span><span class="w">           </span><span class="nb">text</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">       </span><span class="c1">-- never a card number</span>
+</span><span id="__span-0-11"><span class="w">    </span><span class="k">version</span><span class="w">         </span><span class="nb">int</span><span class="w">         </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-0-12"><span class="w">    </span><span class="n">created_at</span><span class="w">      </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+</span><span id="__span-0-13"><span class="w">    </span><span class="n">updated_at</span><span class="w">      </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+</span><span id="__span-0-14"><span class="w">    </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">merchant_id</span><span class="p">,</span><span class="w"> </span><span class="n">order_id</span><span class="p">)</span><span class="w">              </span><span class="c1">-- one payment per order, enforced by the DB</span>
+</span><span id="__span-0-15"><span class="p">);</span>
+</span><span id="__span-0-16"><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">payments</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'Authorizing'</span><span class="p">,</span><span class="s1">'Unknown'</span><span class="p">,</span><span class="s1">'Authorized'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Two things earn their place here. <strong>Amounts are integers in the currency's minor unit</strong> — never floating point, because <code>0.1 + 0.2</code> is not <code>0.3</code> and money bugs are unforgivable. And the <strong>unique constraint on <code>(merchant_id, order_id)</code></strong> turns "don't create two payments for one order" from a hope into a guarantee the database enforces under concurrency.</p>
+<h2 id="4-idempotency-the-one-thing-you-cannot-skip">4. Idempotency: the one thing you cannot skip<a class="headerlink" href="#4-idempotency-the-one-thing-you-cannot-skip" title="Permanent link">&para;</a></h2>
+<p>The client sends an <code>Idempotency-Key</code> header. The same key must always produce the same outcome and the same response body, however many times it arrives, and even if two copies arrive at the same instant on different servers.</p>
+<pre class="arch"><code>{
+ "title": "Idempotent authorize: one key, one charge, whatever the network does",
+ "nodes": [
+  {"id":"c","label":"Client","type":"client","col":0,"row":1},
+  {"id":"a1","label":"API pod A","type":"service","col":1,"row":0.3},
+  {"id":"a2","label":"API pod B\n(retry lands here)","type":"service","col":1,"row":1.8},
+  {"id":"k","label":"idempotency_keys\n(unique index)","type":"db","col":2,"row":1},
+  {"id":"p","label":"payments +\nledger","type":"db","col":3,"row":1.8},
+  {"id":"psp","label":"PSP","type":"psp","col":3,"row":0.3}
+ ],
+ "edges": [
+  ["c","a1","key=abc"],
+  ["c","a2","key=abc (retry)"],
+  ["a1","k","INSERT wins"],
+  ["a2","k","INSERT conflicts",{"dashed":true}],
+  ["a1","psp","authorize once"],
+  ["a1","p","record result"],
+  ["k","a2","replay stored response",{"accent":true}]
+ ]
+}</code></pre>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">idempotency_keys</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-2"><span class="w">    </span><span class="k">key</span><span class="w">            </span><span class="nb">text</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-1-3"><span class="w">    </span><span class="n">merchant_id</span><span class="w">    </span><span class="n">uuid</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-1-4"><span class="w">    </span><span class="n">request_hash</span><span class="w">   </span><span class="nb">text</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">   </span><span class="c1">-- so the same key with a different body is an error</span>
+</span><span id="__span-1-5"><span class="w">    </span><span class="n">status</span><span class="w">         </span><span class="nb">text</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">   </span><span class="c1">-- in_progress | completed</span>
+</span><span id="__span-1-6"><span class="w">    </span><span class="n">response_code</span><span class="w">  </span><span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-1-7"><span class="w">    </span><span class="n">response_body</span><span class="w">  </span><span class="n">jsonb</span><span class="p">,</span>
+</span><span id="__span-1-8"><span class="w">    </span><span class="n">payment_id</span><span class="w">     </span><span class="n">uuid</span><span class="p">,</span>
+</span><span id="__span-1-9"><span class="w">    </span><span class="n">created_at</span><span class="w">     </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+</span><span id="__span-1-10"><span class="w">    </span><span class="n">expires_at</span><span class="w">     </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-1-11"><span class="p">);</span>
+</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">IResult</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Authorize</span><span class="p">(</span><span class="n">PaymentRequest</span><span class="w"> </span><span class="n">req</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">idempotencyKey</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+</span><span id="__span-2-2"><span class="p">{</span>
+</span><span id="__span-2-3"><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Hash</span><span class="p">(</span><span class="n">req</span><span class="p">);</span>
+</span><span id="__span-2-4">
+</span><span id="__span-2-5"><span class="w">    </span><span class="c1">// 1. Claim the key. The database decides the winner, not our code.</span>
+</span><span id="__span-2-6"><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">claimed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">TryInsertKeyAsync</span><span class="p">(</span><span class="n">idempotencyKey</span><span class="p">,</span><span class="w"> </span><span class="n">req</span><span class="p">.</span><span class="n">MerchantId</span><span class="p">,</span><span class="w"> </span><span class="n">hash</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</span><span id="__span-2-7"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">claimed</span><span class="p">)</span>
+</span><span id="__span-2-8"><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-2-9"><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">existing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">GetKeyAsync</span><span class="p">(</span><span class="n">idempotencyKey</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</span><span id="__span-2-10">
+</span><span id="__span-2-11"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">existing</span><span class="p">.</span><span class="n">RequestHash</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">hash</span><span class="p">)</span><span class="w">                      </span><span class="c1">// same key, different body</span>
+</span><span id="__span-2-12"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">statusCode</span><span class="p">:</span><span class="w"> </span><span class="mi">422</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Idempotency key reused with a different request"</span><span class="p">);</span>
+</span><span id="__span-2-13">
+</span><span id="__span-2-14"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">existing</span><span class="p">.</span><span class="n">Status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"in_progress"</span><span class="p">)</span><span class="w">                  </span><span class="c1">// a twin is mid-flight</span>
+</span><span id="__span-2-15"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">statusCode</span><span class="p">:</span><span class="w"> </span><span class="mi">409</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Request already in progress, retry shortly"</span><span class="p">);</span>
+</span><span id="__span-2-16">
+</span><span id="__span-2-17"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Json</span><span class="p">(</span><span class="n">existing</span><span class="p">.</span><span class="n">ResponseBody</span><span class="p">,</span><span class="w"> </span><span class="n">statusCode</span><span class="p">:</span><span class="w"> </span><span class="n">existing</span><span class="p">.</span><span class="n">ResponseCode</span><span class="p">);</span><span class="w">  </span><span class="c1">// replay</span>
+</span><span id="__span-2-18"><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-2-19">
+</span><span id="__span-2-20"><span class="w">    </span><span class="c1">// 2. Do the work exactly once.</span>
+</span><span id="__span-2-21"><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">payment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_payments</span><span class="p">.</span><span class="n">CreateAsync</span><span class="p">(</span><span class="n">req</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</span><span id="__span-2-22"><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_psp</span><span class="p">.</span><span class="n">AuthorizeAsync</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span><span class="w"> </span><span class="n">req</span><span class="p">.</span><span class="n">Token</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w">   </span><span class="c1">// may time out -&gt; Unknown</span>
+</span><span id="__span-2-23"><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">_payments</span><span class="p">.</span><span class="n">ApplyAsync</span><span class="p">(</span><span class="n">payment</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</span><span id="__span-2-24">
+</span><span id="__span-2-25"><span class="w">    </span><span class="c1">// 3. Store the response so every later retry gets the identical answer.</span>
+</span><span id="__span-2-26"><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">CompleteKeyAsync</span><span class="p">(</span><span class="n">idempotencyKey</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">ToResponse</span><span class="p">(),</span><span class="w"> </span><span class="n">payment</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</span><span id="__span-2-27"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Ok</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">ToResponse</span><span class="p">());</span>
+</span><span id="__span-2-28"><span class="p">}</span>
+</span></code></pre></div>
+<p>Four rules that make this hold up in production:</p>
+<ul>
+<li><strong>The uniqueness check is the database's job.</strong> Two pods inserting the same key at the same microsecond: one wins, one gets a constraint violation. A <code>SELECT</code> then <code>INSERT</code> in application code is a race.</li>
+<li><strong>Hash the request body.</strong> The same key with a different amount is a client bug, and silently replaying the old response would hide it.</li>
+<li><strong>Store the response, not just "done".</strong> The client that retried deserves the payment id, not a bare 200.</li>
+<li><strong>Expire keys, don't keep them forever.</strong> A retention window of a day or so is typical; sweep expired rows on a schedule so the table stays small.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Idempotency also has to reach the PSP</p>
+<p>Send your own idempotency/reference key to the provider too. If your pod dies <em>after</em> calling the PSP but <em>before</em> writing the result, your own table has no record — only the PSP's copy of the key prevents the second charge.</p>
+</div>
+<h2 id="5-the-double-entry-ledger">5. The double-entry ledger<a class="headerlink" href="#5-the-double-entry-ledger" title="Permanent link">&para;</a></h2>
+<p>A ledger entry is never updated and never deleted. Every movement is written as balanced postings: the sum of a transaction's postings is always zero. That one invariant catches an enormous class of bugs, because money cannot appear or vanish without a matching counter-posting.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ledger_transactions</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><span class="w">    </span><span class="n">id</span><span class="w">           </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-3-3"><span class="w">    </span><span class="n">kind</span><span class="w">         </span><span class="nb">text</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">       </span><span class="c1">-- authorize | capture | refund | fee | chargeback</span>
+</span><span id="__span-3-4"><span class="w">    </span><span class="n">payment_id</span><span class="w">   </span><span class="n">uuid</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-3-5"><span class="w">    </span><span class="n">occurred_at</span><span class="w">  </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+</span><span id="__span-3-6"><span class="p">);</span>
+</span><span id="__span-3-7">
+</span><span id="__span-3-8"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ledger_entries</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-9"><span class="w">    </span><span class="n">id</span><span class="w">             </span><span class="n">bigserial</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+</span><span id="__span-3-10"><span class="w">    </span><span class="n">transaction_id</span><span class="w"> </span><span class="n">uuid</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">ledger_transactions</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+</span><span id="__span-3-11"><span class="w">    </span><span class="n">account</span><span class="w">        </span><span class="nb">text</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">        </span><span class="c1">-- merchant:42:available, psp:clearing, fees:income</span>
+</span><span id="__span-3-12"><span class="w">    </span><span class="n">amount_minor</span><span class="w">   </span><span class="nb">bigint</span><span class="w">   </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">        </span><span class="c1">-- signed: + debit, - credit</span>
+</span><span id="__span-3-13"><span class="w">    </span><span class="n">currency</span><span class="w">       </span><span class="nb">char</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-3-14"><span class="p">);</span>
+</span><span id="__span-3-15"><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ledger_entries</span><span class="w"> </span><span class="p">(</span><span class="n">account</span><span class="p">,</span><span class="w"> </span><span class="n">transaction_id</span><span class="p">);</span>
+</span></code></pre></div>
+<p>A capture of 100.00 with a 2.50 fee is one transaction with three balanced entries:</p>
+<table>
+<thead>
+<tr>
+<th>account</th>
+<th style="text-align: right;">amount_minor</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>psp:clearing</code></td>
+<td style="text-align: right;"><code>+10000</code></td>
+<td>money owed to us by the provider</td>
+</tr>
+<tr>
+<td><code>merchant:42:available</code></td>
+<td style="text-align: right;"><code>-9750</code></td>
+<td>credited to the merchant</td>
+</tr>
+<tr>
+<td><code>fees:income</code></td>
+<td style="text-align: right;"><code>-250</code></td>
+<td>our fee</td>
+</tr>
+</tbody>
+</table>
+<p>Sum: <code>10000 - 9750 - 250 = 0</code>. Enforce it:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><span class="c1">-- the invariant, checked continuously rather than hoped for</span>
+</span><span id="__span-4-2"><span class="k">SELECT</span><span class="w"> </span><span class="n">transaction_id</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">amount_minor</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">drift</span>
+</span><span id="__span-4-3"><span class="k">FROM</span><span class="w">   </span><span class="n">ledger_entries</span>
+</span><span id="__span-4-4"><span class="k">GROUP</span><span class="w">  </span><span class="k">BY</span><span class="w"> </span><span class="n">transaction_id</span>
+</span><span id="__span-4-5"><span class="k">HAVING</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">amount_minor</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Balances are a <strong>projection</strong>, not a stored field. Compute them from entries, and when the table grows, keep rolling daily snapshots (<code>balance_at_day_end</code>) and sum only the entries since the last snapshot. You keep the audit trail and the fast read.</p>
+<div class="admonition note">
+<p class="admonition-title">Where the ledger lives</p>
+<p>Keep the ledger in the same database and the same transaction as the payment-state change where you can: one local ACID transaction is dramatically simpler than a distributed one. Cross-service money movement is where a <a href="../../reliability/part-37-saga-deep-dive-implementation-isolation-compensation/">saga</a> with compensating entries becomes necessary — and note that the compensation is a <em>new reversing posting</em>, never a delete.</p>
+</div>
+<h2 id="6-authorize-and-capture-end-to-end">6. Authorize and capture, end to end<a class="headerlink" href="#6-authorize-and-capture-end-to-end" title="Permanent link">&para;</a></h2>
+<pre class="mmd"><code>sequenceDiagram
+    autonumber
+    participant C as Checkout
+    participant A as Payments API
+    participant D as Payments DB
+    participant P as PSP
+    participant W as Webhook receiver
+    participant K as Kafka
+    C-&gt;&gt;A: POST /payments (token, amount, Idempotency-Key)
+    A-&gt;&gt;D: claim key + create payment (Created)
+    A-&gt;&gt;P: authorize(token, amount, reference)
+    alt approved
+        P--&gt;&gt;A: approved (psp_reference)
+        A-&gt;&gt;D: status Authorized + ledger hold + outbox row
+        A--&gt;&gt;C: 200 authorized
+    else timeout
+        P--xA: no answer
+        A-&gt;&gt;D: status Unknown
+        A--&gt;&gt;C: 202 pending
+    end
+    Note over D,K: outbox relay publishes, never the request thread
+    D-&gt;&gt;K: PaymentAuthorized
+    P--&gt;&gt;W: webhook capture.succeeded
+    W-&gt;&gt;D: inbox insert (dedup by event id)
+    W-&gt;&gt;D: status Captured + ledger postings
+    D-&gt;&gt;K: PaymentCaptured</code></pre>
+<p>Three design choices worth naming:</p>
+<p><strong>The response to the customer does not wait for everything.</strong> Authorization is synchronous because the shopper is staring at a spinner. Capture, fulfilment, email and analytics are not — they hang off events.</p>
+<p><strong>The outbox row is written in the same transaction as the state change.</strong> Without it you get the classic dual-write bug: the database says captured, the event never fired, and the warehouse never ships. With it, a relay or CDC connector publishes afterwards, and at-least-once delivery is fine because consumers are idempotent.</p>
+<p><strong>A timeout is a state, not an exception to swallow.</strong> <code>Unknown</code> payments are picked up by a poller that asks the PSP <code>GET /payments/{reference}</code> and resolves them.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><span class="c1">// the reconciler for Unknown payments: ask, never re-charge</span>
+</span><span id="__span-5-2"><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="nf">ResolveUnknownAsync</span><span class="p">(</span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+</span><span id="__span-5-3"><span class="p">{</span>
+</span><span id="__span-5-4"><span class="w">    </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">GetStuckAsync</span><span class="p">(</span><span class="s">"Unknown"</span><span class="p">,</span><span class="w"> </span><span class="n">olderThan</span><span class="p">:</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromSeconds</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="n">ct</span><span class="p">))</span>
+</span><span id="__span-5-5"><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-5-6"><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_psp</span><span class="p">.</span><span class="n">GetStatusAsync</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Reference</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w">   </span><span class="c1">// read-only, safe to retry</span>
+</span><span id="__span-5-7"><span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">.</span><span class="n">Kind</span><span class="w"> </span><span class="k">switch</span>
+</span><span id="__span-5-8"><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-5-9"><span class="w">            </span><span class="n">PspKind</span><span class="p">.</span><span class="n">Approved</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_payments</span><span class="p">.</span><span class="n">MarkAuthorizedAsync</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">),</span>
+</span><span id="__span-5-10"><span class="w">            </span><span class="n">PspKind</span><span class="p">.</span><span class="n">Declined</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_payments</span><span class="p">.</span><span class="n">MarkDeclinedAsync</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">),</span>
+</span><span id="__span-5-11"><span class="w">            </span><span class="n">PspKind</span><span class="p">.</span><span class="n">NotFound</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">Age</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromMinutes</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+</span><span id="__span-5-12"><span class="w">                             </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_payments</span><span class="p">.</span><span class="n">MarkDeclinedAsync</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">),</span><span class="w">  </span><span class="c1">// it never reached them</span>
+</span><span id="__span-5-13"><span class="w">            </span><span class="n">_</span><span class="w">                </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">CompletedTask</span><span class="w">                              </span><span class="c1">// still pending, try later</span>
+</span><span id="__span-5-14"><span class="w">        </span><span class="p">});</span>
+</span><span id="__span-5-15"><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-16"><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="7-3-d-secure-when-the-bank-wants-to-talk-to-the-customer">7. 3-D Secure: when the bank wants to talk to the customer<a class="headerlink" href="#7-3-d-secure-when-the-bank-wants-to-talk-to-the-customer" title="Permanent link">&para;</a></h2>
+<p>Strong customer authentication breaks the simple request/response shape: the issuer may need the shopper to approve in their banking app. The payment pauses mid-flight and resumes through a redirect.</p>
+<pre class="mmd"><code>flowchart LR
+    A[POST /payments] --&gt; B{Issuer requires&lt;br/&gt;authentication?}
+    B -- no --&gt; C[Authorized]
+    B -- yes --&gt; D[Return redirect URL&lt;br/&gt;status: RequiresAction]
+    D --&gt; E[Shopper approves&lt;br/&gt;in bank app]
+    E --&gt; F[Return URL hits our callback]
+    F --&gt; G[Confirm with PSP]
+    G --&gt; C
+    E -. abandons .-&gt; H[Expires after timeout]</code></pre>
+<p>Two traps. The <strong>return URL is not trustworthy on its own</strong> — always confirm the outcome with the PSP server-side before marking the payment authorized, because anyone can open a URL. And the shopper may simply never come back, so <code>RequiresAction</code> needs an expiry sweep, or you will accumulate payments that are neither alive nor dead.</p>
+<h2 id="8-webhooks-the-inbox-pattern">8. Webhooks: the inbox pattern<a class="headerlink" href="#8-webhooks-the-inbox-pattern" title="Permanent link">&para;</a></h2>
+<p>Webhooks arrive out of order, more than once, and sometimes years-old retries arrive after an outage. Treat every webhook as untrusted, duplicated and unordered.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><span class="na">[HttpPost("/webhooks/psp")]</span>
+</span><span id="__span-6-2"><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">IResult</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Receive</span><span class="p">([</span><span class="n">FromBody</span><span class="p">]</span><span class="w"> </span><span class="n">JsonElement</span><span class="w"> </span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">FromHeader</span><span class="p">(</span><span class="n">Name</span><span class="o">=</span><span class="s">"PSP-Signature"</span><span class="p">)]</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">sig</span><span class="p">,</span><span class="w"> </span><span class="n">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+</span><span id="__span-6-3"><span class="p">{</span>
+</span><span id="__span-6-4"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">_psp</span><span class="p">.</span><span class="n">VerifySignature</span><span class="p">(</span><span class="n">_raw</span><span class="p">.</span><span class="n">Body</span><span class="p">,</span><span class="w"> </span><span class="n">sig</span><span class="p">))</span><span class="w">        </span><span class="c1">// 1. verify before parsing anything</span>
+</span><span id="__span-6-5"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Unauthorized</span><span class="p">();</span>
+</span><span id="__span-6-6">
+</span><span id="__span-6-7"><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">evt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_psp</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">body</span><span class="p">);</span>
+</span><span id="__span-6-8">
+</span><span id="__span-6-9"><span class="w">    </span><span class="c1">// 2. dedup on the provider's event id: the insert is the lock</span>
+</span><span id="__span-6-10"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">TryInsertInboxAsync</span><span class="p">(</span><span class="n">evt</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">evt</span><span class="p">.</span><span class="n">Type</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">))</span>
+</span><span id="__span-6-11"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Ok</span><span class="p">();</span><span class="w">                          </span><span class="c1">// already handled, acknowledge happily</span>
+</span><span id="__span-6-12">
+</span><span id="__span-6-13"><span class="w">    </span><span class="c1">// 3. ignore events that move the payment backwards</span>
+</span><span id="__span-6-14"><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">payment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">GetAsync</span><span class="p">(</span><span class="n">evt</span><span class="p">.</span><span class="n">PaymentId</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</span><span id="__span-6-15"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">StateMachine</span><span class="p">.</span><span class="n">CanApply</span><span class="p">(</span><span class="n">payment</span><span class="p">.</span><span class="n">Status</span><span class="p">,</span><span class="w"> </span><span class="n">evt</span><span class="p">.</span><span class="n">Type</span><span class="p">))</span>
+</span><span id="__span-6-16"><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-6-17"><span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">_db</span><span class="p">.</span><span class="n">MarkInboxIgnoredAsync</span><span class="p">(</span><span class="n">evt</span><span class="p">.</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+</span><span id="__span-6-18"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Ok</span><span class="p">();</span>
+</span><span id="__span-6-19"><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-6-20">
+</span><span id="__span-6-21"><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">_payments</span><span class="p">.</span><span class="n">ApplyWebhookAsync</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span><span class="w"> </span><span class="n">evt</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w">   </span><span class="c1">// state + ledger + outbox, one transaction</span>
+</span><span id="__span-6-22"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Results</span><span class="p">.</span><span class="n">Ok</span><span class="p">();</span>
+</span><span id="__span-6-23"><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li><strong>Verify the signature on the raw bytes</strong>, before deserialization. Re-serializing changes the bytes and the signature will not match.</li>
+<li><strong>Return 200 quickly.</strong> Providers retry on non-2xx and a slow handler turns into a retry storm. Do the heavy work off the request thread.</li>
+<li><strong>Order is not guaranteed.</strong> <code>capture.succeeded</code> can arrive before <code>authorize.succeeded</code>. The state machine, not arrival order, decides what is legal.</li>
+</ul>
+<h2 id="9-reconciliation-where-belief-meets-reality">9. Reconciliation: where belief meets reality<a class="headerlink" href="#9-reconciliation-where-belief-meets-reality" title="Permanent link">&para;</a></h2>
+<p>Every day the provider publishes a settlement file: what they actually settled, with fees. Reconciliation compares three sources and produces <em>breaks</em> — differences a human or a rule must resolve.</p>
+<pre class="arch"><code>{
+ "title": "Daily reconciliation: three sources, one truth",
+ "nodes": [
+  {"id":"psp","label":"PSP settlement\nfile","type":"doc","col":0,"row":0},
+  {"id":"bank","label":"Bank statement","type":"doc","col":0,"row":1.1},
+  {"id":"led","label":"Our ledger","type":"ledger","col":0,"row":2.2},
+  {"id":"load","label":"Loader\n(S3 -&gt; staging)","type":"worker","col":1,"row":0.55},
+  {"id":"stg","label":"Staging tables","type":"db","col":2,"row":1.1},
+  {"id":"match","label":"Matching engine","type":"service","col":3,"row":1.1},
+  {"id":"br","label":"Breaks queue","type":"queue","col":4,"row":0.2},
+  {"id":"post","label":"Auto postings\n(fees, FX)","type":"worker","col":4,"row":2},
+  {"id":"ops","label":"Ops dashboard","type":"client","col":5,"row":0.2}
+ ],
+ "edges": [
+  ["psp","load","daily file"],
+  ["bank","load","statement"],
+  ["load","stg","normalize"],
+  ["led","match","our view"],
+  ["stg","match","their view"],
+  ["match","br","mismatches",{"accent":true}],
+  ["match","post","explained diffs"],
+  ["br","ops","review"]
+ ]
+}</code></pre>
+<p>The classes of break, and what each usually means:</p>
+<table>
+<thead>
+<tr>
+<th>Break</th>
+<th>Meaning</th>
+<th>Usual resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In PSP file, not in ledger</td>
+<td>A charge we never recorded — often a lost webhook</td>
+<td>Post the missing entries, investigate the gap</td>
+</tr>
+<tr>
+<td>In ledger, not in PSP file</td>
+<td>We believe we captured, they did not settle</td>
+<td>Query the PSP; may be a later settlement batch</td>
+</tr>
+<tr>
+<td>Amount differs</td>
+<td>Fees, FX, or partial capture</td>
+<td>Post the fee/FX entries, then match</td>
+</tr>
+<tr>
+<td>Duplicate reference</td>
+<td>A retry charged twice</td>
+<td>Refund one, and find the idempotency hole</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reconciliation is not optional and is not a cron job you write "later".</strong> Without it, drift is invisible until an auditor or an angry customer finds it, and by then the evidence is gone.</p>
+<h2 id="10-failure-scenarios">10. Failure scenarios<a class="headerlink" href="#10-failure-scenarios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>What the customer sees</th>
+<th>What the system must do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSP times out during authorize</td>
+<td>"Payment pending"</td>
+<td>Mark <code>Unknown</code>, resolve by status query, never re-charge blindly</td>
+</tr>
+<tr>
+<td>Our pod dies after calling the PSP</td>
+<td>Request fails</td>
+<td>PSP-side idempotency key prevents the double charge; reconciler finds the orphan</td>
+</tr>
+<tr>
+<td>Webhook delivered twice</td>
+<td>Nothing</td>
+<td>Inbox dedup swallows the second copy</td>
+</tr>
+<tr>
+<td>Webhook never delivered</td>
+<td>Order never ships</td>
+<td>Poller sweeps payments stuck in a non-terminal state</td>
+</tr>
+<tr>
+<td>Database write fails after PSP success</td>
+<td>Error</td>
+<td><code>Unknown</code> state plus reconciliation; the ledger is corrected, not the history rewritten</td>
+</tr>
+<tr>
+<td>Duplicate submit (double-click)</td>
+<td>One charge</td>
+<td>Idempotency key, plus <code>UNIQUE (merchant_id, order_id)</code></td>
+</tr>
+<tr>
+<td>PSP is down entirely</td>
+<td>Checkout degraded</td>
+<td>Circuit breaker, queue for later, or fail over to a secondary PSP</td>
+</tr>
+<tr>
+<td>Refund issued twice</td>
+<td>Customer gets double refund</td>
+<td>Refunds need their own idempotency key — this is the most commonly missed one</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">The asymmetry that should guide you</p>
+<p>Failing to take money is recoverable: ask again. Taking money twice, or shipping goods that were never paid for, is not. When in doubt, prefer the path that risks a <em>declined</em> payment over the path that risks a <em>duplicate</em> payment.</p>
+</div>
+<h2 id="11-scaling-and-operating-it">11. Scaling and operating it<a class="headerlink" href="#11-scaling-and-operating-it" title="Permanent link">&para;</a></h2>
+<p><strong>Partition by something that keeps related things together.</strong> Keying Kafka partitions by <code>payment_id</code> keeps each payment's events ordered; keying by <code>merchant_id</code> keeps a merchant's events ordered but risks a hot partition when one merchant is far larger than the rest. Pick based on which ordering you actually need.</p>
+<p><strong>The ledger is write-heavy and append-only</strong>, which is the friendliest possible shape for a database: no in-place updates, no hot rows, sequential inserts. Partition it by month, and move old partitions to cheaper storage.</p>
+<p><strong>Keep the synchronous path short.</strong> Only authorization needs to be in the request. Everything else is an event.</p>
+<p><strong>Metrics that matter here</strong> are business metrics, not just technical ones:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authorization success rate, by issuer and card type</td>
+<td>A drop usually means a provider or routing problem, not your code</td>
+</tr>
+<tr>
+<td>Payments stuck in non-terminal states, by age</td>
+<td>The early warning for lost webhooks</td>
+</tr>
+<tr>
+<td>Ledger imbalance count</td>
+<td>Must be zero; alert on anything else</td>
+</tr>
+<tr>
+<td>Unmatched breaks after reconciliation</td>
+<td>Drift between belief and reality</td>
+</tr>
+<tr>
+<td>Webhook processing lag</td>
+<td>Growing lag means fulfilment is falling behind</td>
+</tr>
+<tr>
+<td>Duplicate-charge count</td>
+<td>Should be zero; any value is an incident</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-checklist-before-this-goes-live">12. Checklist before this goes live<a class="headerlink" href="#12-checklist-before-this-goes-live" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Card data never touches our servers — token only, PCI scope documented</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Amounts are integer minor units everywhere, including JSON</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Currency stored next to every amount; no implicit "it's all USD"</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Idempotency key required on every mutating endpoint, including refunds</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Request body hashed and compared against the stored key</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Our own reference sent to the PSP as its idempotency key</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Every state transition validated against the state machine</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>Unknown</code> and <code>RequiresAction</code> have sweepers with an expiry policy</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Webhook signatures verified on the raw body, inbox dedup in place</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Outbox written in the same transaction as every state change</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ledger balanced-to-zero check runs continuously and alerts</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Daily reconciliation against the settlement file, with a breaks queue</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Refunds cannot exceed captured amount, enforced in the database</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Timeouts, retries with jitter, and a circuit breaker on every PSP call</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Runbook: what to do when the PSP is down, and who can approve manual postings</li>
+</ul>
+<h2 id="13-the-mental-model-to-keep">13. The mental model to keep<a class="headerlink" href="#13-the-mental-model-to-keep" title="Permanent link">&para;</a></h2>
+<p>Your database holds a <strong>claim</strong> about money. The PSP holds another. The bank holds the one that counts. A payment system is the machinery that keeps those three in agreement, admits when they disagree, and never loses the evidence of what it did.</p>
+<p>Everything in this page is downstream of that sentence: the append-only ledger exists so evidence survives, idempotency exists so retries do not create new facts, the state machine exists so impossible transitions are rejected, and reconciliation exists because drift is certain.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../part-11-practical-end-to-end-business-scenarios/" class="md-footer__link md-footer__link--next" aria-label="Next: Practical End-to-End Business Scenarios">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Practical End-to-End Business Scenarios
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Learning Concept — a system design playbook
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/mohamedessamanwar/learning-concept" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.prune", "navigation.sections", "navigation.top", "navigation.instant", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/mermaid.min.js"></script>
+      
+        <script src="../../assets/diagrams.js"></script>
+      
+        <script src="../../assets/rough.js"></script>
+      
+        <script src="../../assets/arch.js"></script>
+      
+        <script src="../../assets/graph.js"></script>
+      
+    
+  </body>
+</html>
