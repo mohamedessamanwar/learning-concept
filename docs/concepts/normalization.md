@@ -4,6 +4,6 @@
 
 ## Where it is covered
 
-| Topic page | Mentions | Key sections |
+| Page | Mentions | Key sections |
 |---|---|---|
-| [Database Design & Data Modeling…](../foundations/part-1-database-design-data-modeling-mindset.md) | 6 | [1.1 Normalization vs. Denormalization](../foundations/part-1-database-design-data-modeling-mindset.md#11-normalization-vs-denormalization)<br>[5. Normalization Affects JOINs](../foundations/part-1-database-design-data-modeling-mindset.md#5-normalization-affects-joins) |
+| [Database Design & Data Modeling Mindset](../foundations/part-1-database-design-data-modeling-mindset.md) | 6 | [1.1 Normalization vs. Denormalization](../foundations/part-1-database-design-data-modeling-mindset.md#11-normalization-vs-denormalization)<br>[5. Normalization Affects JOINs](../foundations/part-1-database-design-data-modeling-mindset.md#5-normalization-affects-joins) |

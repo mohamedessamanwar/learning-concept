@@ -1,6 +1,6 @@
 # Part 38 – RAM Budgeting and the .NET Garbage Collector in Depth
 
-> **Related deep dives:** [Part 26 – .NET Runtime Internals: Garbage Collector, Memory, Thread Pool and Throughput Tuning](part-26-net-runtime-internals-garbage-collector-memory-threa.md#part-26--net-runtime-internals-garbage-collector-memory-thread-pool-and-throughput-tuning), [Part 25 – Resource Mindset: CPU, RAM, Disk, Network, Parallelism and Capacity](part-25-resource-mindset-cpu-ram-disk-network-parallelism-an.md#part-25--resource-mindset-cpu-ram-disk-network-parallelism-and-capacity), [Part 27 – Database Internals: How Things Work Inside](../foundations/part-27-database-internals-how-things-work-inside.md#part-27--database-internals-how-things-work-inside)
+> **Related deep dives:** [Part 26 – .NET Runtime Internals: Garbage Collector, Memory, Thread Pool and Throughput Tuning](part-26-net-runtime-internals-garbage-collector-memory-threa.md#part-26--net-runtime-internals-garbage-collector-memory-thread-pool-and-throughput-tuning), [Part 25 – Resource Mindset: CPU, RAM, Disk, Network, Parallelism and Capacity](part-25-resource-mindset-cpu-ram-disk-network-parallelism-an.md#part-25--resource-mindset-cpu-ram-disk-network-parallelism-and-capacity), [Part 27 – Database Internals: How Things Work Inside](../databases/part-27-database-internals-how-things-work-inside.md#part-27--database-internals-how-things-work-inside)
 
 
 

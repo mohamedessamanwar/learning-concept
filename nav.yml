@@ -2,71 +2,76 @@ nav:
 - Home: index.md
 - Start here: start-here.md
 - Topics:
-  - 'Foundations: Data & Code Design':
+  - Foundations:
     - Overview: foundations/index.md
     - 1. Database Design & Data Modeling Mindset: foundations/part-1-database-design-data-modeling-mindset.md
     - 2. Code Design, Responsibilities & Orchestration: foundations/part-2-code-design-responsibilities-orchestration.md
+    - 35. Data Modeling in Depth: foundations/part-35-data-modeling-in-depth-from-business-rules-to-bytes.md
     - 3. API & Database Performance Mindset: foundations/part-3-api-database-performance-mindset.md
-    - 4. Large Database & High-Volume Data Design: foundations/part-4-large-database-high-volume-data-design.md
-    - '35. Data Modeling in Depth: From Business Rules to Bytes': foundations/part-35-data-modeling-in-depth-from-business-rules-to-bytes.md
-    - '27. Database Internals: How Things Work Inside': foundations/part-27-database-internals-how-things-work-inside.md
-    - 34. The Query Optimizer and RAM Inside the Database: foundations/part-34-the-query-optimizer-and-ram-inside-the-database.md
+  - Databases in depth:
+    - Overview: databases/index.md
+    - 4. Large Database & High-Volume Data Design: databases/part-4-large-database-high-volume-data-design.md
+    - 27. Database Internals: databases/part-27-database-internals-how-things-work-inside.md
+    - 34. The Query Optimizer and RAM Inside the Database: databases/part-34-the-query-optimizer-and-ram-inside-the-database.md
+    - 19. Scaling Databases for Millions of Reads and Writes: databases/part-19-scaling-databases-for-millions-of-reads-and-writes.md
   - Caching & Redis:
     - Overview: caching/index.md
     - 5. Caching & Redis Design Decisions: caching/part-5-caching-redis-design-decisions.md
-    - '22. Redis in Depth: Data Structures, Recipes, Topologies and Failure Behavior': caching/part-22-redis-in-depth-data-structures-recipes-topologies-an.md
-  - Event-Driven Architecture:
+    - 22. Redis in Depth: caching/part-22-redis-in-depth-data-structures-recipes-topologies-an.md
+  - Event-driven architecture:
     - Overview: eda/index.md
-    - '6. Event-Driven Architecture (EDA): Messaging, Pub/Sub, Streams, Ordering and Reliability': eda/part-6-event-driven-architecture-eda-messaging-pub-sub-strea.md
+    - 6. Event-Driven Architecture: eda/part-6-event-driven-architecture-eda-messaging-pub-sub-strea.md
     - 12. Communication Patterns & Protocol Selection: eda/part-12-communication-patterns-protocol-selection.md
-  - Reliability & Distributed Workflows:
+  - Reliability & workflows:
     - Overview: reliability/index.md
     - 13. Resilience Engineering & Resilient Patterns: reliability/part-13-resilience-engineering-resilient-patterns.md
-    - 29. Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs): reliability/part-29-scalability-high-availability-fault-tolerance-and-si.md
-    - 30. Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise): reliability/part-30-sagas-workflows-audit-and-the-transaction-table-inst.md
-    - '37. Saga Deep Dive: Implementation, Isolation, Compensation and Testing': reliability/part-37-saga-deep-dive-implementation-isolation-compensation.md
-    - '23. Incident Case Library: Diagnose, Mitigate, Fix, Prevent': reliability/part-23-incident-case-library-diagnose-mitigate-fix-prevent.md
-  - Scalability & Capacity:
+    - 29. Scalability, High Availability, Fault Tolerance and Single Points of Failure: reliability/part-29-scalability-high-availability-fault-tolerance-and-si.md
+    - 30. Sagas, Workflows, Audit, and the Transaction Table: reliability/part-30-sagas-workflows-audit-and-the-transaction-table-inst.md
+    - 37. Saga Deep Dive: reliability/part-37-saga-deep-dive-implementation-isolation-compensation.md
+  - Scalability:
     - Overview: scalability/index.md
     - 8. Scalability, Performance & Distributed Systems Concepts: scalability/part-8-scalability-performance-distributed-systems-concepts.md
-    - 19. Scaling Databases for Millions of Reads and Writes: scalability/part-19-scaling-databases-for-millions-of-reads-and-writes.md
     - 20. Advanced Scalability & Capacity Engineering: scalability/part-20-advanced-scalability-capacity-engineering.md
     - 39. Scalability Levers, Config-Driven Design and the Technique → Benefit Matrix: scalability/part-39-scalability-levers-config-driven-design-and-the-tech.md
     - 17. Efficiency Engineering & Optimization Scenarios: scalability/part-17-efficiency-engineering-optimization-scenarios.md
-  - Runtime, Resources & Connections:
+  - Runtime & resources:
     - Overview: runtime/index.md
-    - '25. Resource Mindset: CPU, RAM, Disk, Network, Parallelism and Capacity': runtime/part-25-resource-mindset-cpu-ram-disk-network-parallelism-an.md
+    - 25. Resource Mindset: runtime/part-25-resource-mindset-cpu-ram-disk-network-parallelism-an.md
     - 15. Runtime Performance, CPU, Memory & Resource Starvation: runtime/part-15-runtime-performance-cpu-memory-resource-starvation.md
     - 16. Input/Output and Concurrency Engineering: runtime/part-16-input-output-and-concurrency-engineering.md
-    - '26. .NET Runtime Internals: Garbage Collector, Memory, Thread Pool and Throughput Tuning': runtime/part-26-net-runtime-internals-garbage-collector-memory-threa.md
+    - 26. .NET Runtime Internals: runtime/part-26-net-runtime-internals-garbage-collector-memory-threa.md
     - 38. RAM Budgeting and the .NET Garbage Collector in Depth: runtime/part-38-ram-budgeting-and-the-net-garbage-collector-in-depth.md
     - 14. Connection Management & Reconnection Strategies: runtime/part-14-connection-management-reconnection-strategies.md
     - 33. TCP Connections, Connection Pools, Channels and Multiplexing: runtime/part-33-tcp-connections-connection-pools-channels-and-multip.md
-    - '28. Data Processing: Batch vs. Stream, and Disk vs. RAM': runtime/part-28-data-processing-batch-vs-stream-and-disk-vs-ram.md
-  - Real-Time & Streaming:
+    - 28. Data Processing: runtime/part-28-data-processing-batch-vs-stream-and-disk-vs-ram.md
+  - Real-time & streaming:
     - Overview: realtime/index.md
-    - '31. Real-Time Delivery Lab: WebSocket vs. Server-Sent Events (and the Alternatives)': realtime/part-31-real-time-delivery-lab-websocket-vs-server-sent-even.md
+    - 31. Real-Time Delivery Lab: realtime/part-31-real-time-delivery-lab-websocket-vs-server-sent-even.md
     - 36. Streaming Data from the Database to the Front End: realtime/part-36-streaming-data-from-the-database-to-the-front-end.md
   - Observability:
     - Overview: observability/index.md
     - 7. Failure Thinking, Observability & Fault Tolerance: observability/part-7-failure-thinking-observability-fault-tolerance.md
-    - '21. Advanced Observability: Seeing Inside Scaled and Asynchronous Systems': observability/part-21-advanced-observability-seeing-inside-scaled-and-asyn.md
-  - Delivery & Data/AI:
+    - 21. Advanced Observability: observability/part-21-advanced-observability-seeing-inside-scaled-and-asyn.md
+  - Delivery & AI:
     - Overview: delivery/index.md
-    - '40. CI/CD with GitHub Actions: From Pull Request to Production': delivery/part-40-ci-cd-with-github-actions-from-pull-request-to-produ.md
-    - '41. RAG and Vector Databases: Concepts, Internals and a Hands-On Lab': delivery/part-41-rag-and-vector-databases-concepts-internals-and-a-ha.md
-  - Practice & Review:
+    - 40. CI/CD with GitHub Actions: delivery/part-40-ci-cd-with-github-actions-from-pull-request-to-produ.md
+    - 41. RAG and Vector Databases: delivery/part-41-rag-and-vector-databases-concepts-internals-and-a-ha.md
+  - Practice & review:
     - Overview: practice/index.md
-    - '24. Product Mindset: From Business Requirement to Architecture': practice/part-24-product-mindset-from-business-requirement-to-archite.md
+    - 24. Product Mindset: practice/part-24-product-mindset-from-business-requirement-to-archite.md
     - 9. Code Review Tricks & Engineering Red Flags: practice/part-9-code-review-tricks-engineering-red-flags.md
     - 10. Decision-Making Cheat Sheets: practice/part-10-decision-making-cheat-sheets.md
-    - 11. Practical End-to-End Business Scenarios: practice/part-11-practical-end-to-end-business-scenarios.md
-    - '18. Practical Engineering Examples: Familiar and New Domains': practice/part-18-practical-engineering-examples-familiar-and-new-doma.md
     - 32. Terminology Map, Senior Ladder and Question Bank: practice/part-32-terminology-map-senior-ladder-and-question-bank.md
   - Reference:
     - Overview: reference/index.md
-    - Appendix A – Glossary: reference/appendix-a-glossary.md
-    - Appendix B – Sources, Links and Further Reading: reference/appendix-b-sources-links-and-further-reading.md
+    - Appendix A — Glossary: reference/appendix-a-glossary.md
+    - Appendix B — Sources, Links and Further Reading: reference/appendix-b-sources-links-and-further-reading.md
+- Use cases:
+  - Overview: use-cases/index.md
+  - Payment Processing Architecture: use-cases/payment-processing.md
+  - Practical End-to-End Business Scenarios: use-cases/part-11-practical-end-to-end-business-scenarios.md
+  - Incident Case Library: use-cases/part-23-incident-case-library-diagnose-mitigate-fix-prevent.md
+  - Practical Engineering Examples: use-cases/part-18-practical-engineering-examples-familiar-and-new-doma.md
 - Concepts:
   - All concepts: concepts/index.md
   - Backpressure: concepts/backpressure.md
@@ -108,4 +113,4 @@ nav:
   - WebSocket: concepts/websocket.md
   - Write-ahead log: concepts/write-ahead-log.md
   - gRPC: concepts/grpc.md
-- Knowledge graph: graph.md
+- Map: graph.md

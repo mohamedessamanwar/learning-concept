@@ -1,6 +1,8 @@
-# Real-Time & Streaming
+# Real-time & streaming
 
-WebSocket vs SSE, and streaming from the database to Angular.
+WebSocket against SSE, and streaming rows from the database all the way to the browser.
 
-- [Part 31 – Real-Time Delivery Lab: WebSocket vs. Server-Sent Events (and the Alternatives)](part-31-real-time-delivery-lab-websocket-vs-server-sent-even.md)
-- [Part 36 – Streaming Data from the Database to the Front End](part-36-streaming-data-from-the-database-to-the-front-end.md)
+<ul class="lc-list">
+<li><a href="part-31-real-time-delivery-lab-websocket-vs-server-sent-even.md"><span class="n">31</span><span class="t">Real-Time Delivery Lab</span><span class="d">5 diagrams · 9 min</span></a></li>
+<li><a href="part-36-streaming-data-from-the-database-to-the-front-end.md"><span class="n">36</span><span class="t">Streaming Data from the Database to the Fron…</span><span class="d">3 diagrams · 7 min</span></a></li>
+</ul>

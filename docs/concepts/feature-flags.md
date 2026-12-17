@@ -4,6 +4,6 @@
 
 ## Where it is covered
 
-| Topic page | Mentions | Key sections |
+| Page | Mentions | Key sections |
 |---|---|---|
-| [Scalability Levers, Config-Drive…](../scalability/part-39-scalability-levers-config-driven-design-and-the-tech.md) | 6 | — |
+| [Scalability Levers, Config-Driven Design and…](../scalability/part-39-scalability-levers-config-driven-design-and-the-tech.md) | 6 | — |

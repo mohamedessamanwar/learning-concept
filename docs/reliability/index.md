@@ -1,9 +1,10 @@
-# Reliability & Distributed Workflows
+# Reliability & workflows
 
-Resilience, HA, sagas, ledgers and an incident library.
+Retries, circuit breakers, high availability, sagas, ledgers and audit trails.
 
-- [Part 13 – Resilience Engineering & Resilient Patterns](part-13-resilience-engineering-resilient-patterns.md)
-- [Part 29 – Scalability, High Availability, Fault Tolerance and Single Points of Failure (with Docker Compose Labs)](part-29-scalability-high-availability-fault-tolerance-and-si.md)
-- [Part 30 – Sagas, Workflows, Audit, and the Transaction Table (InstaPay-Style Design Exercise)](part-30-sagas-workflows-audit-and-the-transaction-table-inst.md)
-- [Part 37 – Saga Deep Dive: Implementation, Isolation, Compensation and Testing](part-37-saga-deep-dive-implementation-isolation-compensation.md)
-- [Part 23 – Incident Case Library: Diagnose, Mitigate, Fix, Prevent](part-23-incident-case-library-diagnose-mitigate-fix-prevent.md)
+<ul class="lc-list">
+<li><a href="part-13-resilience-engineering-resilient-patterns.md"><span class="n">13</span><span class="t">Resilience Engineering & Resilient Patterns</span><span class="d">6 diagrams · 13 min</span></a></li>
+<li><a href="part-29-scalability-high-availability-fault-tolerance-and-si.md"><span class="n">29</span><span class="t">Scalability, High Availability, Fault Tolera…</span><span class="d">7 diagrams · 15 min</span></a></li>
+<li><a href="part-30-sagas-workflows-audit-and-the-transaction-table-inst.md"><span class="n">30</span><span class="t">Sagas, Workflows, Audit, and the Transaction…</span><span class="d">6 diagrams · 17 min</span></a></li>
+<li><a href="part-37-saga-deep-dive-implementation-isolation-compensation.md"><span class="n">37</span><span class="t">Saga Deep Dive</span><span class="d">2 diagrams · 7 min</span></a></li>
+</ul>

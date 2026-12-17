@@ -4,11 +4,11 @@
 
 ## Where it is covered
 
-| Topic page | Mentions | Key sections |
+| Page | Mentions | Key sections |
 |---|---|---|
 | [Event-Driven Architecture](../eda/part-6-event-driven-architecture-eda-messaging-pub-sub-strea.md) | 17 | — |
-| [Scaling Databases for Millions o…](../scalability/part-19-scaling-databases-for-millions-of-reads-and-writes.md) | 4 | — |
+| [Scaling Databases for Millions of Reads and…](../databases/part-19-scaling-databases-for-millions-of-reads-and-writes.md) | 4 | — |
 
 ## Related concepts
 
-[Replication](replication.md) · [Redis](redis.md) · [Partitioning](partitioning.md) · [Idempotency](idempotency.md) · [Caching](caching.md) · [Retry and backoff](retry-and-backoff.md)
+<div class="chips"><a href="replication.md">Replication</a><a href="redis.md">Redis</a><a href="partitioning.md">Partitioning</a><a href="idempotency.md">Idempotency</a><a href="caching.md">Caching</a><a href="retry-and-backoff.md">Retry and backoff</a></div>

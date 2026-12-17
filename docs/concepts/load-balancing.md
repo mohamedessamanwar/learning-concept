@@ -4,7 +4,7 @@
 
 ## Where it is covered
 
-| Topic page | Mentions | Key sections |
+| Page | Mentions | Key sections |
 |---|---|---|
-| [Communication Patterns & Protoco…](../eda/part-12-communication-patterns-protocol-selection.md) | 6 | — |
-| [Scalability, Performance & Distr…](../scalability/part-8-scalability-performance-distributed-systems-concepts.md) | 4 | — |
+| [Communication Patterns & Protocol Selection](../eda/part-12-communication-patterns-protocol-selection.md) | 6 | — |
+| [Scalability, Performance & Distributed Syste…](../scalability/part-8-scalability-performance-distributed-systems-concepts.md) | 4 | — |

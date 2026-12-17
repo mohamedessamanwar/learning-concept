@@ -1,6 +1,8 @@
-# Event-Driven Architecture
+# Event-driven architecture
 
-Kafka, RabbitMQ, streams, ordering, outbox/inbox and communication patterns.
+Kafka, RabbitMQ, streams, ordering, outbox and inbox, and choosing a communication style.
 
-- [Part 6 – Event-Driven Architecture (EDA): Messaging, Pub/Sub, Streams, Ordering and Reliability](part-6-event-driven-architecture-eda-messaging-pub-sub-strea.md)
-- [Part 12 – Communication Patterns & Protocol Selection](part-12-communication-patterns-protocol-selection.md)
+<ul class="lc-list">
+<li><a href="part-6-event-driven-architecture-eda-messaging-pub-sub-strea.md"><span class="n">6</span><span class="t">Event-Driven Architecture</span><span class="d">56 diagrams · 69 min</span></a></li>
+<li><a href="part-12-communication-patterns-protocol-selection.md"><span class="n">12</span><span class="t">Communication Patterns & Protocol Selection</span><span class="d">8 diagrams · 16 min</span></a></li>
+</ul>

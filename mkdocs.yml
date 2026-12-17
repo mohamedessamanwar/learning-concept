@@ -6,6 +6,8 @@ theme:
   name: material
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.prune
     - navigation.sections
     - navigation.top
     - navigation.instant
@@ -14,34 +16,56 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.tooltips
+    - search.share
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
   palette:
     - scheme: default
       toggle: { icon: material/weather-night, name: Dark mode }
     - scheme: slate
       toggle: { icon: material/weather-sunny, name: Light mode }
 markdown_extensions:
-  - md_in_html
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - tables
   - admonition
   - attr_list
+  - md_in_html
+  - footnotes
   - toc:
       permalink: true
       slugify: !!python/object/apply:pymdownx.slugs.slugify { kwds: { case: lower } }
-  - pymdownx.highlight: { anchor_linenums: false }
+  - pymdownx.details
+  - pymdownx.highlight: { anchor_linenums: false, line_spans: __span }
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tasklist: { custom_checkbox: true }
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
-          class: mermaid
+          class: mmd
+          format: !!python/name:pymdownx.superfences.fence_code_format
+        - name: mmd
+          class: mmd
           format: !!python/name:pymdownx.superfences.fence_code_format
         - name: arch
           class: arch
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/mohamedessamanwar/learning-concept
+
+copyright: Learning Concept — a system design playbook
+
 extra_css:
-  - assets/extra.css
+  - assets/theme.css
 extra_javascript:
+  - assets/mermaid.min.js
+  - assets/diagrams.js
   - assets/rough.js
   - assets/arch.js
   - assets/graph.js

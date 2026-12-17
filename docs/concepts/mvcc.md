@@ -4,6 +4,6 @@
 
 ## Where it is covered
 
-| Topic page | Mentions | Key sections |
+| Page | Mentions | Key sections |
 |---|---|---|
-| [Database Internals](../foundations/part-27-database-internals-how-things-work-inside.md) | 5 | [27.3 Writing Data: WAL, MVCC, Checkpoints](../foundations/part-27-database-internals-how-things-work-inside.md#273-writing-data-wal-mvcc-checkpoints)<br>[MVCC (Multi-Version Concurrency Control)](../foundations/part-27-database-internals-how-things-work-inside.md#mvcc-multi-version-concurrency-control) |
+| [Database Internals](../databases/part-27-database-internals-how-things-work-inside.md) | 5 | [27.3 Writing Data: WAL, MVCC, Checkpoints](../databases/part-27-database-internals-how-things-work-inside.md#273-writing-data-wal-mvcc-checkpoints)<br>[MVCC (Multi-Version Concurrency Control)](../databases/part-27-database-internals-how-things-work-inside.md#mvcc-multi-version-concurrency-control) |

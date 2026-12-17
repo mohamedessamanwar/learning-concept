@@ -1,6 +1,6 @@
 # Part 25 – Resource Mindset: CPU, RAM, Disk, Network, Parallelism and Capacity
 
-> **Related deep dives:** [Part 38 – RAM Budgeting and the .NET Garbage Collector in Depth](part-38-ram-budgeting-and-the-net-garbage-collector-in-depth.md#part-38--ram-budgeting-and-the-net-garbage-collector-in-depth), [Part 34 – The Query Optimizer and RAM Inside the Database](../foundations/part-34-the-query-optimizer-and-ram-inside-the-database.md#part-34--the-query-optimizer-and-ram-inside-the-database), [Part 33 – TCP Connections, Connection Pools, Channels and Multiplexing](part-33-tcp-connections-connection-pools-channels-and-multip.md#part-33--tcp-connections-connection-pools-channels-and-multiplexing)
+> **Related deep dives:** [Part 38 – RAM Budgeting and the .NET Garbage Collector in Depth](part-38-ram-budgeting-and-the-net-garbage-collector-in-depth.md#part-38--ram-budgeting-and-the-net-garbage-collector-in-depth), [Part 34 – The Query Optimizer and RAM Inside the Database](../databases/part-34-the-query-optimizer-and-ram-inside-the-database.md#part-34--the-query-optimizer-and-ram-inside-the-database), [Part 33 – TCP Connections, Connection Pools, Channels and Multiplexing](part-33-tcp-connections-connection-pools-channels-and-multip.md#part-33--tcp-connections-connection-pools-channels-and-multiplexing)
 
 
 

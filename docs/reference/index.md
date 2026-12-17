@@ -1,6 +1,8 @@
 # Reference
 
-Glossary and sources.
+Glossary of terms and the sources behind the material.
 
-- [Appendix A – Glossary](appendix-a-glossary.md)
-- [Appendix B – Sources, Links and Further Reading](appendix-b-sources-links-and-further-reading.md)
+<ul class="lc-list">
+<li><a href="appendix-a-glossary.md"><span class="n">A</span><span class="t">Glossary</span><span class="d">3 min</span></a></li>
+<li><a href="appendix-b-sources-links-and-further-reading.md"><span class="n">B</span><span class="t">Sources, Links and Further Reading</span><span class="d">3 min</span></a></li>
+</ul>

@@ -1,6 +1,13 @@
 # Learning Concept
 
-System design / backend playbook as a topic-organized website (MkDocs Material: tabs per topic, search, dark mode, Mermaid diagrams).
+System design / backend playbook as a topic-organized website.
+
+- MkDocs Material: tabs per topic, instant search, dark mode
+- All diagrams render hand-drawn (Excalidraw style) and animate as you scroll
+- `assets_src/arch.js` renders ```arch JSON blocks as architecture sketches with rough.js
+- `assets_src/diagrams.js` renders ```mermaid blocks with mermaid 11 (`look: handDrawn`), bundled locally — no CDN
+- `assets_src/graph.js` draws the Obsidian-style knowledge graph (per-page panel + full map)
+- Use cases live in `tools/usecases/*.md`; add one there and list it in `USE_CASES` in `tools/split_docs.py`
 
 ## Run locally
     pip install -r requirements.txt
